@@ -23,7 +23,7 @@
 
 var FB = 'https://zpvisuals2-da861-default-rtdb.firebaseio.com/cleansmilesbyari';
 var SALON_NAME = 'Maison Diamond Salon';
-var SALON_ADDRESS_LINES = ['542 Mansfield Road', 'Sherwood', 'Nottingham', 'NG5 2FR'];
+var SALON_ADDRESS_LINES = ['9 Cranbrook Street', 'Nottingham', 'NG1 1ER'];
 var ORDINAL_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 
 function doGet(e) {
