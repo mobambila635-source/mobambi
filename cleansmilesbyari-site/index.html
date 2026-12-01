@@ -4,22 +4,29 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Clean Smiles by Ari — Cosmetic Teeth Whitening · Nottingham</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/csba-icon-32.png"/>
+<link rel="apple-touch-icon" href="img/csba-icon-180.png"/>
+<meta name="theme-color" content="#000000"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --white:#a2a2a2;
-  --cream:#8f8f8f;
-  --gold:#523f14;
-  --gold2:#3d2f0f;
-  --goldfaint:rgba(82,63,20,.18);
-  --goldborder:rgba(82,63,20,.4);
-  --ink:#242424;
-  --muted:#474747;
-  --border:#808080;
-  --borderl:#949494;
-  --card:#adadad;
+  /* Black & champagne-gold theme, matching @cleansmilesbyari's posts.
+     --white = page background, --cream = alternate section background,
+     --ink = main text, --gold = accent, --gold2 = lighter gold for text on black. */
+  --white:#070605;
+  --cream:#100e0b;
+  --gold:#C8A46A;
+  --gold2:#E2C893;
+  --goldfaint:rgba(200,164,106,.10);
+  --goldborder:rgba(200,164,106,.32);
+  --ink:#F3EBDD;
+  --muted:#B4A992;
+  --border:#3a3328;
+  --borderl:#241f18;
+  --card:#14110d;
+  --ondark:#070605;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -28,7 +35,7 @@ body{background:var(--white);color:var(--ink);font-family:'Jost',sans-serif;font
 ::-webkit-scrollbar-thumb{background:var(--gold);}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:rgba(162,162,162,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--goldborder);}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:rgba(7,6,5,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--goldborder);}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;letter-spacing:.08em;color:var(--ink);cursor:pointer;user-select:none;line-height:1.1;text-align:center;position:absolute;left:50%;transform:translateX(-50%);touch-action:manipulation;}
 .nav-logo span{color:var(--gold);}
 .nav-logo small{display:block;font-family:'Jost',sans-serif;font-weight:300;font-size:.38rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.1rem;}
@@ -77,8 +84,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;height:88px;display:flex;ali
 .ticker-wrap{background:var(--gold);overflow:hidden;padding:.42rem 0;}
 .ticker{display:flex;gap:2.5rem;white-space:nowrap;animation:tck 22s linear infinite;width:max-content;}
 @keyframes tck{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.ticker span{font-family:'Jost',sans-serif;font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(254,254,254,.85);}
-.ticker b{color:rgba(254,254,254,.3);font-weight:300;}
+.ticker span{font-family:'Jost',sans-serif;font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(7,6,5,.85);}
+.ticker b{color:rgba(7,6,5,.35);font-weight:300;}
 
 /* PAGE VIEWS */
 .page{display:none;}
@@ -106,7 +113,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;height:88px;display:flex;ali
 .svc-desc{font-size:.68rem;line-height:1.7;color:var(--muted);margin-top:.3rem;max-width:240px;}
 .svc-right{text-align:right;flex-shrink:0;}
 .svc-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--gold2);margin-bottom:.4rem;}
-.svc-book-pill{background:var(--ink);color:var(--white);padding:.42rem .9rem;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;}
+.svc-book-pill{background:var(--gold);color:var(--ondark);padding:.42rem .9rem;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;}
 .svc-badge{display:inline-block;font-size:.42rem;letter-spacing:.18em;text-transform:uppercase;background:var(--goldfaint);color:var(--gold2);padding:.12rem .45rem;border:1px solid var(--goldborder);margin-bottom:.3rem;}
 .svc-img{width:52px;height:52px;object-fit:cover;flex-shrink:0;border:1px solid var(--goldborder);}
 .svc-row-body{display:flex;gap:.7rem;align-items:flex-start;}
@@ -129,7 +136,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;height:88px;display:flex;ali
 .fi-lbl{font-size:.48rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.28rem;}
 .fi{width:100%;background:var(--white);border:1px solid var(--border);color:var(--ink);padding:.72rem .9rem;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;margin-bottom:.9rem;transition:border-color .2s;}
 .fi:focus{border-color:var(--gold);}
-.fi option{background:var(--white);}
+.fi option{background:var(--cream);color:var(--ink);}
+.fi::placeholder,.ai::placeholder{color:rgba(180,169,146,.55);}
+input[type=date].fi{color-scheme:dark;}
 textarea.fi{resize:vertical;min-height:72px;}
 .fi-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
 .bk-closed-msg{background:var(--white);border:1px solid var(--goldborder);padding:.8rem 1rem;margin-bottom:.9rem;font-size:.7rem;color:var(--muted);display:none;}
@@ -144,8 +153,8 @@ textarea.fi{resize:vertical;min-height:72px;}
 .bk-sum-l{color:var(--muted);}
 .bk-sum-r{color:var(--ink);}
 .bk-final{display:flex;flex-direction:column;gap:.5rem;}
-.bk-wa{background:var(--ink);color:var(--white);border:none;padding:.95rem;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;width:100%;}
-.bk-wa:hover{background:var(--gold);}
+.bk-wa{background:var(--ink);color:var(--ondark);border:none;padding:.95rem;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;width:100%;}
+.bk-wa:hover{background:var(--gold2);}
 .bk-em{background:transparent;color:var(--ink);border:1px solid var(--goldborder);padding:.95rem;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;width:100%;}
 .dep-note{font-size:.62rem;color:var(--muted);line-height:1.7;text-align:center;margin-top:.8rem;}
 .bk-selected-box{background:var(--white);border:1px solid var(--goldborder);padding:.9rem 1.1rem;margin-bottom:1.2rem;display:none;justify-content:space-between;align-items:center;}
@@ -181,7 +190,7 @@ textarea.fi{resize:vertical;min-height:72px;}
 .rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;}
 .rev-stars{color:var(--gold);font-size:.68rem;letter-spacing:.1em;}
 .rev-date{font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
-.rev-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.8;color:rgba(168,134,58,.5);margin-bottom:.55rem;}
+.rev-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.8;color:var(--ink);opacity:.85;margin-bottom:.55rem;}
 .rev-author{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
 .rev-svc{display:inline-block;font-size:.44rem;letter-spacing:.16em;text-transform:uppercase;background:var(--goldfaint);color:var(--gold2);padding:.12rem .45rem;border:1px solid var(--goldborder);margin-top:.35rem;}
 
@@ -200,13 +209,13 @@ textarea.fi{resize:vertical;min-height:72px;}
 .hours-row.closed span{color:var(--muted);}
 
 /* FOOTER */
-footer{background:var(--ink);padding:2rem 1.5rem;}
+footer{background:#000;border-top:1px solid var(--goldborder);padding:2rem 1.5rem;}
 .foot-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;}
-.foot-logo{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:rgba(254,254,254,.2);letter-spacing:.08em;}
+.foot-logo{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--ink);letter-spacing:.08em;}
 .foot-logo span{color:var(--gold);}
 .foot-links{display:flex;gap:1.2rem;}
-.foot-links a{font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(254,254,254,.2);text-decoration:none;}
-.foot-copy{font-size:.46rem;letter-spacing:.1em;color:rgba(254,254,254,.08);}
+.foot-links a{font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;}
+.foot-copy{font-size:.46rem;letter-spacing:.1em;color:rgba(243,235,221,.4);}
 
 /* GALLERY (public) */
 #gallery{background:var(--cream);border-top:1px solid var(--goldborder);}
@@ -214,11 +223,11 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 .gal-item{position:relative;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--border);}
 .gal-item img,.gal-item video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;}
 .gal-item:hover img,.gal-item:hover video{transform:scale(1.04);}
-.gal-vid-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;background:rgba(168,134,58,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.gal-vid-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;background:rgba(200,164,106,.75);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;}
 .gal-vid-icon::after{content:'';border-left:9px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px;}
 .gal-empty{font-size:.7rem;color:var(--muted);padding:2rem 0;grid-column:1/-1;}
 /* GALLERY LIGHTBOX */
-#gal-lb{position:fixed;inset:0;background:rgba(168,134,58,.94);z-index:9997;display:none;align-items:center;justify-content:center;padding:1rem;}
+#gal-lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9997;display:none;align-items:center;justify-content:center;padding:1rem;}
 #gal-lb img,#gal-lb video{max-width:92vw;max-height:88vh;object-fit:contain;}
 .lb-x{position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:rgba(254,254,254,.6);cursor:pointer;font-size:1.4rem;line-height:1;}
 
@@ -227,7 +236,7 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 .ag-thumb{position:relative;aspect-ratio:1;background:var(--border);overflow:hidden;}
 .ag-thumb img,.ag-thumb video{width:100%;height:100%;object-fit:cover;display:block;}
 .ag-del{position:absolute;top:2px;right:2px;background:rgba(180,30,30,.9);color:#fff;border:none;width:20px;height:20px;font-size:.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
-.ag-type{position:absolute;bottom:0;left:0;right:0;font-size:.38rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(168,134,58,.55);color:rgba(254,254,254,.7);padding:.1rem .3rem;}
+.ag-type{position:absolute;bottom:0;left:0;right:0;font-size:.38rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(200,164,106,.75);color:rgba(254,254,254,.7);padding:.1rem .3rem;}
 
 /* ADMIN CALENDAR */
 .adm-cal-nav{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem;}
@@ -267,7 +276,7 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 .bks-row strong{color:var(--ink);}
 
 /* REV MODAL */
-#rev-modal{position:fixed;inset:0;background:rgba(168,134,58,.88);z-index:9998;display:none;align-items:center;justify-content:center;padding:1rem;}
+#rev-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9998;display:none;align-items:center;justify-content:center;padding:1rem;}
 .rm-box{background:var(--white);border:1px solid var(--goldborder);padding:2rem;max-width:360px;width:100%;position:relative;max-height:90vh;overflow-y:auto;}
 .rm-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;margin-bottom:1.1rem;}
 .rm-x{position:absolute;top:.9rem;right:1rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;}
@@ -302,7 +311,38 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 .rb:hover{background:var(--gold2);}
 .cp-box{background:var(--cream);border:1px solid var(--border);padding:.85rem;margin-bottom:.9rem;}
 #payment-element{margin-top:.5rem;}
-.dep-note.err{color:#c0392b;}
+.dep-note.err{color:#e07a6e;}
+
+/* ===== New sections: price list notes, content offer, about, FAQ, aftercare ===== */
+.frame{border:1px solid var(--goldborder);padding:1.6rem 1.3rem;background:var(--cream);position:relative;}
+.frame-h{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.32em;text-transform:uppercase;text-align:center;color:var(--ink);font-weight:500;margin-bottom:.9rem;}
+.frame-rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.2rem 0;}
+.topup-note{margin-top:2rem;}
+.topup-note p{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.6;color:var(--ink);text-align:center;}
+.topup-note b{color:var(--gold2);font-weight:500;}
+.offer{margin-top:1.2rem;}
+.offer p{font-size:.78rem;line-height:1.85;color:var(--muted);text-align:center;}
+.offer-rows{margin:1.3rem auto;max-width:360px;display:flex;flex-direction:column;gap:.7rem;}
+.offer-row{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;font-family:'Cormorant Garamond',serif;color:var(--ink);}
+.offer-row .o-len{font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;}
+.offer-row .o-was{font-size:1.05rem;color:var(--muted);text-decoration:line-through;}
+.offer-row .o-arrow{color:var(--gold);}
+.offer-row .o-now{font-size:1.7rem;color:var(--gold2);font-weight:500;}
+.offer-cta{display:block;text-align:center;margin-top:1.2rem;font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:.08em;color:var(--ink);text-decoration:none;}
+.offer-small{font-size:.66rem !important;}
+.info-list{display:flex;flex-direction:column;}
+.info-item{padding:1.2rem 0;border-bottom:1px solid var(--goldborder);text-align:center;}
+.info-item:first-child{padding-top:.2rem;}
+.info-item:last-child{border-bottom:none;padding-bottom:.2rem;}
+.info-q{font-family:'Cormorant Garamond',serif;font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);font-weight:500;margin-bottom:.45rem;}
+.info-a{font-size:.78rem;line-height:1.85;color:var(--muted);max-width:520px;margin:0 auto;}
+.bul{list-style:none;display:flex;flex-direction:column;gap:.55rem;max-width:520px;margin:0 auto;}
+.bul li{font-size:.78rem;line-height:1.75;color:var(--muted);padding-left:1.1rem;position:relative;}
+.bul li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+.loc-pin{display:flex;justify-content:center;margin-bottom:.8rem;color:var(--gold);}
+.loc-name{font-family:'Cormorant Garamond',serif;font-size:1.7rem;text-align:center;color:var(--ink);}
+.loc-sub{font-family:'Cormorant Garamond',serif;font-size:1.15rem;text-align:center;color:var(--muted);line-height:1.5;margin-top:.3rem;}
+.sec-intro{font-size:.78rem;line-height:1.85;color:var(--muted);max-width:520px;margin:-1rem 0 1.6rem;}
 </style>
 <script src="https://js.stripe.com/v3/" defer></script>
 </head>
@@ -312,10 +352,13 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 <div id="mob-menu">
   <button class="mm-x" onclick="closeMenu()">✕</button>
   <a class="mm-link" href="#" onclick="showPage('home');return false;">Home</a>
-  <a class="mm-link" href="#" onclick="showPage('services');return false;">Services</a>
+  <a class="mm-link" href="#" onclick="showPage('about');return false;">About</a>
+  <a class="mm-link" href="#" onclick="showPage('services');return false;">Price List</a>
   <a class="mm-link" href="#" onclick="showPage('booking');return false;">Book</a>
   <a class="mm-link" href="#" onclick="showPage('policies');return false;">Policies</a>
   <a class="mm-link" href="#" onclick="showPage('prep');return false;">Before Your Appointment</a>
+  <a class="mm-link" href="#" onclick="showPage('aftercare');return false;">Aftercare</a>
+  <a class="mm-link" href="#" onclick="showPage('faq');return false;">FAQs</a>
   <a class="mm-link" href="#" onclick="showPage('gallery');return false;">Gallery</a>
   <a class="mm-link" href="#" onclick="showPage('reviews');return false;">Reviews</a>
   <a class="mm-link" href="#" onclick="showPage('contact');return false;">Contact</a>
@@ -329,7 +372,7 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 <!-- BOOKING SUCCESS OVERLAY -->
 <div id="bk-success">
   <div class="bks-icon">
-    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5l5 5 9-9" stroke="#523f14" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5l5 5 9-9" stroke="#C8A46A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
   <h2 class="bks-h">You're <em>Booked!</em></h2>
   <p class="bks-sub">Your deposit has been received. Ari will be in touch shortly to confirm your appointment.</p>
@@ -515,7 +558,7 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 <!-- NAV -->
 <nav>
   <button class="nav-menu" onclick="openMenu()"><span></span><span></span><span></span></button>
-  <div class="nav-logo" id="logo-tap" style="display:flex;flex-direction:column;align-items:center;gap:0;"><img id="nav-logo-img" src="" alt="Clean Smiles by Ari" style="height:64px;width:auto;object-fit:contain;display:none;"/><div id="nav-logo-txt">Clean <span>Smiles</span></div><small id="nav-logo-tag" style="font-family:'Jost',sans-serif;font-weight:300;font-size:.34rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:.05rem;">Cosmetic Teeth Whitening · Nottingham</small></div>
+  <div class="nav-logo" id="logo-tap" style="display:flex;flex-direction:column;align-items:center;gap:0;"><img id="nav-logo-img" src="img/csba-logo.png" alt="CSBA — Clean Smiles by Ari" style="height:64px;width:auto;object-fit:contain;"/><div id="nav-logo-txt" style="display:none">Clean <span>Smiles</span></div><small id="nav-logo-tag" style="font-family:'Jost',sans-serif;font-weight:300;font-size:.34rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:.05rem;">Cosmetic Teeth Whitening · Nottingham</small></div>
   <button class="nav-book-btn" onclick="showPage('booking')">Book</button>
 </nav>
 
@@ -528,7 +571,7 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
     <div class="hero-img-fade"></div>
   </div>
   <div class="hero-body">
-    <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><span>Nottingham · CPD Accredited &amp; Insured</span></div>
+    <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><span>Nottingham City Centre · CPD Accredited &amp; Insured</span></div>
     <h1 class="hero-h">Brighter<br>Smiles,<br><em>Faster.</em></h1>
     <p class="hero-sub">Cosmetic teeth whitening by Arianna-Marie. Results in as little as 1–2 sessions. Safe, relaxing and tailored to you.</p>
     <div class="hero-btns">
@@ -548,13 +591,16 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
   <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Explore</span></div>
   <h2 class="sec-h" style="margin-bottom:0;">Find What You <em>Need</em></h2>
   <div class="explore-grid">
-    <a href="#" class="explore-card" onclick="showPage('services');return false;"><span class="explore-title">Services</span><span class="explore-sub">See pricing &amp; packages</span></a>
+    <a href="#" class="explore-card" onclick="showPage('services');return false;"><span class="explore-title">Price List</span><span class="explore-sub">Sessions, offers &amp; packages</span></a>
     <a href="#" class="explore-card" onclick="showPage('booking');return false;"><span class="explore-title">Book Now</span><span class="explore-sub">Reserve your slot</span></a>
     <a href="#" class="explore-card" onclick="showPage('gallery');return false;"><span class="explore-title">Gallery</span><span class="explore-sub">Before &amp; after results</span></a>
     <a href="#" class="explore-card" onclick="showPage('reviews');return false;"><span class="explore-title">Reviews</span><span class="explore-sub">What clients say</span></a>
     <a href="#" class="explore-card" onclick="showPage('policies');return false;"><span class="explore-title">Policies</span><span class="explore-sub">Deposits &amp; cancellations</span></a>
     <a href="#" class="explore-card" onclick="showPage('prep');return false;"><span class="explore-title">Before Your Appointment</span><span class="explore-sub">How to prepare</span></a>
-    <a href="#" class="explore-card" onclick="showPage('contact');return false;"><span class="explore-title">Contact</span><span class="explore-sub">Get in touch</span></a>
+    <a href="#" class="explore-card" onclick="showPage('aftercare');return false;"><span class="explore-title">Aftercare</span><span class="explore-sub">Keep your results</span></a>
+    <a href="#" class="explore-card" onclick="showPage('faq');return false;"><span class="explore-title">FAQs</span><span class="explore-sub">Your questions answered</span></a>
+    <a href="#" class="explore-card" onclick="showPage('about');return false;"><span class="explore-title">About</span><span class="explore-sub">Who we are</span></a>
+    <a href="#" class="explore-card" onclick="showPage('contact');return false;"><span class="explore-title">Contact</span><span class="explore-sub">Location &amp; hours</span></a>
   </div>
 </section>
 
@@ -564,8 +610,25 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 <!-- SERVICES -->
 <section class="sec" id="services">
   <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>What's Available</span></div>
-  <h2 class="sec-h">Our <em>Services</em></h2>
+  <h2 class="sec-h">Price <em>List</em></h2>
   <div id="svc-grid"></div>
+
+  <div class="frame topup-note">
+    <div class="frame-h">Top Up Sessions</div>
+    <p>Book a top up session within <b>2 weeks</b> of your previous appointment and receive <b>£25 off</b> the above prices.</p>
+  </div>
+
+  <div class="frame offer">
+    <div class="frame-h">Content Client Offer</div>
+    <p>I understand and respect that many clients prefer to keep their faces and results private. Your comfort and privacy will always come first.</p>
+    <p style="margin-top:.8rem;">For clients happy to have their appointment filmed from start to finish, with selected content and results shared on my Instagram, I'm offering these discounted sessions:</p>
+    <div class="offer-rows">
+      <div class="offer-row"><span class="o-len">45 Minutes</span><span><span class="o-was">£75</span> <span class="o-arrow">→</span> <span class="o-now">£55</span></span></div>
+      <div class="offer-row"><span class="o-len">60 Minutes</span><span><span class="o-was">£85</span> <span class="o-arrow">→</span> <span class="o-now">£70</span></span></div>
+    </div>
+    <p class="offer-small">Participation is optional and filming and posting require your consent.</p>
+    <a class="offer-cta" href="https://ig.me/m/cleansmilesbyari" target="_blank" rel="noopener">DM “CONTENT” to Book</a>
+  </div>
 </section>
 </div>
 
@@ -656,6 +719,75 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
 </section>
 </div>
 
+<div class="page" id="page-aftercare">
+<section class="sec" id="aftercare">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>After Your Appointment</span></div>
+  <h2 class="sec-h"><em>Aftercare</em></h2>
+  <p class="sec-intro">To maintain and prolong your results, please follow the aftercare guidelines below.</p>
+  <div class="frame">
+    <div class="frame-h">First 24–48 Hours</div>
+    <ul class="bul">
+      <li>Avoid foods and drinks that can stain your teeth, such as coffee, tea, red wine, fizzy drinks, dark berries and curry.</li>
+      <li>Avoid smoking or vaping.</li>
+      <li>If possible, stick to lighter, non-staining foods and clear drinks (e.g. water, milk, chicken, rice, pasta, eggs).</li>
+    </ul>
+    <div class="frame-rule"></div>
+    <div class="frame-h">Ongoing Care</div>
+    <ul class="bul">
+      <li>Brush your teeth at least twice a day with a whitening or stain-protection toothpaste.</li>
+      <li>Floss daily to maintain a clean and healthy smile.</li>
+      <li>Rinse with a non-alcoholic mouthwash.</li>
+      <li>Keep up regular dental check-ups and hygienist cleans.</li>
+    </ul>
+    <div class="frame-rule"></div>
+    <div class="frame-h">Please Note</div>
+    <ul class="bul">
+      <li>Results can vary for each client.</li>
+      <li>Teeth whitening lifts surface stains and does not change the natural colour of your teeth.</li>
+      <li>For any dental concerns, pain or sensitivity, please consult a qualified dentist.</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-faq">
+<section class="sec" id="faq">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Good To Know</span></div>
+  <h2 class="sec-h">Frequently Asked <em>Questions</em></h2>
+  <div class="frame info-list">
+    <div class="info-item"><div class="info-q">How does teeth whitening work?</div><div class="info-a">A cosmetic whitening gel is applied to the surface of your teeth to lift and break down surface stains, leaving your smile brighter.</div></div>
+    <div class="info-item"><div class="info-q">How many sessions will I need?</div><div class="info-a">Results vary for each client, but most see their desired results within 1–3 sessions.</div></div>
+    <div class="info-item"><div class="info-q">Is it safe?</div><div class="info-a">Yes. The treatment is a safe, non-invasive cosmetic procedure when carried out correctly.</div></div>
+    <div class="info-item"><div class="info-q">Will it make my teeth sensitive?</div><div class="info-a">Some clients may experience temporary sensitivity, which usually settles within 24–48 hours.</div></div>
+    <div class="info-item"><div class="info-q">Can I have the treatment with dental work?</div><div class="info-a">If you have ongoing dental issues (such as infections, untreated decay, or gum disease), the treatment is not suitable. A dental check-up is recommended before booking.</div></div>
+    <div class="info-item"><div class="info-q">How long do the results last?</div><div class="info-a">Results can typically last several months, depending on your lifestyle, oral hygiene and diet (e.g. coffee, tea, red wine, smoking).</div></div>
+    <div class="info-item"><div class="info-q">Can I eat or drink after my session?</div><div class="info-a">Yes, but for the first 24–48 hours, it's best to avoid foods and drinks that can stain your teeth.</div></div>
+    <div class="info-item"><div class="info-q">Who can book?</div><div class="info-a">Clients must be 18 years or over. 16 and over may be treated with the approval of a guardian.</div></div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-about">
+<section class="sec" id="about">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>CSBA · Cosmetic Teeth Whitening</span></div>
+  <h2 class="sec-h"><em>About</em></h2>
+  <div class="frame info-list">
+    <div class="info-item"><div class="info-q">Who we are</div><div class="info-a">CleanSmilesByAri (CSBA) is a cosmetic teeth whitening service based in Nottingham City Centre, dedicated to helping you achieve a brighter, fresher and more confident smile.</div></div>
+    <div class="info-item"><div class="info-q">What we offer</div><div class="info-a">Professional, non-invasive teeth whitening treatments designed to lift surface stains and enhance your natural smile.</div></div>
+    <div class="info-item"><div class="info-q">Our approach</div><div class="info-a">Your comfort and results are always our priority. We take our time, ensure you feel at ease throughout your appointment and provide a personalised experience from start to finish.</div></div>
+    <div class="info-item"><div class="info-q">Our goal</div><div class="info-a">To give you a noticeable boost in confidence with a brighter, healthier-looking smile.</div></div>
+  </div>
+  <div class="frame" style="margin-top:1.5rem;">
+    <div class="frame-h">Location</div>
+    <div class="loc-pin"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+    <div class="loc-name">Maison Diamond Salon</div>
+    <div class="loc-sub">Nottingham City Centre<br>NG1</div>
+    <div class="frame-rule"></div>
+    <p class="info-a" style="text-align:center;">All appointments are held at the Maison Diamond Salon, conveniently located in Nottingham City Centre.</p>
+  </div>
+</section>
+</div>
+
 <div class="page" id="page-gallery">
 <!-- GALLERY -->
 <section class="sec" id="gallery">
@@ -690,11 +822,12 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
     <a href="https://instagram.com/cleansmilesbyari" target="_blank" class="cc"><span class="cc-lbl">Instagram</span><span class="cc-val">@cleansmilesbyari</span></a>
     <a href="https://tiktok.com/@cleansmilesbyari" target="_blank" class="cc"><span class="cc-lbl">TikTok</span><span class="cc-val">@cleansmilesbyari</span></a>
     <a href="mailto:cleansmilesbyari@gmail.com" class="cc"><span class="cc-lbl">Email</span><span class="cc-val" style="font-size:.72rem;">cleansmilesbyari@gmail.com</span></a>
-    <div class="cc" style="grid-column:span 2;"><span class="cc-lbl">Location</span><span class="cc-val" style="font-size:.72rem;">New salon location coming soon — details to follow.</span></div>
+    <div class="cc" style="grid-column:span 2;"><span class="cc-lbl">Location</span><span class="cc-val" style="font-size:.72rem;">Maison Diamond Salon<br>Nottingham City Centre, NG1</span></div>
     <div class="hours-card">
       <span class="hours-lbl">Opening Hours</span>
+      <div class="hours-row">Mon – Wed <span>6:30 PM – Midnight</span></div>
       <div class="hours-row">Fri – Sat <span>9:00 AM – 9:00 PM</span></div>
-      <div class="hours-row">Sun – Thu <span>6:30 PM – Midnight</span></div>
+      <div class="hours-row closed">Thursday &amp; Sunday <span>Closed</span></div>
       <div class="hours-row">Out of hours <span>DM only</span></div>
     </div>
   </div>
@@ -711,7 +844,7 @@ footer{background:var(--ink);padding:2rem 1.5rem;}
       <a href="#" onclick="openCancelModal();return false;">Cancel / Reschedule</a>
     </div>
   </div>
-  <div class="foot-copy">© 2025 Clean Smiles by Ari · Nottingham · CPD Accredited &amp; Insured · <a href="#" onclick="openPrivacyModal();return false;" style="color:inherit;text-decoration:underline;">Privacy Policy</a></div>
+  <div class="foot-copy">© 2026 Clean Smiles by Ari · Nottingham City Centre · CPD Accredited &amp; Insured · <a href="#" onclick="openPrivacyModal();return false;" style="color:inherit;text-decoration:underline;">Privacy Policy</a></div>
 </footer>
 
 <script>
@@ -723,11 +856,14 @@ const IK_URL_ENDPOINT='https://ik.imagekit.io/exdcovdca';
 const IK_PUBLIC_KEY='public_8Z4IvQYiflTkcYrfRCd7ArJneC0=';
 const STRIPE_PK='pk_live_51TTLqmQYPSIyWBj02VboujiHEEVNELwHdlLPfuPfD8x028ZhmKhY1MRnuvW1MRpKKZlK1XSKCxjByAxU4oFYRDCB007VvBvlkS';
 
+// Ari's price list (from her Instagram). Edit here to change the main session prices.
+const PRICE_LIST={'90':'£100','60':'£85','45':'£75','30':'£50'};
+
 const DEF_SVCS=[
   // TEETH WHITENING
   {cat:'Teeth Whitening',name:'90 Minute Premium Session',duration:'2h',price:'£100',desc:'Our most advanced treatment for maximum shade lift and the most noticeable transformation.',badge:''},
   {cat:'Teeth Whitening',name:'60 Minute Whitening Session',duration:'1h 30m',price:'£85',desc:'A powerful full session designed for deep stain removal and visible whitening results.',badge:''},
-  {cat:'Teeth Whitening',name:'45 Minute Whitening Session',duration:'1h 15m',price:'£70',desc:'Perfect balance of whitening and maintenance, lifting stains and enhancing your natural smile.',badge:''},
+  {cat:'Teeth Whitening',name:'45 Minute Whitening Session',duration:'1h 15m',price:'£75',desc:'Perfect balance of whitening and maintenance, lifting stains and enhancing your natural smile.',badge:''},
   {cat:'Teeth Whitening',name:'30 Minute Whitening Session',duration:'1h',price:'£50',desc:'A quick express session ideal for a subtle refresh or maintenance.',badge:''},
   // STUDENT
   {cat:'Student Discount',name:'90 Minute Premium Session — Student',duration:'2h',price:'£80',desc:'Our most advanced treatment for maximum shade lift. Valid student ID required.',badge:'STUDENT'},
@@ -792,7 +928,9 @@ async function init(){
   if(pol&&Array.isArray(pol)&&pol.length){policies=pol;renderPolicyCards();}
   if(blkData&&typeof blkData==='object'){adminBlocked=blkData;}
   if(hb&&hb.src)applyHB(hb.src);
-  if(lg&&lg.src)applyLogo(lg.src);
+  // Only use an uploaded logo if it was uploaded after the new CSBA logo went in (v>=2);
+  // otherwise the new logo in img/csba-logo.png is shown.
+  if(lg&&lg.src&&lg.v>=2)applyLogo(lg.src);else applyLogo('');
   crevs=rev?Object.values(rev).filter(Boolean):[];
   if(gal&&typeof gal==='object') galleryPhotos=Object.entries(gal).map(([k,v])=>Object.assign({fbKey:k},v)).filter(Boolean);
   if(bkData&&typeof bkData==='object'){
@@ -801,6 +939,12 @@ async function init(){
   var savedSvcs=await get('services');
   if(savedSvcs&&Array.isArray(savedSvcs)&&savedSvcs.length)svcs=savedSvcs;
   else if(savedSvcs&&typeof savedSvcs==='object'&&!Array.isArray(savedSvcs)){var arr=Object.values(savedSvcs).filter(Boolean);if(arr.length)svcs=arr;}
+  // Main session prices always follow Ari's current price list (PRICE_LIST below)
+  svcs.forEach(s=>{
+    if(/student/i.test(s.name||'')||s.isPackage)return;
+    var m=String(s.name||'').match(/^(\d+)\s*Minute/i);
+    if(m&&PRICE_LIST[m[1]])s.price=PRICE_LIST[m[1]];
+  });
   // Always ensure packages from DEF_SVCS are present — they are never saved to Firebase
   DEF_SVCS.filter(s=>s.isPackage).forEach(p=>{if(!svcs.some(s=>s.name===p.name))svcs.push(p);});
   renderAll();
@@ -888,9 +1032,12 @@ function pickSvc(name,price,el){
   }
 }
 
-// Fri & Sat: all day, 9AM-9PM | Sun-Thu: evenings only, 6:30PM-midnight
+// Fri & Sat: all day, 9AM-9PM | Mon-Wed: evenings, 6:30PM-midnight | Thu & Sun: closed
+const CLOSED_DAYS=[0,4]; // 0=Sunday, 4=Thursday — Ari isn't available these days
+function isClosedDay(val){return CLOSED_DAYS.indexOf(new Date(val+'T12:00:00').getDay())>-1;}
 function slotsForDate(val){
-  var day=new Date(val).getDay(); // 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+  var day=new Date(val+'T12:00:00').getDay(); // 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+  if(CLOSED_DAYS.indexOf(day)>-1)return [];
   var pad=n=>String(n).padStart(2,'0');
   var startMin,endMin;
   if(day===5||day===6){startMin=9*60;endMin=21*60;}else{startMin=18*60+30;endMin=24*60;}
@@ -905,6 +1052,10 @@ function updateSlots(){
   var cm=document.getElementById('bk-closed-msg');
   var ts=document.getElementById('bk-time');
   if(!val){tw.style.display='none';cm.style.display='none';return;}
+  if(isClosedDay(val)){
+    tw.style.display='none';ts.innerHTML='<option value="">Select a time...</option>';
+    cm.textContent="Ari isn't available on Thursdays or Sundays. Please choose another date.";cm.style.display='block';return;
+  }
   cm.style.display='none';tw.style.display='block';
   var slots=slotsForDate(val),pad=n=>String(n).padStart(2,'0');
   // Get how many 30-min slots the selected service needs
@@ -1059,7 +1210,7 @@ function mountPayment(amountPence){
   if(paymentElement){try{paymentElement.destroy();}catch(e){}paymentElement=null;}
   stripeElements=stripeInstance.elements({
     mode:'payment',amount:amountPence,currency:'gbp',
-    appearance:{variables:{colorPrimary:'#523f14',fontFamily:'Jost, sans-serif',borderRadius:'0px',colorText:'#242424',colorTextSecondary:'#474747'}}
+    appearance:{theme:'night',variables:{colorPrimary:'#C8A46A',colorBackground:'#100e0b',fontFamily:'Jost, sans-serif',borderRadius:'0px',colorText:'#F3EBDD',colorTextSecondary:'#B4A992'}}
   });
   paymentElement=stripeElements.create('payment',{layout:{type:'tabs',defaultCollapsed:false},wallets:{applePay:'auto',googlePay:'auto'}});
   paymentElement.mount('#payment-element');
@@ -1179,7 +1330,7 @@ function showPage(name,anchor){
 
 function openRM(){document.getElementById('rev-modal').style.display='flex';document.body.style.overflow='hidden';selStars=0;renderStars();}
 function closeRM(){document.getElementById('rev-modal').style.display='none';document.body.style.overflow='';}
-function renderStars(){var r=document.getElementById('star-row');r.innerHTML='';[1,2,3,4,5].forEach(i=>{var s=document.createElement('span');s.textContent='★';s.style.cursor='pointer';s.style.color=i<=selStars?'#523f14':'#ddd';s.onclick=()=>{selStars=i;renderStars();};r.appendChild(s);});}
+function renderStars(){var r=document.getElementById('star-row');r.innerHTML='';[1,2,3,4,5].forEach(i=>{var s=document.createElement('span');s.textContent='★';s.style.cursor='pointer';s.style.color=i<=selStars?'#C8A46A':'#4a4234';s.onclick=()=>{selStars=i;renderStars();};r.appendChild(s);});}
 async function submitRev(){var n=sanitize(document.getElementById('r-name').value,80),t=sanitize(document.getElementById('r-text').value,400),sv=document.getElementById('r-svc').value;if(!n||!t||!selStars)return;var e={name:n,text:t,stars:selStars,service:sv,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};await push('reviews',e);crevs.push(e);renderRevs();document.getElementById('r-name').value='';document.getElementById('r-text').value='';selStars=0;closeRM();}
 
 function sanitize(str,maxLen=400){return String(str||'').replace(/<[^>]*>/g,'').trim().slice(0,maxLen);}
@@ -1191,15 +1342,15 @@ async function uploadHB(inp){var f=inp.files[0];if(!f)return;var src=await compr
 async function removeHB(){await del('heroBg');applyHB('');}
 
 var logoSrc='';
+const DEFAULT_LOGO='img/csba-logo.png';
 function applyLogo(src){
   logoSrc=src;
   var img=document.getElementById('nav-logo-img'),txt=document.getElementById('nav-logo-txt'),tag=document.getElementById('nav-logo-tag');
-  if(src){img.src=src;img.style.display='block';if(txt)txt.style.display='none';if(tag)tag.style.display='none';}
-  else{img.style.display='none';img.src='';if(txt)txt.style.display='';if(tag)tag.style.display='';}
+  img.src=src||DEFAULT_LOGO;img.style.display='block';if(txt)txt.style.display='none';if(tag)tag.style.display='none';
   renderLogoAdmin();
 }
 function renderLogoAdmin(){var p=document.getElementById('lgp'),ph=document.getElementById('lgph');if(!p)return;if(logoSrc){p.style.backgroundImage='url('+logoSrc+')';if(ph)ph.style.display='none';}else{p.style.backgroundImage='';if(ph)ph.style.display='';}}
-async function uploadLogo(inp){var f=inp.files[0];if(!f)return;var src=await compress(f);await set('siteLogo',{src});applyLogo(src);inp.value='';}
+async function uploadLogo(inp){var f=inp.files[0];if(!f)return;var src=await compress(f);await set('siteLogo',{src,v:2});applyLogo(src);inp.value='';}
 async function removeLogo(){await del('siteLogo');applyLogo('');}
 
 var tc=0,tt=null;
@@ -1238,7 +1389,7 @@ async function saveSvcs(){
 }
 
 // ── BOOKING POLICIES ────────────────────────────────────────────
-var POL_ICON='<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="2" width="16" height="18" rx="1.5" stroke="#523f14" stroke-width="1.2"/><path d="M6.5 7h9M6.5 11h9M6.5 15h5.5" stroke="#523f14" stroke-width="1.2" stroke-linecap="round"/></svg>';
+var POL_ICON='<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="2" width="16" height="18" rx="1.5" stroke="#C8A46A" stroke-width="1.2"/><path d="M6.5 7h9M6.5 11h9M6.5 15h5.5" stroke="#C8A46A" stroke-width="1.2" stroke-linecap="round"/></svg>';
 function renderPolicyCards(){
   var g=document.getElementById('pol-grid');
   if(!g)return;
@@ -1650,8 +1801,8 @@ function startMusic(){
 </script>
 
 <!-- CANCEL / RESCHEDULE MODAL -->
-<div id="cancel-modal" style="display:none;position:fixed;inset:0;background:rgba(168,134,58,.7);z-index:700;align-items:center;justify-content:center;padding:1rem;">
-  <div style="background:var(--white);max-width:420px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;">
+<div id="cancel-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:700;align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:var(--white);border:1px solid var(--goldborder);color:var(--ink);max-width:420px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;">
     <button onclick="closeCancelModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);">✕</button>
     <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:.3rem;">Cancel / Reschedule</div>
     <div style="font-size:.68rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.7;">
@@ -1674,8 +1825,8 @@ function startMusic(){
 </div>
 
 <!-- PRIVACY POLICY MODAL -->
-<div id="privacy-modal" style="display:none;position:fixed;inset:0;background:rgba(168,134,58,.7);z-index:700;align-items:center;justify-content:center;padding:1rem;">
-  <div style="background:var(--white);max-width:480px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;">
+<div id="privacy-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:700;align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:var(--white);border:1px solid var(--goldborder);color:var(--ink);max-width:480px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;">
     <button onclick="closePrivacyModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);">✕</button>
     <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:1rem;">Privacy Policy</div>
     <div style="font-size:.68rem;color:var(--muted);line-height:1.8;">
@@ -1691,7 +1842,7 @@ function startMusic(){
 </div>
 
 <!-- SPOTIFY HIDDEN BACKGROUND PLAYER -->
-<button id="music-btn" onclick="startMusic()" title="Play background music" style="position:fixed;bottom:1.4rem;left:1.4rem;z-index:400;width:44px;height:44px;border-radius:50%;background:var(--ink);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(168,134,58,.3);opacity:.6;transition:opacity .2s;-webkit-tap-highlight-color:transparent;">
+<button id="music-btn" onclick="startMusic()" title="Play background music" style="position:fixed;bottom:1.4rem;left:1.4rem;z-index:400;width:44px;height:44px;border-radius:50%;background:#000;border:1px solid var(--goldborder);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(168,134,58,.3);opacity:.6;transition:opacity .2s;-webkit-tap-highlight-color:transparent;">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
 </button>
 <div id="music-player" style="position:fixed;bottom:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none;">
