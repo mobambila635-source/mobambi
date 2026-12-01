@@ -1055,10 +1055,12 @@ function pickSvc(name,price,el){
 
 // ── BOOKING WINDOW ─────────────────────────────────────────────
 // Clients can only book up to this date. Ari sets it in Admin → Bookings ("Bookings open until").
-// If she hasn't set one, bookings are open until the end of the current month (rolls over automatically).
+// If she hasn't set one, DEFAULT_BOOK_UNTIL is used — it does NOT roll over by itself,
+// so January only opens when Ari sets a later date in the admin.
+const DEFAULT_BOOK_UNTIL='2026-12-31';
 var bookUntil='';
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function bookMaxDate(){if(bookUntil)return bookUntil;var n=new Date();return ymd(new Date(n.getFullYear(),n.getMonth()+1,0));}
+function bookMaxDate(){return bookUntil||DEFAULT_BOOK_UNTIL;}
 function prettyDate(v){return new Date(v+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
 function applyBookWindow(){
   var max=bookMaxDate(),inp=document.getElementById('bk-date'),hint=document.getElementById('bk-until-hint');
@@ -1066,7 +1068,7 @@ function applyBookWindow(){
   if(hint)hint.textContent='Bookings are currently open until '+prettyDate(max)+'.';
   var ai=document.getElementById('bk-until-inp'),note=document.getElementById('bk-until-note');
   if(ai)ai.value=bookUntil;
-  if(note)note.textContent=bookUntil?('Clients can book up to '+prettyDate(bookUntil)+'.'):('Not set — clients can book until the end of this month ('+prettyDate(max)+'). Pick a date and Save to change it.');
+  if(note)note.textContent=bookUntil?('Clients can book up to '+prettyDate(bookUntil)+'.'):('Clients can book up to '+prettyDate(max)+'. To open more dates, pick a later date and Save.');
 }
 async function saveBookUntil(){
   var v=document.getElementById('bk-until-inp').value;
