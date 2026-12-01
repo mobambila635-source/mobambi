@@ -290,6 +290,13 @@ footer.site{background:var(--dark);color:#D8D3C8;padding:56px 0 0;}
 .qv-mouldkit-row .qv-mouldkit-label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;}
 .qv-mouldkit-row .qv-mouldkit-label input{width:auto;flex:none;}
 .qv-mouldkit-row .qv-mouldkit-price{margin-left:auto;font-weight:600;color:var(--muted);}
+.qv-mk-watch{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;}
+.qv-mk-watch:hover{background:var(--gold);color:#000;}
+.qv-mk-watch.hide{display:none;}
+.qv-mk-watch svg{width:14px;height:14px;}
+#mkVideoModal{z-index:260;}
+#mkVideoModal .modal-box{max-width:420px;background:#000;}
+#mkVideoModal video{display:block;width:100%;max-height:80vh;background:#000;border-radius:var(--radius);}
 .qv-mouldkit-row .qv-mouldkit-desc{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5;}
 
 #qvModal.modal-overlay{padding:0;}
@@ -875,6 +882,12 @@ button.cat-restore{color:#000;border:1px solid var(--border);background:#fff;bor
   <div class="footer-bottom wrap" style="max-width:none;" data-tk="footer_copyright">Copyright © 2026 CB Grillz.</div>
 </footer>
 
+<div class="modal-overlay" id="mkVideoModal" onclick="if(event.target===this)closeMouldKitVideo()">
+  <div class="modal-box narrow">
+    <button class="modal-close" onclick="closeMouldKitVideo()" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <video id="mkVideoEl" controls playsinline preload="metadata"></video>
+  </div>
+</div>
 <div class="modal-overlay" id="qvModal">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('qvModal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -904,8 +917,10 @@ button.cat-restore{color:#000;border:1px solid var(--border);background:#fff;bor
             <span data-tk="mouldkit_label">Add a mould kit</span>
             <span class="qv-mouldkit-price" id="qvMouldKitPrice"></span>
           </label>
+          <button type="button" class="qv-mk-watch hide" id="qvMkWatchInRow" onclick="openMouldKitVideo()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-tk="mouldkit_watch">Watch how it works</span></button>
           <p class="qv-mouldkit-desc" data-tk="mouldkit_desc">A mould kit lets you take your own dental impression at home instead of visiting the studio in person. We post it to you, you bite down and send it back, and we craft your grillz to that exact mould.</p>
         </div>
+        <button type="button" class="qv-mk-watch hide" id="qvMkWatchSolo" style="margin:0 0 16px;" onclick="openMouldKitVideo()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-tk="mouldkit_watch">Watch how it works</span></button>
         <div class="qv-actions" id="qvActions" style="display:none;">
           <button class="btn btn-outline" id="qvAddBtn" onclick="qvAddToCart()">Add to Cart</button>
           <button class="btn btn-dark" id="qvBuyBtn" onclick="qvBuyNow()">Buy Now</button>
@@ -1181,6 +1196,13 @@ button.cat-restore{color:#000;border:1px solid var(--border);background:#fff;bor
           <div class="form-field"><label data-atk="lbl_ship_low">Shipping if item is under threshold (€)</label><input id="cfgShipLow" type="number" min="0" step="0.01" placeholder="9.99"></div>
         </div>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;" data-atk="mouldkit_price_desc">The mould kit checkbox in the product popup adds your "Mould Kit" product (in the Mould Kit category) to the cart — edit its price and stock there, in Products.</p>
+        <div class="form-field" style="margin:-4px 0 18px;">
+          <label>Mould Kit Video (explains how the kit works — shows as a "Watch how it works" button in the product popup)</label>
+          <input type="file" accept="video/*" onchange="adminUploadVideo('mouldKitVideo',this);setTimeout(renderMkVideoAdmin,400)">
+          <span id="stat-mouldKitVideo" style="font-size:11px;color:#2E7D32;"></span>
+          <button type="button" class="danger" style="font-size:11px;padding:4px 8px;" onclick="adminRemoveImage('mouldKitVideo').then(renderMkVideoAdmin)">Remove</button>
+          <div id="mkVideoAdminNow" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
+        </div>
         <h4 style="margin:26px 0 4px;font-size:15px;">Sale Pricing</h4>
         <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">The old "was" markup setting is switched off. Turn the Black Friday Sale on or off at the top of Settings.</p>
         <div style="display:none;"><p data-atk="sale_pricing_desc">Shows a crossed-out "was" price next to the real price — the real price never changes, the "was" price is just 20% higher, calculated automatically. Pick which categories show it.</p>
@@ -1333,6 +1355,7 @@ let FAQS_LOADED = false; // same guard idea, for the FAQS array below — see sa
 let CFG = { instagram:'cbgrillz', turnaround:'7–14 working days', location:'Hamburg, Germany', email:'', gasUrl:'',
   hero1:'',
   heroVideo:'',
+  mouldKitVideo:'',
   catAll:'', catSingle:'', catSets:'', catGold:'', catFangs:'',
   stripePk:'pk_live_51U1pigV05GVvtLBpDPSynSuhsYxfim7JPBCLCOYF5RfMwRBqMvM4uqqurMQMuqqWxeEFqYujRd7wTfnx0b0KMrJi00QfHl122L',
   shippingThreshold:120, shippingHigh:4.99, shippingLow:9.99, apptDurationMin:60, hiddenCats:[], customCats:[], comingSoon:true,
@@ -1465,7 +1488,7 @@ en: {
   price_from:'From', qv_view_options:'View Options', qv_material_label:'Choose Material',
   qv_quantity_label:'Choose Tooth Quantity', qty_tooth_singular_label:'Tooth', qty_tooth_plural_label:'Teeth',
   qv_default_desc:'Handmade to order to your exact mould. DM us to discuss metal, style and sizing for the {name}.',
-  mouldkit_label:'Add a mould kit', mouldkit_added_suffix:'added to cart',
+  mouldkit_label:'Add a mould kit', mouldkit_added_suffix:'added to cart', mouldkit_watch:'Watch how it works',
   mouldkit_desc:'A mould kit lets you take your own dental impression at home instead of visiting the studio in person. We post it to you, you bite down and send it back, and we craft your grillz to that exact mould.',
   collection_all_desc:'Every style of custom grill we make — gold, silver, diamond and beyond. DM to book your fitting.',
   collection_count_suffix:'styles',
@@ -1544,7 +1567,7 @@ de: {
   price_from:'Ab', qv_view_options:'Optionen Ansehen', qv_material_label:'Material Wählen',
   qv_quantity_label:'Zahnanzahl Wählen', qty_tooth_singular_label:'Zahn', qty_tooth_plural_label:'Zähne',
   qv_default_desc:'Handgefertigt nach deinem exakten Abdruck. Schreib uns per DM, um Metall, Style und Größe für {name} zu besprechen.',
-  mouldkit_label:'Abdruck-Set hinzufügen', mouldkit_added_suffix:'zum Warenkorb hinzugefügt',
+  mouldkit_label:'Abdruck-Set hinzufügen', mouldkit_added_suffix:'zum Warenkorb hinzugefügt', mouldkit_watch:'So funktioniert es',
   mouldkit_desc:'Mit einem Abdruck-Set nimmst du deinen Zahnabdruck ganz einfach selbst zu Hause, statt ins Studio zu kommen. Wir schicken es dir zu, du beißt ab und sendest es zurück — und wir fertigen deine Grillz exakt nach diesem Abdruck.',
   collection_all_desc:'Jeder Style, den wir anfertigen — Gold, Silber, Diamant und mehr. Per DM deinen Termin buchen.',
   collection_count_suffix:'Styles',
@@ -1624,7 +1647,7 @@ const TXT_SCHEMA = [
     ['qv_quantity_label','Popup label above the tooth quantity dropdown'],
     ['qty_tooth_singular_label','Word for "Tooth" (1 tooth)'],['qty_tooth_plural_label','Word for "Teeth" (2+ teeth)'],
     ['qv_default_desc','Default description (use {name} for the product name)',true],
-    ['mouldkit_label','Popup mould kit checkbox label'],['mouldkit_desc','Popup mould kit explanation text',true],
+    ['mouldkit_label','Popup mould kit checkbox label'],['mouldkit_watch','Popup mould kit video button'],['mouldkit_desc','Popup mould kit explanation text',true],
     ['appt_cta_label','Card link: Book Appointment About This Item'],['qv_appt_label','Popup link: Book Appointment About This Item'],
     ['sold_out_label','Badge/button text shown when a stock-tracked product hits 0'],
     ['in_stock_suffix','Text shown after the number left in stock, e.g. "8 left in stock"'],
@@ -2839,6 +2862,11 @@ function openQuickView(cat, id){
   const mkSoldOut = mk && isSoldOut(mk.product);
   const showMouldKit = hasPrice && !enquireOnly && !soldOut && mk && !mkSoldOut && !(mk.cat===cat && mk.product.id===id);
   mouldKitRow.classList.toggle('hide', !showMouldKit);
+  // "Watch how it works" — shown when the owner has uploaded a mould kit video in Admin → Settings
+  const isMkItself = mk && mk.cat===cat && mk.product.id===id;
+  const hasMkVideo = !!CFG.mouldKitVideo;
+  document.getElementById('qvMkWatchInRow').classList.toggle('hide', !(hasMkVideo && showMouldKit));
+  document.getElementById('qvMkWatchSolo').classList.toggle('hide', !(hasMkVideo && isMkItself));
   if(mouldKitCheck) mouldKitCheck.checked = false;
   const mouldKitPriceEl = document.getElementById('qvMouldKitPrice');
   if(mouldKitPriceEl) mouldKitPriceEl.textContent = mk ? '+€'+Number(mk.product.price||0).toFixed(2) : '';
@@ -3003,6 +3031,18 @@ async function submitAppointment(e){
 
 /* ===== Modals ===== */
 function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function openMouldKitVideo(){
+  if(!CFG.mouldKitVideo) return;
+  const v = document.getElementById('mkVideoEl');
+  if(v.getAttribute('src') !== CFG.mouldKitVideo) v.setAttribute('src', CFG.mouldKitVideo);
+  document.getElementById('mkVideoModal').classList.add('open');
+  const pr = v.play(); if(pr && pr.catch) pr.catch(()=>{});
+}
+function closeMouldKitVideo(){
+  const v = document.getElementById('mkVideoEl');
+  v.pause();
+  document.getElementById('mkVideoModal').classList.remove('open');
+}
 function closeModal(id){
   document.getElementById(id).classList.remove('open');
   const anyOpen = ['qvModal','apptModal'].some(mid => mid !== id && document.getElementById(mid) && document.getElementById(mid).classList.contains('open'));
@@ -4291,6 +4331,7 @@ function updateAdminImgThumb(key){
   if(el) el.style.backgroundImage = CFG[key] ? `url('${CFG[key]}')` : 'none';
 }
 function loadConfigAdmin(){
+  renderMkVideoAdmin();
   document.getElementById('cfgIg').value = CFG.instagram;
   document.getElementById('cfgTurnaround').value = CFG.turnaround;
   document.getElementById('cfgLocation').value = CFG.location;
@@ -4383,10 +4424,18 @@ async function adminUploadVideo(key, inputEl){
     await saveCFG();
     applyThemeImages();
     if(statEl) statEl.textContent = aT('updated_check');
+    if(key === 'mouldKitVideo') renderMkVideoAdmin();
   } else if(statEl){
     statEl.textContent = aT('upload_failed');
   }
   inputEl.value = '';
+}
+function renderMkVideoAdmin(){
+  const el = document.getElementById('mkVideoAdminNow');
+  if(!el) return;
+  el.innerHTML = CFG.mouldKitVideo
+    ? 'Current video: <a href="#" onclick="openMouldKitVideo();return false;" style="color:var(--gold);">▶ preview</a>'
+    : 'No video uploaded yet.';
 }
 async function adminRemoveImage(key){
   CFG[key] = '';
