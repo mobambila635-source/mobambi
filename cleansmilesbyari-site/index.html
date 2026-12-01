@@ -482,6 +482,15 @@ footer{background:#000;border-top:1px solid var(--goldborder);padding:2rem 1.5re
       </div>
 
       <div id="ap-bookings" class="ap">
+        <div class="cp-box">
+          <span class="al">Bookings open until</span>
+          <input class="ai" type="date" id="bk-until-inp" style="color-scheme:dark;"/>
+          <div style="display:flex;gap:.5rem;">
+            <button class="rb" onclick="saveBookUntil()">Save</button>
+            <button class="rb" style="background:transparent;border:1px solid var(--goldborder);color:var(--muted);" onclick="clearBookUntil()">Clear</button>
+          </div>
+          <p class="dep-note" id="bk-until-note" style="text-align:left;"></p>
+        </div>
         <div class="al" style="margin-bottom:.8rem;display:block;">Booking Calendar</div>
         <div class="adm-cal-nav">
           <button class="adm-cal-btn" onclick="admCalPrev()">&#x2039;</button>
@@ -661,6 +670,7 @@ footer{background:#000;border-top:1px solid var(--goldborder);padding:2rem 1.5re
       <input class="fi" id="bk-email" type="email" placeholder="your@email.com"/>
       <span class="fi-lbl">Preferred Date</span>
       <input class="fi" id="bk-date" type="date" onchange="updateSlots()"/>
+      <p class="dep-note" id="bk-until-hint" style="text-align:left;margin:-.6rem 0 .9rem;"></p>
       <div id="bk-closed-msg" class="bk-closed-msg">Ari is fully booked that day. Please choose another date.</div>
       <div id="bk-time-wrap" style="display:none;">
         <span class="fi-lbl">Preferred Time</span>
@@ -953,6 +963,8 @@ async function init(){
   renderAll();
   var d=new Date(),mn=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   var inp=document.getElementById('bk-date');if(inp)inp.min=mn;
+  var bu=await get('bookUntil');bookUntil=(typeof bu==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(bu))?bu:'';
+  applyBookWindow();
 }
 
 function renderAll(){renderSvcs();renderRevs();renderBkSvcs();renderPubGallery();}
@@ -1035,6 +1047,28 @@ function pickSvc(name,price,el){
   }
 }
 
+// ── BOOKING WINDOW ─────────────────────────────────────────────
+// Clients can only book up to this date. Ari sets it in Admin → Bookings ("Bookings open until").
+// If she hasn't set one, bookings are open until the end of the current month (rolls over automatically).
+var bookUntil='';
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function bookMaxDate(){if(bookUntil)return bookUntil;var n=new Date();return ymd(new Date(n.getFullYear(),n.getMonth()+1,0));}
+function prettyDate(v){return new Date(v+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}
+function applyBookWindow(){
+  var max=bookMaxDate(),inp=document.getElementById('bk-date'),hint=document.getElementById('bk-until-hint');
+  if(inp)inp.max=max;
+  if(hint)hint.textContent='Bookings are currently open until '+prettyDate(max)+'.';
+  var ai=document.getElementById('bk-until-inp'),note=document.getElementById('bk-until-note');
+  if(ai)ai.value=bookUntil;
+  if(note)note.textContent=bookUntil?('Clients can book up to '+prettyDate(bookUntil)+'.'):('Not set — clients can book until the end of this month ('+prettyDate(max)+'). Pick a date and Save to change it.');
+}
+async function saveBookUntil(){
+  var v=document.getElementById('bk-until-inp').value;
+  if(!v){alert('Pick a date first (or press Clear).');return;}
+  bookUntil=v;await set('bookUntil',v);applyBookWindow();updateSlots();
+}
+async function clearBookUntil(){bookUntil='';await del('bookUntil');applyBookWindow();updateSlots();}
+
 // Fri & Sat: all day, 9AM-9PM | Mon-Wed: evenings, 6:30PM-midnight | Thu & Sun: closed
 const CLOSED_DAYS=[0,4]; // 0=Sunday, 4=Thursday — Ari isn't available these days
 function isClosedDay(val){return CLOSED_DAYS.indexOf(new Date(val+'T12:00:00').getDay())>-1;}
@@ -1055,6 +1089,10 @@ function updateSlots(){
   var cm=document.getElementById('bk-closed-msg');
   var ts=document.getElementById('bk-time');
   if(!val){tw.style.display='none';cm.style.display='none';return;}
+  if(val>bookMaxDate()){
+    tw.style.display='none';ts.innerHTML='<option value="">Select a time...</option>';
+    cm.textContent='Bookings are currently open until '+prettyDate(bookMaxDate())+'. Please choose an earlier date.';cm.style.display='block';return;
+  }
   if(isClosedDay(val)){
     tw.style.display='none';ts.innerHTML='<option value="">Select a time...</option>';
     cm.textContent="Ari isn't available on Thursdays or Sundays. Please choose another date.";cm.style.display='block';return;
@@ -1090,6 +1128,7 @@ function bkNext(step){
     var t=document.getElementById('bk-time').value;
     var em=document.getElementById('bk-email').value.trim();
     if(!n||!p||!em){alert('Please fill in your name, phone number and email');return;}
+    if(d&&d>bookMaxDate()){alert('Bookings are currently open until '+prettyDate(bookMaxDate())+'. Please choose an earlier date.');return;}
     if(d&&!t){alert('Please select a time for your chosen date');return;}
     renderBkSummary();goStep(3);
   }
