@@ -529,27 +529,25 @@ footer{background:#000;border-top:1px solid var(--goldborder);padding:2rem 1.5re
         <div id="blk-list" style="margin-bottom:1.2rem;"></div>
 
         <!-- PRE-BOOK CLIENT -->
-        <div class="al" style="margin:1.2rem 0 .5rem;display:block;">Pre-Book a Client</div>
-        <p style="font-size:.62rem;color:var(--muted);margin-bottom:.6rem;line-height:1.7;">Pre-book an existing package client for their next session. No payment needed — slot is blocked automatically and both you and the client get a confirmation email.</p>
+        <div class="al" style="margin:1.2rem 0 .5rem;display:block;">Book In a Client (DM / phone bookings)</div>
+        <p style="font-size:.62rem;color:var(--muted);margin-bottom:.6rem;line-height:1.7;">For clients who booked with you by DM, phone or in person. No payment is taken here — the slot is blocked on the website straight away, and a confirmation email goes to the client if you add their email. Works on any date, including days the website is closed for online booking.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.4rem;">
           <div><div class="al">Client Name</div><input class="ai" id="pb-name" placeholder="Full name"/></div>
-          <div><div class="al">Phone</div><input class="ai" id="pb-phone" placeholder="07..."/></div>
+          <div><div class="al">Phone (optional)</div><input class="ai" id="pb-phone" placeholder="07..."/></div>
         </div>
-        <div class="al">Client Email (for confirmation)</div>
+        <div class="al">Client Email (optional — for their confirmation)</div>
         <input class="ai" id="pb-email" type="email" placeholder="client@email.com" style="margin-bottom:.4rem;"/>
         <div class="al">Service</div>
         <select class="ai" id="pb-service" style="margin-bottom:.4rem;cursor:pointer;">
           <option value="">Select service...</option>
-          <option>30 Minute Whitening Session</option>
-          <option>45 Minute Whitening Session</option>
-          <option>60 Minute Whitening Session</option>
-          <option>90 Minute Premium Session</option>
         </select>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.4rem;">
           <div><div class="al">Date</div><input type="date" class="ai" id="pb-date" onchange="loadPbTimes()"/></div>
           <div><div class="al">Time (e.g. 14:15)</div><input type="time" class="ai" id="pb-time"/></div>
         </div>
-        <button class="rb" onclick="submitPreBook()">Pre-Book &amp; Send Confirmation</button>
+        <div class="al">Note (optional)</div>
+        <input class="ai" id="pb-note" placeholder="e.g. Booked by DM, paid deposit by bank transfer" style="margin-bottom:.4rem;"/>
+        <button class="rb" onclick="submitPreBook()">Book In Client</button>
         <div id="pb-status" style="font-size:.65rem;color:var(--gold2);margin-top:.4rem;"></div>
 
         <div class="al" style="margin:1.2rem 0 .5rem;display:block;">All Bookings (newest first)</div>
@@ -975,7 +973,7 @@ async function init(){
   applyBookWindow();
 }
 
-function renderAll(){renderSvcs();renderRevs();renderBkSvcs();renderPubGallery();}
+function renderAll(){renderSvcs();renderRevs();renderBkSvcs();renderPubGallery();renderPbServices();}
 
 function renderSvcs(){
   var g=document.getElementById('svc-grid');
@@ -1436,7 +1434,7 @@ async function saveSvcs(){
   await set('services',editSvcs);
   await set('svcsV',2);
   svcs=editSvcs.slice();
-  renderSvcs();renderBkSvcs();alert('Saved!');
+  renderSvcs();renderBkSvcs();renderPbServices();alert('Saved!');
 }
 
 // ── BOOKING POLICIES ────────────────────────────────────────────
@@ -1743,6 +1741,18 @@ function renderBlkList(){
 }
 
 // ── ADMIN PRE-BOOKING ───────────────────────────────────────────
+// Content Client Offer sessions (filmed appointments) — booked by DM, so they're only bookable here.
+const CONTENT_SVCS=[
+  {cat:'Content Client Offer',name:'45 Minute Content Session',duration:'1h 15m',price:'£55'},
+  {cat:'Content Client Offer',name:'60 Minute Content Session',duration:'1h 30m',price:'£70'},
+];
+function pbServices(){return svcs.concat(CONTENT_SVCS.filter(c=>!svcs.some(s=>s.name===c.name)));}
+function renderPbServices(){
+  var sel=document.getElementById('pb-service');if(!sel)return;
+  var cur=sel.value;
+  sel.innerHTML='<option value="">Select service...</option>'+pbServices().map(s=>`<option value="${s.name.replace(/"/g,'&quot;')}">${s.name}${s.price?' — '+s.price:''}</option>`).join('');
+  sel.value=cur;
+}
 function loadPbTimes(){
   // Time is now a free input — just clear it when date changes
   document.getElementById('pb-time').value='';
@@ -1756,9 +1766,11 @@ async function submitPreBook(){
   var date=document.getElementById('pb-date').value;
   var time=document.getElementById('pb-time').value;
   var status=document.getElementById('pb-status');
-  if(!name||!phone||!service||!date||!time){alert('Please fill in all fields');return;}
-  var svc=svcs.find(s=>s.name===service)||{duration:'1h'};
-  var booking={service:service,name:name,phone:phone,email:email,date:date,time:time,duration:svc.duration,notes:'Pre-booked by Ari',ts:new Date().toISOString(),via:'prebook',paid:true,preBooked:true};
+  var note=(document.getElementById('pb-note')||{}).value||'';note=note.trim();
+  var missing=[];if(!name)missing.push('client name');if(!service)missing.push('service');if(!date)missing.push('date');if(!time)missing.push('time');
+  if(missing.length){alert('Please add the '+missing.join(', ')+'.');return;}
+  var svc=pbServices().find(s=>s.name===service)||{duration:'1h'};
+  var booking={service:service,name:name,phone:phone,email:email,date:date,time:time,duration:svc.duration,notes:note?('Booked in by Ari — '+note):'Booked in by Ari',ts:new Date().toISOString(),via:'prebook',paid:true,preBooked:true};
   var fbRes=await push('bookings',booking);
   if(fbRes&&fbRes.name)booking.fbKey=fbRes.name;
   blockSlotsForBooking(booking);
@@ -1768,7 +1780,7 @@ async function submitPreBook(){
     var pbAriBody=
       'PRE-BOOKED (by Ari) — Clean Smiles by Ari\n\n'+
       'Client: '+name+'\n'+
-      'Phone: '+phone+'\n'+
+      (phone?'Phone: '+phone+'\n':'')+
       (email?'Email: '+email+'\n':'')+
       'Service: '+service+'\n'+
       'Date: '+date+'\n'+
@@ -1781,8 +1793,8 @@ async function submitPreBook(){
       message:pbAriBody
     })});
   }catch(e){}
-  await sendClientEmail({service,name,phone,email,date,time,isPackage:false},true);
-  if(status)status.textContent=email?'Pre-booked! Slot blocked — confirmation sent to you and the client.':'Pre-booked! Slot blocked and your confirmation sent.';
+  if(email)await sendClientEmail({service,name,phone,email,date,time,isPackage:false},true);
+  if(status)status.textContent=email?'Booked in! Slot blocked — confirmation sent to you and the client.':'Booked in! Slot blocked on the website.';
   setTimeout(()=>{if(status)status.textContent='';},4000);
   document.getElementById('pb-name').value='';
   document.getElementById('pb-phone').value='';
@@ -1790,6 +1802,7 @@ async function submitPreBook(){
   document.getElementById('pb-service').value='';
   document.getElementById('pb-date').value='';
   document.getElementById('pb-time').value='';
+  if(document.getElementById('pb-note'))document.getElementById('pb-note').value='';
   renderAdmCal();loadBk();
 }
 
