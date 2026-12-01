@@ -856,7 +856,7 @@ const IK_URL_ENDPOINT='https://ik.imagekit.io/exdcovdca';
 const IK_PUBLIC_KEY='public_8Z4IvQYiflTkcYrfRCd7ArJneC0=';
 const STRIPE_PK='pk_live_51TTLqmQYPSIyWBj02VboujiHEEVNELwHdlLPfuPfD8x028ZhmKhY1MRnuvW1MRpKKZlK1XSKCxjByAxU4oFYRDCB007VvBvlkS';
 
-// Ari's price list (from her Instagram). Edit here to change the main session prices.
+// Ari's price list (from her Instagram). Used until she saves services in the admin — after that her admin list wins.
 const PRICE_LIST={'90':'£100','60':'£85','45':'£75','30':'£50'};
 
 const DEF_SVCS=[
@@ -937,16 +937,19 @@ async function init(){
     Object.values(bkData).filter(Boolean).forEach(b=>{if(b.paid)blockSlotsForBooking(b);});
   }
   var savedSvcs=await get('services');
+  // svcsV>=2 = Ari has saved her services in the admin since the price-list update,
+  // so her admin list is used exactly as saved (including any removed packages / prices she changed).
+  var svcsV=await get('svcsV');
   if(savedSvcs&&Array.isArray(savedSvcs)&&savedSvcs.length)svcs=savedSvcs;
   else if(savedSvcs&&typeof savedSvcs==='object'&&!Array.isArray(savedSvcs)){var arr=Object.values(savedSvcs).filter(Boolean);if(arr.length)svcs=arr;}
-  // Main session prices always follow Ari's current price list (PRICE_LIST below)
-  svcs.forEach(s=>{
+  // Until she saves in the admin, main session prices follow her Instagram price list (PRICE_LIST)
+  if(!(svcsV>=2)) svcs.forEach(s=>{
     if(/student/i.test(s.name||'')||s.isPackage)return;
     var m=String(s.name||'').match(/^(\d+)\s*Minute/i);
     if(m&&PRICE_LIST[m[1]])s.price=PRICE_LIST[m[1]];
   });
   // Always ensure packages from DEF_SVCS are present — they are never saved to Firebase
-  DEF_SVCS.filter(s=>s.isPackage).forEach(p=>{if(!svcs.some(s=>s.name===p.name))svcs.push(p);});
+  if(!(svcsV>=2)) DEF_SVCS.filter(s=>s.isPackage).forEach(p=>{if(!svcs.some(s=>s.name===p.name))svcs.push(p);});
   renderAll();
   var d=new Date(),mn=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   var inp=document.getElementById('bk-date');if(inp)inp.min=mn;
@@ -1384,6 +1387,7 @@ async function uploadSvcImage(i,inp){
 }
 async function saveSvcs(){
   await set('services',editSvcs);
+  await set('svcsV',2);
   svcs=editSvcs.slice();
   renderSvcs();renderBkSvcs();alert('Saved!');
 }
