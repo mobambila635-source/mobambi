@@ -1,0 +1,9 @@
+{
+  "name": "cleansmilesbyari-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clean Smiles by Ari — teeth whitening booking site",
+  "scripts": {
+    "dev": "python3 -m http.server 8125"
+  }
+}

@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Clean Smiles by Ari — Cosmetic Teeth Whitening · Nottingham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --white:#a2a2a2;
+  --cream:#8f8f8f;
+  --gold:#523f14;
+  --gold2:#3d2f0f;
+  --goldfaint:rgba(82,63,20,.18);
+  --goldborder:rgba(82,63,20,.4);
+  --ink:#242424;
+  --muted:#474747;
+  --border:#808080;
+  --borderl:#949494;
+  --card:#adadad;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-thumb{background:var(--gold);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:rgba(162,162,162,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--goldborder);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;letter-spacing:.08em;color:var(--ink);cursor:pointer;user-select:none;line-height:1.1;text-align:center;position:absolute;left:50%;transform:translateX(-50%);touch-action:manipulation;}
+.nav-logo span{color:var(--gold);}
+.nav-logo small{display:block;font-family:'Jost',sans-serif;font-weight:300;font-size:.38rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.1rem;}
+.nav-menu{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:4px;}
+.nav-menu span{display:block;width:20px;height:1px;background:var(--ink);}
+.nav-book-btn{font-family:'Jost',sans-serif;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;background:none;border:1px solid var(--goldborder);color:var(--gold2);padding:.38rem .9rem;cursor:pointer;}
+
+/* MOBILE MENU */
+#mob-menu{position:fixed;inset:0;background:var(--white);z-index:600;display:none;flex-direction:column;padding:5rem 2rem 2rem;transform:translateX(-100%);transition:transform .32s ease;}
+#mob-menu.open{display:flex;transform:translateX(0);}
+.mm-x{position:absolute;top:1.2rem;right:1.5rem;background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--muted);}
+.mm-link{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;color:var(--ink);text-decoration:none;padding:.6rem 0;border-bottom:1px solid var(--borderl);display:block;}
+.mm-contact{margin-top:1.5rem;}
+.mm-contact a{font-size:.72rem;color:var(--muted);text-decoration:none;display:block;padding:.3rem 0;letter-spacing:.06em;}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:88px;display:flex;flex-direction:column;background:var(--white);position:relative;overflow:hidden;}
+.hero-gold-line{position:absolute;top:88px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.hero-img{flex:1;position:relative;background:var(--cream);min-height:55vh;overflow:hidden;}
+.hero-img-bg{position:absolute;inset:0;background-size:cover;background-position:center top;opacity:.9;}
+.hero-img-fade{position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,var(--white),transparent);}
+.hero-body{padding:2rem 1.5rem 0;background:var(--white);}
+@media(min-width:768px){
+  .pol-grid{grid-template-columns:1fr 1fr;}
+  .hero-img{min-height:78vh;}
+  .hero-body{padding:3rem 3rem 0;max-width:700px;}
+  .hero-h{font-size:clamp(3rem,9vw,8rem);}
+  .hero-sub{max-width:420px;}
+}
+.hero-eyebrow{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;}
+.hero-eyebrow-line{width:20px;height:1px;background:var(--gold);}
+.hero-eyebrow span{font-size:.5rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold2);}
+.hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,12vw,7rem);line-height:.88;font-weight:300;color:var(--ink);}
+.hero-h em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:.78rem;color:var(--muted);line-height:1.9;margin:1rem 0 1.8rem;max-width:300px;}
+.hero-btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-gold{background:var(--gold);color:var(--white);padding:.82rem 1.8rem;font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--goldborder);padding:.82rem 1.8rem;font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--goldborder);}
+.h-stat{padding:1rem 1.5rem;border-right:1px solid var(--goldborder);}
+.h-stat:last-child{border-right:none;}
+.h-stat-n{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--gold);}
+.h-stat-l{font-size:.46rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:.1rem;}
+
+/* GOLD TICKER */
+.ticker-wrap{background:var(--gold);overflow:hidden;padding:.42rem 0;}
+.ticker{display:flex;gap:2.5rem;white-space:nowrap;animation:tck 22s linear infinite;width:max-content;}
+@keyframes tck{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker span{font-family:'Jost',sans-serif;font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(254,254,254,.85);}
+.ticker b{color:rgba(254,254,254,.3);font-weight:300;}
+
+/* PAGE VIEWS */
+.page{display:none;}
+.page.active{display:block;}
+
+/* SECTIONS */
+.sec{padding:4.5rem 1.5rem;}
+.sec-eyebrow{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;}
+.sec-eyebrow-line{width:16px;height:1px;background:var(--gold);}
+.sec-eyebrow span{font-size:.48rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);}
+.sec-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,4.5rem);font-weight:300;line-height:.92;color:var(--ink);margin-bottom:2rem;}
+.sec-h em{font-style:italic;color:var(--gold);}
+
+/* SERVICES */
+#services{background:var(--white);}
+.svc-cat-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;letter-spacing:.08em;color:var(--gold2);border-bottom:1px solid var(--goldborder);padding-bottom:.5rem;margin-bottom:.5rem;margin-top:2rem;}
+.svc-cat-title:first-child{margin-top:0;}
+.svc-list{display:flex;flex-direction:column;}
+.svc-row{display:flex;justify-content:space-between;align-items:flex-start;padding:1rem 1.2rem;border-bottom:1px solid var(--borderl);gap:1rem;transition:background .2s;background:var(--white);position:relative;}
+.svc-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .3s;}
+.svc-row:hover{background:var(--cream);}
+.svc-row:hover::before{transform:scaleY(1);}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-weight:400;color:var(--ink);margin-bottom:.15rem;}
+.svc-duration{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.svc-desc{font-size:.68rem;line-height:1.7;color:var(--muted);margin-top:.3rem;max-width:240px;}
+.svc-right{text-align:right;flex-shrink:0;}
+.svc-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--gold2);margin-bottom:.4rem;}
+.svc-book-pill{background:var(--ink);color:var(--white);padding:.42rem .9rem;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;}
+.svc-badge{display:inline-block;font-size:.42rem;letter-spacing:.18em;text-transform:uppercase;background:var(--goldfaint);color:var(--gold2);padding:.12rem .45rem;border:1px solid var(--goldborder);margin-bottom:.3rem;}
+.svc-img{width:52px;height:52px;object-fit:cover;flex-shrink:0;border:1px solid var(--goldborder);}
+.svc-row-body{display:flex;gap:.7rem;align-items:flex-start;}
+
+/* BOOKING */
+#booking{background:var(--cream);}
+.bk-wrap{max-width:520px;}
+.bk-steps{display:flex;border:1px solid var(--goldborder);margin-bottom:2rem;}
+.bk-si{flex:1;text-align:center;padding:.58rem .3rem;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--goldborder);transition:all .2s;}
+.bk-si:last-child{border-right:none;}
+.bk-si.on{background:var(--gold);color:var(--white);}
+.bk-panel{display:none;}
+.bk-panel.on{display:block;}
+.bk-svc-list{display:flex;flex-direction:column;gap:1px;background:var(--goldborder);margin-bottom:1.2rem;}
+.bk-svc-item{background:var(--white);padding:.9rem 1.1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s;}
+.bk-svc-item:hover,.bk-svc-item.picked{background:var(--goldfaint);}
+.bk-svc-item.picked{border-left:2px solid var(--gold);}
+.bk-svc-nm{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--ink);}
+.bk-svc-pr{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--gold2);}
+.fi-lbl{font-size:.48rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.28rem;}
+.fi{width:100%;background:var(--white);border:1px solid var(--border);color:var(--ink);padding:.72rem .9rem;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;margin-bottom:.9rem;transition:border-color .2s;}
+.fi:focus{border-color:var(--gold);}
+.fi option{background:var(--white);}
+textarea.fi{resize:vertical;min-height:72px;}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.bk-closed-msg{background:var(--white);border:1px solid var(--goldborder);padding:.8rem 1rem;margin-bottom:.9rem;font-size:.7rem;color:var(--muted);display:none;}
+.bk-nav{display:flex;gap:.5rem;margin-top:.8rem;}
+.bk-btn{padding:.82rem 1.6rem;font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border:none;transition:all .2s;}
+.bk-btn.primary{background:var(--gold);color:var(--white);}
+.bk-btn.primary:hover{background:var(--gold2);}
+.bk-btn.ghost{background:transparent;border:1px solid var(--goldborder);color:var(--muted);}
+.bk-summary-box{background:var(--white);border:1px solid var(--goldborder);padding:1.2rem;margin-bottom:1.2rem;}
+.bk-sum-row{display:flex;justify-content:space-between;padding:.42rem 0;border-bottom:1px solid var(--borderl);font-size:.75rem;}
+.bk-sum-row:last-child{border-bottom:none;}
+.bk-sum-l{color:var(--muted);}
+.bk-sum-r{color:var(--ink);}
+.bk-final{display:flex;flex-direction:column;gap:.5rem;}
+.bk-wa{background:var(--ink);color:var(--white);border:none;padding:.95rem;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;width:100%;}
+.bk-wa:hover{background:var(--gold);}
+.bk-em{background:transparent;color:var(--ink);border:1px solid var(--goldborder);padding:.95rem;font-family:'Jost',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;width:100%;}
+.dep-note{font-size:.62rem;color:var(--muted);line-height:1.7;text-align:center;margin-top:.8rem;}
+.bk-selected-box{background:var(--white);border:1px solid var(--goldborder);padding:.9rem 1.1rem;margin-bottom:1.2rem;display:none;justify-content:space-between;align-items:center;}
+.bk-sel-name{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--ink);}
+.bk-sel-change{background:none;border:1px solid var(--goldborder);color:var(--muted);padding:.28rem .6rem;font-family:'Jost',sans-serif;font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;}
+
+/* POLICIES */
+#policies{background:var(--white);}
+.pol-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--goldborder);margin-top:1.5rem;}
+.pol-card{background:var(--cream);padding:1.3rem;}
+.pol-ico{margin-bottom:.6rem;display:flex;align-items:center;}
+.pol-title{font-family:'Cormorant Garamond',serif;font-size:.9rem;font-weight:400;color:var(--gold2);margin-bottom:.4rem;}
+.pol-text{font-size:.68rem;line-height:1.8;color:var(--muted);}
+.explore-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--goldborder);margin-top:1.5rem;}
+.explore-card{background:var(--white);padding:1.3rem;text-decoration:none;display:flex;flex-direction:column;gap:.3rem;cursor:pointer;transition:background .2s;}
+.explore-card:hover{background:var(--cream);}
+.explore-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--ink);}
+.explore-sub{font-size:.6rem;color:var(--muted);letter-spacing:.02em;}
+
+/* PREP */
+#prep{background:var(--cream);border-top:1px solid var(--goldborder);}
+.prep-list{display:flex;flex-direction:column;gap:1px;background:var(--goldborder);margin-top:1.5rem;}
+.prep-item{background:var(--white);padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:flex-start;}
+.prep-bullet{color:var(--gold);font-size:.7rem;flex-shrink:0;margin-top:.2rem;}
+.prep-text{font-size:.72rem;line-height:1.75;color:var(--muted);}
+
+/* REVIEWS */
+#reviews{background:var(--white);}
+.rev-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;}
+.leave-btn{background:none;border:1px solid var(--goldborder);color:var(--gold2);padding:.45rem 1rem;font-family:'Jost',sans-serif;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;}
+.rev-stack{display:flex;flex-direction:column;gap:1px;background:var(--goldborder);}
+.rev-card{background:var(--white);padding:1.3rem 1.4rem;}
+.rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;}
+.rev-stars{color:var(--gold);font-size:.68rem;letter-spacing:.1em;}
+.rev-date{font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.rev-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;line-height:1.8;color:rgba(168,134,58,.5);margin-bottom:.55rem;}
+.rev-author{font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.rev-svc{display:inline-block;font-size:.44rem;letter-spacing:.16em;text-transform:uppercase;background:var(--goldfaint);color:var(--gold2);padding:.12rem .45rem;border:1px solid var(--goldborder);margin-top:.35rem;}
+
+/* CONTACT */
+#contact{background:var(--cream);border-top:1px solid var(--goldborder);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--goldborder);margin-top:1.5rem;}
+.cc{background:var(--white);padding:1.2rem;text-decoration:none;transition:background .2s;}
+.cc:hover{background:var(--goldfaint);}
+.cc-lbl{font-size:.44rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem;display:block;}
+.cc-val{font-size:.82rem;color:var(--ink);}
+.hours-card{background:var(--white);padding:1.2rem;grid-column:span 2;}
+.hours-lbl{font-size:.44rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.6rem;}
+.hours-row{display:flex;justify-content:space-between;font-size:.7rem;padding:.3rem 0;border-bottom:1px solid var(--borderl);color:var(--muted);}
+.hours-row:last-child{border-bottom:none;}
+.hours-row span{color:var(--ink);}
+.hours-row.closed span{color:var(--muted);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:2rem 1.5rem;}
+.foot-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;}
+.foot-logo{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:rgba(254,254,254,.2);letter-spacing:.08em;}
+.foot-logo span{color:var(--gold);}
+.foot-links{display:flex;gap:1.2rem;}
+.foot-links a{font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(254,254,254,.2);text-decoration:none;}
+.foot-copy{font-size:.46rem;letter-spacing:.1em;color:rgba(254,254,254,.08);}
+
+/* GALLERY (public) */
+#gallery{background:var(--cream);border-top:1px solid var(--goldborder);}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:1.2rem;}
+.gal-item{position:relative;overflow:hidden;aspect-ratio:1;cursor:pointer;background:var(--border);}
+.gal-item img,.gal-item video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s;}
+.gal-item:hover img,.gal-item:hover video{transform:scale(1.04);}
+.gal-vid-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:28px;background:rgba(168,134,58,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.gal-vid-icon::after{content:'';border-left:9px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px;}
+.gal-empty{font-size:.7rem;color:var(--muted);padding:2rem 0;grid-column:1/-1;}
+/* GALLERY LIGHTBOX */
+#gal-lb{position:fixed;inset:0;background:rgba(168,134,58,.94);z-index:9997;display:none;align-items:center;justify-content:center;padding:1rem;}
+#gal-lb img,#gal-lb video{max-width:92vw;max-height:88vh;object-fit:contain;}
+.lb-x{position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:rgba(254,254,254,.6);cursor:pointer;font-size:1.4rem;line-height:1;}
+
+/* ADMIN GALLERY */
+.ag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:.8rem;}
+.ag-thumb{position:relative;aspect-ratio:1;background:var(--border);overflow:hidden;}
+.ag-thumb img,.ag-thumb video{width:100%;height:100%;object-fit:cover;display:block;}
+.ag-del{position:absolute;top:2px;right:2px;background:rgba(180,30,30,.9);color:#fff;border:none;width:20px;height:20px;font-size:.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.ag-type{position:absolute;bottom:0;left:0;right:0;font-size:.38rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(168,134,58,.55);color:rgba(254,254,254,.7);padding:.1rem .3rem;}
+
+/* ADMIN CALENDAR */
+.adm-cal-nav{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem;}
+.adm-cal-title{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--ink);flex:1;text-align:center;}
+.adm-cal-btn{background:none;border:1px solid var(--goldborder);color:var(--muted);padding:.22rem .55rem;cursor:pointer;font-size:.75rem;}
+.adm-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:1rem;}
+.adm-cal-hd{text-align:center;font-size:.42rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:.22rem 0;}
+.adm-cal-day{text-align:center;padding:.38rem .2rem;font-size:.68rem;cursor:pointer;border:1px solid transparent;transition:all .15s;}
+.adm-cal-day:hover{background:var(--goldfaint);border-color:var(--goldborder);}
+.adm-cal-day.has-bk{background:var(--goldfaint);border-color:var(--goldborder);color:var(--gold2);font-weight:500;}
+.adm-cal-day.sel{background:var(--gold);color:var(--white);border-color:var(--gold);}
+.adm-cal-day.past{color:var(--border);cursor:default;}
+.adm-cal-day.past:hover{background:transparent;border-color:transparent;}
+.adm-cal-slots{background:var(--cream);border:1px solid var(--goldborder);padding:.8rem;margin-bottom:1rem;}
+.adm-cal-slot-row{display:flex;justify-content:space-between;align-items:flex-start;padding:.35rem 0;border-bottom:1px solid var(--borderl);font-size:.68rem;}
+.adm-cal-slot-row:last-child{border-bottom:none;}
+.adm-cal-day.has-blk{background:#fbe6e6;border-color:#c95656;color:#c0392b;font-weight:500;}
+.adm-cal-day.has-blk-partial{background:#fdf3e2;border-color:#e0a94f;color:#a8781f;font-weight:500;}
+.blk-day-editor{background:var(--cream);border:1px solid var(--goldborder);padding:.8rem;margin-bottom:1rem;}
+.blk-slot-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin:.5rem 0;}
+.blk-slot-check{display:flex;align-items:center;gap:.3rem;font-size:.6rem;color:var(--ink);cursor:pointer;}
+.blk-legend{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:.8rem;font-size:.55rem;color:var(--muted);}
+.blk-legend span{display:flex;align-items:center;gap:.3rem;}
+.blk-legend i{width:10px;height:10px;display:inline-block;border:1px solid;}
+
+/* BOOKING SUCCESS OVERLAY */
+#bk-success{position:fixed;inset:0;background:var(--white);z-index:10001;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;}
+.bks-icon{width:52px;height:52px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;}
+.bks-icon svg{width:22px;height:22px;}
+.bks-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,8vw,3.2rem);font-weight:300;line-height:1;color:var(--ink);margin-bottom:.8rem;}
+.bks-h em{font-style:italic;color:var(--gold);}
+.bks-sub{font-size:.75rem;color:var(--muted);line-height:1.9;max-width:280px;margin:0 auto 1.6rem;}
+.bks-detail{background:var(--cream);border:1px solid var(--goldborder);padding:1rem 1.2rem;max-width:300px;width:100%;margin:0 auto 1.6rem;text-align:left;}
+.bks-row{display:flex;justify-content:space-between;font-size:.72rem;padding:.3rem 0;border-bottom:1px solid var(--borderl);}
+.bks-row:last-child{border-bottom:none;}
+.bks-row span{color:var(--muted);}
+.bks-row strong{color:var(--ink);}
+
+/* REV MODAL */
+#rev-modal{position:fixed;inset:0;background:rgba(168,134,58,.88);z-index:9998;display:none;align-items:center;justify-content:center;padding:1rem;}
+.rm-box{background:var(--white);border:1px solid var(--goldborder);padding:2rem;max-width:360px;width:100%;position:relative;max-height:90vh;overflow-y:auto;}
+.rm-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;margin-bottom:1.1rem;}
+.rm-x{position:absolute;top:.9rem;right:1rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;}
+
+/* ADMIN */
+#admin{position:fixed;inset:0;background:var(--white);z-index:10000;display:none;overflow-y:auto;}
+.adm-bar{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--goldborder);position:sticky;top:0;background:var(--white);z-index:2;}
+.adm-logo{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--gold2);letter-spacing:.08em;}
+.adm-body{padding:1.5rem;max-width:660px;margin:0 auto;}
+.adm-login{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:.8rem;}
+.adm-tabs{display:flex;border-bottom:1px solid var(--goldborder);margin-bottom:1.4rem;overflow-x:auto;}
+.at{padding:.5rem .9rem;font-family:'Jost',sans-serif;font-size:.52rem;letter-spacing:.16em;text-transform:uppercase;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;color:var(--muted);flex-shrink:0;}
+.at.on{color:var(--gold2);border-bottom-color:var(--gold);}
+.ap{display:none;}.ap.on{display:block;}
+.al{font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.28rem;}
+.ai{width:100%;background:var(--cream);border:1px solid var(--border);color:var(--ink);padding:.65rem .9rem;font-family:inherit;font-size:.82rem;outline:none;margin-bottom:.5rem;}
+.ai:focus{border-color:var(--gold);}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:.5rem;}
+.pt{position:relative;}
+.pt img,.pt video{width:100%;aspect-ratio:1;object-fit:cover;display:block;}
+.pt-cl{font-size:.42rem;color:var(--muted);padding:.12rem .28rem;background:var(--cream);text-transform:uppercase;}
+.db{position:absolute;top:2px;right:2px;background:rgba(180,30,30,.9);color:#fff;border:none;width:18px;height:18px;font-size:.55rem;cursor:pointer;}
+.se{background:var(--cream);border:1px solid var(--border);padding:.85rem;margin-bottom:.45rem;}
+.se input,.se textarea,.se select{width:100%;background:var(--white);border:1px solid var(--border);color:var(--ink);padding:.48rem .7rem;font-family:inherit;font-size:.78rem;outline:none;margin-bottom:.28rem;}
+.se-img-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem;}
+.se-img-thumb{width:56px;height:56px;border:1px dashed var(--goldborder);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;flex-shrink:0;}
+.se-img-thumb img{width:100%;height:100%;object-fit:cover;}
+.se-img-thumb span{font-size:.4rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:.2rem;line-height:1.4;}
+.se-img-remove{background:none;border:1px solid var(--border);color:var(--muted);padding:.3rem .6rem;font-family:inherit;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;}
+.br-row{background:var(--cream);border:1px solid var(--border);padding:.85rem;margin-bottom:.4rem;font-size:.7rem;color:var(--muted);}
+.rb{background:var(--gold);color:var(--white);padding:.72rem;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;width:100%;}
+.rb:hover{background:var(--gold2);}
+.cp-box{background:var(--cream);border:1px solid var(--border);padding:.85rem;margin-bottom:.9rem;}
+#payment-element{margin-top:.5rem;}
+.dep-note.err{color:#c0392b;}
+</style>
+<script src="https://js.stripe.com/v3/" defer></script>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu">
+  <button class="mm-x" onclick="closeMenu()">✕</button>
+  <a class="mm-link" href="#" onclick="showPage('home');return false;">Home</a>
+  <a class="mm-link" href="#" onclick="showPage('services');return false;">Services</a>
+  <a class="mm-link" href="#" onclick="showPage('booking');return false;">Book</a>
+  <a class="mm-link" href="#" onclick="showPage('policies');return false;">Policies</a>
+  <a class="mm-link" href="#" onclick="showPage('prep');return false;">Before Your Appointment</a>
+  <a class="mm-link" href="#" onclick="showPage('gallery');return false;">Gallery</a>
+  <a class="mm-link" href="#" onclick="showPage('reviews');return false;">Reviews</a>
+  <a class="mm-link" href="#" onclick="showPage('contact');return false;">Contact</a>
+  <a class="mm-link" href="#" onclick="closeMenu();openCancelModal();return false;" style="color:var(--muted);font-size:1.4rem;">Cancel / Reschedule</a>
+  <div class="mm-contact">
+    <a href="https://instagram.com/cleansmilesbyari">@cleansmilesbyari</a>
+    <a href="mailto:cleansmilesbyari@gmail.com">cleansmilesbyari@gmail.com</a>
+  </div>
+</div>
+
+<!-- BOOKING SUCCESS OVERLAY -->
+<div id="bk-success">
+  <div class="bks-icon">
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11.5l5 5 9-9" stroke="#523f14" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h2 class="bks-h">You're <em>Booked!</em></h2>
+  <p class="bks-sub">Your deposit has been received. Ari will be in touch shortly to confirm your appointment.</p>
+  <div class="bks-detail" id="bks-detail"></div>
+  <button class="btn-gold" onclick="document.getElementById('bk-success').style.display='none';">Back to Site</button>
+  <p style="margin-top:1.2rem;font-size:.62rem;color:var(--muted);">Need to cancel or reschedule? <a href="#" onclick="document.getElementById('bk-success').style.display='none';openCancelModal();return false;" style="color:var(--gold);">Click here</a></p>
+</div>
+
+<!-- GALLERY LIGHTBOX -->
+<div id="gal-lb" onclick="closeLB()">
+  <button class="lb-x" onclick="closeLB()">&#x2715;</button>
+  <img id="lb-img" src="" alt="" style="display:none;"/>
+  <video id="lb-vid" src="" controls style="display:none;" onclick="event.stopPropagation()"></video>
+</div>
+
+<!-- REV MODAL -->
+<div id="rev-modal">
+  <div class="rm-box">
+    <button class="rm-x" onclick="closeRM()">✕</button>
+    <div class="rm-title">Leave a Review</div>
+    <span class="al">Your Name</span>
+    <input class="ai" id="r-name" placeholder="Your name"/>
+    <span class="al" style="margin-top:.3rem;">Service</span>
+    <select class="ai" id="r-svc" style="cursor:pointer;">
+      <option value="">Select service...</option>
+      <option>90 Minute Premium Session</option>
+      <option>60 Minute Whitening Session</option>
+      <option>45 Minute Whitening Session</option>
+      <option>30 Minute Whitening Session</option>
+      <option>Top-Up Session</option>
+      <option>Duo Session</option>
+      <option>Student Session</option>
+    </select>
+    <span class="al" style="margin:.4rem 0 .3rem;display:block;">Rating</span>
+    <div id="star-row" style="display:flex;gap:.4rem;font-size:1.8rem;margin-bottom:.9rem;"></div>
+    <span class="al">Your Review</span>
+    <textarea class="ai" id="r-text" style="min-height:80px;resize:vertical;" placeholder="Tell people about your experience..."></textarea>
+    <button class="rb" onclick="submitRev()">Submit Review</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin">
+  <div class="adm-bar">
+    <span class="adm-logo">Clean Smiles · Admin</span>
+    <button onclick="closeAdmin()" style="background:none;border:1px solid var(--goldborder);color:var(--muted);padding:.32rem .8rem;font-family:'Jost',sans-serif;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;">✕ Exit</button>
+  </div>
+  <div class="adm-body">
+    <div id="adm-login" class="adm-login">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;letter-spacing:.06em;">Admin Access</div>
+      <input type="password" class="ai" id="adm-pw" placeholder="Password" style="max-width:240px;text-align:center;" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <div id="adm-err" style="color:#c03030;font-size:.68rem;display:none;">Wrong password</div>
+      <button class="rb" style="max-width:240px;" onclick="doLogin()">Enter</button>
+    </div>
+    <div id="adm-dash" style="display:none;">
+      <div class="adm-tabs">
+        <button class="at on" onclick="aTab('hero',this)">Hero</button>
+        <button class="at" onclick="aTab('services',this)">Services</button>
+        <button class="at" onclick="aTab('gallery',this);renderAdmGallery()">Gallery</button>
+        <button class="at" onclick="aTab('bookings',this);loadBk();renderAdmCal()">Bookings</button>
+        <button class="at" onclick="aTab('reviews',this)">Reviews</button>
+        <button class="at" onclick="aTab('policies',this)">Policies</button>
+      </div>
+
+      <div id="ap-hero" class="ap on">
+        <div class="al" style="margin-bottom:.7rem;display:block;">Site Logo</div>
+        <div id="lgp" style="width:100%;height:100px;background:var(--cream);background-size:contain;background-position:center;background-repeat:no-repeat;margin-bottom:.6rem;border:1px dashed var(--goldborder);display:flex;align-items:center;justify-content:center;">
+          <span id="lgph" style="font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">No logo set — showing text logo</span>
+        </div>
+        <input type="file" id="lgi" accept="image/*" style="display:none;" onchange="uploadLogo(this)"/>
+        <button class="rb" onclick="document.getElementById('lgi').click()" style="margin-bottom:.4rem;">Upload Logo</button>
+        <button onclick="removeLogo()" style="background:none;border:1px solid var(--goldborder);color:var(--muted);padding:.62rem;width:100%;font-family:'Jost',sans-serif;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-top:.35rem;">Remove</button>
+
+        <div class="al" style="margin:1.1rem 0 .7rem;display:block;">Hero Background Image</div>
+        <div id="hbp" style="width:100%;height:170px;background:var(--cream);background-size:cover;background-position:center;margin-bottom:.6rem;border:1px dashed var(--goldborder);display:flex;align-items:center;justify-content:center;">
+          <span id="hbph" style="font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">No image set</span>
+        </div>
+        <input type="file" id="hbi" accept="image/*" style="display:none;" onchange="uploadHB(this)"/>
+        <button class="rb" onclick="document.getElementById('hbi').click()" style="margin-bottom:.4rem;">Upload Image</button>
+        <button onclick="removeHB()" style="background:none;border:1px solid var(--goldborder);color:var(--muted);padding:.62rem;width:100%;font-family:'Jost',sans-serif;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;margin-top:.35rem;">Remove</button>
+      </div>
+
+      <div id="ap-services" class="ap">
+        <div class="al" style="margin-bottom:.8rem;display:block;">Edit Services</div>
+        <div id="svc-edit-list"></div>
+        <button onclick="addSvc()" style="background:none;border:1px dashed var(--goldborder);color:var(--muted);padding:.62rem;width:100%;font-family:'Jost',sans-serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-bottom:.6rem;">+ Add Service</button>
+        <button class="rb" onclick="saveSvcs()">Save Changes</button>
+      </div>
+
+      <div id="ap-policies" class="ap">
+        <div class="al" style="margin-bottom:.8rem;display:block;">Booking Policies</div>
+        <p style="font-size:.62rem;color:var(--muted);line-height:1.7;margin-bottom:.9rem;">Edit the policy cards shown on the site before booking. Add or remove as many as you like.</p>
+        <div id="pol-edit-list"></div>
+        <button onclick="addPol()" style="background:none;border:1px dashed var(--goldborder);color:var(--muted);padding:.62rem;width:100%;font-family:'Jost',sans-serif;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-bottom:.6rem;">+ Add Policy</button>
+        <button class="rb" onclick="savePolicies()">Save Changes</button>
+        <div id="pol-save-msg" style="font-size:.62rem;color:var(--gold2);margin-top:.5rem;text-align:center;"></div>
+      </div>
+
+      <div id="ap-gallery" class="ap">
+        <div class="al" style="margin-bottom:.5rem;display:block;">Gallery — Photos &amp; Videos</div>
+        <p style="font-size:.62rem;color:var(--muted);line-height:1.7;margin-bottom:.7rem;">Upload as many photos and videos as you like. Photos are uploaded to Cloudinary. Videos too. All shown publicly on the Gallery section.</p>
+        <input type="file" id="gal-inp" accept="image/*,video/*" multiple style="display:none;" onchange="uploadGalleryFiles(this)"/>
+        <button class="rb" onclick="document.getElementById('gal-inp').click()" style="margin-bottom:.5rem;">+ Add Photos / Videos</button>
+        <div id="gal-status" style="font-size:.65rem;color:var(--gold2);margin-bottom:.5rem;"></div>
+        <div class="al" style="margin-top:.3rem;" id="gal-count">No media yet</div>
+        <div class="ag-grid" id="adm-gal-grid"></div>
+      </div>
+
+      <div id="ap-bookings" class="ap">
+        <div class="al" style="margin-bottom:.8rem;display:block;">Booking Calendar</div>
+        <div class="adm-cal-nav">
+          <button class="adm-cal-btn" onclick="admCalPrev()">&#x2039;</button>
+          <div class="adm-cal-title" id="adm-cal-title"></div>
+          <button class="adm-cal-btn" onclick="admCalNext()">&#x203a;</button>
+        </div>
+        <div class="adm-cal-grid" id="adm-cal-grid"></div>
+        <div id="adm-cal-slots" class="adm-cal-slots" style="display:none;">
+          <div class="al" id="adm-cal-date-lbl" style="margin-bottom:.5rem;display:block;"></div>
+          <div id="adm-cal-slot-list"></div>
+        </div>
+        <!-- BLOCK DATE/TIME -->
+        <div class="al" style="margin:1.2rem 0 .5rem;display:block;">Block Dates</div>
+        <p style="font-size:.62rem;color:var(--muted);margin-bottom:.6rem;line-height:1.7;">Click a date below to block it fully or block individual time slots.</p>
+        <div class="blk-legend">
+          <span><i style="background:#fbe6e6;border-color:#c95656;"></i>Closed all day</span>
+          <span><i style="background:#fdf3e2;border-color:#e0a94f;"></i>Some times blocked</span>
+        </div>
+        <div class="adm-cal-nav">
+          <button class="adm-cal-btn" onclick="blkCalPrev()">&#x2039;</button>
+          <div class="adm-cal-title" id="blk-cal-title"></div>
+          <button class="adm-cal-btn" onclick="blkCalNext()">&#x203a;</button>
+        </div>
+        <div class="adm-cal-grid" id="blk-cal-grid"></div>
+        <div id="blk-day-editor" class="blk-day-editor" style="display:none;">
+          <div class="al" id="blk-day-date-lbl" style="margin-bottom:.5rem;display:block;"></div>
+          <label class="blk-slot-check" style="margin-bottom:.5rem;"><input type="checkbox" id="blk-day-closed" onchange="renderBlkDaySlots()"/> Closed all day</label>
+          <input class="ai" id="blk-day-reason" placeholder="Reason (optional)" style="margin-bottom:.5rem;"/>
+          <div class="al">Block individual time slots</div>
+          <div class="blk-slot-checks" id="blk-day-slots"></div>
+          <div style="display:flex;gap:.5rem;margin-top:.5rem;">
+            <button class="rb" onclick="saveBlkDay()" style="flex:1;">Save Day</button>
+            <button onclick="clearBlkDay()" style="background:none;border:1px solid var(--goldborder);color:var(--muted);padding:.62rem;font-family:'Jost',sans-serif;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;">Clear</button>
+          </div>
+        </div>
+        <div id="blk-list" style="margin-bottom:1.2rem;"></div>
+
+        <!-- PRE-BOOK CLIENT -->
+        <div class="al" style="margin:1.2rem 0 .5rem;display:block;">Pre-Book a Client</div>
+        <p style="font-size:.62rem;color:var(--muted);margin-bottom:.6rem;line-height:1.7;">Pre-book an existing package client for their next session. No payment needed — slot is blocked automatically and both you and the client get a confirmation email.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.4rem;">
+          <div><div class="al">Client Name</div><input class="ai" id="pb-name" placeholder="Full name"/></div>
+          <div><div class="al">Phone</div><input class="ai" id="pb-phone" placeholder="07..."/></div>
+        </div>
+        <div class="al">Client Email (for confirmation)</div>
+        <input class="ai" id="pb-email" type="email" placeholder="client@email.com" style="margin-bottom:.4rem;"/>
+        <div class="al">Service</div>
+        <select class="ai" id="pb-service" style="margin-bottom:.4rem;cursor:pointer;">
+          <option value="">Select service...</option>
+          <option>30 Minute Whitening Session</option>
+          <option>45 Minute Whitening Session</option>
+          <option>60 Minute Whitening Session</option>
+          <option>90 Minute Premium Session</option>
+        </select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.4rem;">
+          <div><div class="al">Date</div><input type="date" class="ai" id="pb-date" onchange="loadPbTimes()"/></div>
+          <div><div class="al">Time (e.g. 14:15)</div><input type="time" class="ai" id="pb-time"/></div>
+        </div>
+        <button class="rb" onclick="submitPreBook()">Pre-Book &amp; Send Confirmation</button>
+        <div id="pb-status" style="font-size:.65rem;color:var(--gold2);margin-top:.4rem;"></div>
+
+        <div class="al" style="margin:1.2rem 0 .5rem;display:block;">All Bookings (newest first)</div>
+        <div id="bk-list"></div>
+      </div>
+
+      <div id="ap-reviews" class="ap">
+        <div class="al" style="margin-bottom:.8rem;display:block;">Reviews</div>
+        <div id="rev-adm-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-menu" onclick="openMenu()"><span></span><span></span><span></span></button>
+  <div class="nav-logo" id="logo-tap" style="display:flex;flex-direction:column;align-items:center;gap:0;"><img id="nav-logo-img" src="" alt="Clean Smiles by Ari" style="height:64px;width:auto;object-fit:contain;display:none;"/><div id="nav-logo-txt">Clean <span>Smiles</span></div><small id="nav-logo-tag" style="font-family:'Jost',sans-serif;font-weight:300;font-size:.34rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:.05rem;">Cosmetic Teeth Whitening · Nottingham</small></div>
+  <button class="nav-book-btn" onclick="showPage('booking')">Book</button>
+</nav>
+
+<div class="page active" id="page-home">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-gold-line"></div>
+  <div class="hero-img">
+    <div class="hero-img-bg" id="hero-bg-img"></div>
+    <div class="hero-img-fade"></div>
+  </div>
+  <div class="hero-body">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div><span>Nottingham · CPD Accredited &amp; Insured</span></div>
+    <h1 class="hero-h">Brighter<br>Smiles,<br><em>Faster.</em></h1>
+    <p class="hero-sub">Cosmetic teeth whitening by Arianna-Marie. Results in as little as 1–2 sessions. Safe, relaxing and tailored to you.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="showPage('booking')">Book a Session</button>
+      <button class="btn-outline" onclick="showPage('services')">View Services</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat"><div class="h-stat-n">1–2</div><div class="h-stat-l">Sessions for results</div></div>
+    <div class="h-stat"><div class="h-stat-n">CPD</div><div class="h-stat-l">Accredited &amp; Insured</div></div>
+    <div class="h-stat"><div class="h-stat-n">From £15</div><div class="h-stat-l">To secure your slot</div></div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="sec" style="padding-top:2.5rem;">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Explore</span></div>
+  <h2 class="sec-h" style="margin-bottom:0;">Find What You <em>Need</em></h2>
+  <div class="explore-grid">
+    <a href="#" class="explore-card" onclick="showPage('services');return false;"><span class="explore-title">Services</span><span class="explore-sub">See pricing &amp; packages</span></a>
+    <a href="#" class="explore-card" onclick="showPage('booking');return false;"><span class="explore-title">Book Now</span><span class="explore-sub">Reserve your slot</span></a>
+    <a href="#" class="explore-card" onclick="showPage('gallery');return false;"><span class="explore-title">Gallery</span><span class="explore-sub">Before &amp; after results</span></a>
+    <a href="#" class="explore-card" onclick="showPage('reviews');return false;"><span class="explore-title">Reviews</span><span class="explore-sub">What clients say</span></a>
+    <a href="#" class="explore-card" onclick="showPage('policies');return false;"><span class="explore-title">Policies</span><span class="explore-sub">Deposits &amp; cancellations</span></a>
+    <a href="#" class="explore-card" onclick="showPage('prep');return false;"><span class="explore-title">Before Your Appointment</span><span class="explore-sub">How to prepare</span></a>
+    <a href="#" class="explore-card" onclick="showPage('contact');return false;"><span class="explore-title">Contact</span><span class="explore-sub">Get in touch</span></a>
+  </div>
+</section>
+
+</div>
+
+<div class="page" id="page-services">
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>What's Available</span></div>
+  <h2 class="sec-h">Our <em>Services</em></h2>
+  <div id="svc-grid"></div>
+</section>
+</div>
+
+<div class="page" id="page-booking">
+<!-- BOOKING -->
+<section class="sec" id="booking" style="background:var(--cream);">
+  <div class="bk-wrap">
+    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Book a Session</span></div>
+    <h2 class="sec-h" style="margin-bottom:1.5rem;">Book <em>Now</em></h2>
+    <div class="bk-steps">
+      <div class="bk-si on" id="bsi-1">Service</div>
+      <div class="bk-si" id="bsi-2">Details</div>
+      <div class="bk-si" id="bsi-3">Confirm</div>
+      <div class="bk-si" id="bsi-4">Payment</div>
+    </div>
+    <div class="bk-panel on" id="bkp-1">
+      <div class="bk-svc-list" id="bk-svc-list"></div>
+      <div class="bk-nav"><button class="bk-btn primary" onclick="bkNext(1)">Next →</button></div>
+    </div>
+    <div class="bk-panel" id="bkp-2">
+      <div class="bk-selected-box" id="bk-sel-box">
+        <span class="bk-sel-name" id="bk-sel-name"></span>
+        <button class="bk-sel-change" onclick="bkBack(2)">Change</button>
+      </div>
+      <div class="fi-row">
+        <div><span class="fi-lbl">Your Name</span><input class="fi" id="bk-name" placeholder="Full name"/></div>
+        <div><span class="fi-lbl">Phone Number</span><input class="fi" id="bk-phone" placeholder="07..." type="tel"/></div>
+      </div>
+      <span class="fi-lbl">Email Address</span>
+      <input class="fi" id="bk-email" type="email" placeholder="your@email.com"/>
+      <span class="fi-lbl">Preferred Date</span>
+      <input class="fi" id="bk-date" type="date" onchange="updateSlots()"/>
+      <div id="bk-closed-msg" class="bk-closed-msg">Ari is fully booked that day. Please choose another date.</div>
+      <div id="bk-time-wrap" style="display:none;">
+        <span class="fi-lbl">Preferred Time</span>
+        <select class="fi" id="bk-time" style="cursor:pointer;"><option value="">Select a time...</option></select>
+      </div>
+      <span class="fi-lbl">Additional Notes</span>
+      <textarea class="fi" id="bk-notes" placeholder="Any dental sensitivity, medical conditions, or questions..."></textarea>
+      <div class="bk-nav">
+        <button class="bk-btn ghost" onclick="bkBack(2)">← Back</button>
+        <button class="bk-btn primary" onclick="bkNext(2)">Next →</button>
+      </div>
+    </div>
+    <div class="bk-panel" id="bkp-3">
+      <div class="bk-summary-box" id="bk-summary"></div>
+      <div class="bk-final">
+        <button id="deposit-btn" class="bk-wa" onclick="goToPayment(false)" style="background:var(--gold);font-size:.65rem;">Pay £15 Deposit &amp; Book</button>
+        <button id="fullpay-btn" class="bk-wa" onclick="goToPayment(true)" style="display:none;background:var(--ink);color:var(--white);font-size:.65rem;">Pay in Full &amp; Book</button>
+      </div>
+      <p class="dep-note" id="dep-note-text">Pay the £15 non-refundable deposit now to secure your booking. Accepts Apple Pay, Google Pay, Klarna &amp; all major cards.</p>
+      <div class="bk-nav" style="margin-top:.5rem;"><button class="bk-btn ghost" onclick="bkBack(3)">← Back</button></div>
+    </div>
+    <div class="bk-panel" id="bkp-4">
+      <div class="bk-summary-box" id="bk-pay-summary" style="margin-bottom:1rem;"></div>
+      <div id="payment-element"></div>
+      <button id="pay-submit" class="bk-wa" onclick="payNow()" style="margin-top:1rem;background:var(--gold);font-size:.65rem;">Pay Now</button>
+      <p class="dep-note" id="pay-msg"></p>
+      <div class="bk-nav" style="margin-top:.5rem;"><button class="bk-btn ghost" onclick="bkBack(4)">← Back</button></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-policies">
+<!-- POLICIES -->
+<section class="sec" id="policies">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Please Read Before Booking</span></div>
+  <h2 class="sec-h">Booking <em>Policies</em></h2>
+  <div class="pol-grid" id="pol-grid"></div>
+</section>
+</div>
+
+<div class="page" id="page-prep">
+<!-- PREP -->
+<section class="sec" id="prep" style="background:var(--cream);border-top:1px solid var(--goldborder);">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Before Your Appointment</span></div>
+  <h2 class="sec-h">How to <em>Prepare</em></h2>
+  <div class="prep-list">
+    <div class="prep-item"><span class="prep-bullet">✦</span><span class="prep-text">Brush your teeth thoroughly before arriving. Floss if possible. Come with clean teeth for the best results.</span></div>
+    <div class="prep-item"><span class="prep-bullet">✦</span><span class="prep-text">Avoid tea, coffee, red wine, soft drinks, curry, berries and other dark coloured foods and drinks for at least 2-3 hours before your appointment.</span></div>
+    <div class="prep-item"><span class="prep-bullet">✦</span><span class="prep-text">Avoid smoking for at least 2-3 hours before your appointment for the best results.</span></div>
+    <div class="prep-item"><span class="prep-bullet">✦</span><span class="prep-text">Please do not wear lip products such as lipstick, lip gloss, lip balm or tinted balms. This ensures the barrier works effectively and results are not affected.</span></div>
+    <div class="prep-item"><span class="prep-bullet">✦</span><span class="prep-text">Please let me know if you have any dental work, sensitivity, medical conditions or are pregnant. This helps me tailor the treatment to you.</span></div>
+    <div class="prep-item"><span class="prep-bullet">✦</span><span class="prep-text">Avoid alcohol for at least 24 hours before your appointment. Get a good night's sleep and stay hydrated. Arrive on time so we can make the most of your session.</span></div>
+    <div class="prep-item"><span class="prep-bullet">✦</span><span class="prep-text">Everyone's teeth are different and results may vary. I cannot guarantee a specific shade but I promise to give you the best results possible.</span></div>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-gallery">
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Our Work</span></div>
+  <h2 class="sec-h">Before &amp; After <em>Gallery</em></h2>
+  <div class="gal-grid" id="pub-gal-grid">
+    <p class="gal-empty">No media yet — check back soon.</p>
+  </div>
+</section>
+</div>
+
+<div class="page" id="page-reviews">
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="rev-hd">
+    <div>
+      <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Client Feedback</span></div>
+      <h2 class="sec-h" style="margin-bottom:0;">Reviews</h2>
+    </div>
+    <button class="leave-btn" onclick="openRM()">✦ Leave a Review</button>
+  </div>
+  <div class="rev-stack" id="rev-grid"></div>
+</section>
+</div>
+
+<div class="page" id="page-contact">
+<!-- CONTACT -->
+<section class="sec" id="contact" style="background:var(--cream);border-top:1px solid var(--goldborder);">
+  <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Get In Touch</span></div>
+  <h2 class="sec-h">Contact</h2>
+  <div class="contact-grid">
+    <a href="https://instagram.com/cleansmilesbyari" target="_blank" class="cc"><span class="cc-lbl">Instagram</span><span class="cc-val">@cleansmilesbyari</span></a>
+    <a href="https://tiktok.com/@cleansmilesbyari" target="_blank" class="cc"><span class="cc-lbl">TikTok</span><span class="cc-val">@cleansmilesbyari</span></a>
+    <a href="mailto:cleansmilesbyari@gmail.com" class="cc"><span class="cc-lbl">Email</span><span class="cc-val" style="font-size:.72rem;">cleansmilesbyari@gmail.com</span></a>
+    <div class="cc" style="grid-column:span 2;"><span class="cc-lbl">Location</span><span class="cc-val" style="font-size:.72rem;">New salon location coming soon — details to follow.</span></div>
+    <div class="hours-card">
+      <span class="hours-lbl">Opening Hours</span>
+      <div class="hours-row">Fri – Sat <span>9:00 AM – 9:00 PM</span></div>
+      <div class="hours-row">Sun – Thu <span>6:30 PM – Midnight</span></div>
+      <div class="hours-row">Out of hours <span>DM only</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-logo">Clean <span>Smiles</span> by Ari</div>
+    <div class="foot-links">
+      <a href="https://instagram.com/cleansmilesbyari" target="_blank">Instagram</a>
+      <a href="https://tiktok.com/@cleansmilesbyari" target="_blank">TikTok</a>
+      <a href="mailto:cleansmilesbyari@gmail.com">Email</a>
+      <a href="#" onclick="openCancelModal();return false;">Cancel / Reschedule</a>
+    </div>
+  </div>
+  <div class="foot-copy">© 2025 Clean Smiles by Ari · Nottingham · CPD Accredited &amp; Insured · <a href="#" onclick="openPrivacyModal();return false;" style="color:inherit;text-decoration:underline;">Privacy Policy</a></div>
+</footer>
+
+<script>
+const FB='https://zpvisuals2-da861-default-rtdb.firebaseio.com/cleansmilesbyari';
+const WA='447000000000'; // ⚠️ Replace with Ari's actual WhatsApp number
+const EMAIL='cleansmilesbyari@gmail.com';
+const PW='cleansmiles2025';
+const IK_URL_ENDPOINT='https://ik.imagekit.io/exdcovdca';
+const IK_PUBLIC_KEY='public_8Z4IvQYiflTkcYrfRCd7ArJneC0=';
+const STRIPE_PK='pk_live_51TTLqmQYPSIyWBj02VboujiHEEVNELwHdlLPfuPfD8x028ZhmKhY1MRnuvW1MRpKKZlK1XSKCxjByAxU4oFYRDCB007VvBvlkS';
+
+const DEF_SVCS=[
+  // TEETH WHITENING
+  {cat:'Teeth Whitening',name:'90 Minute Premium Session',duration:'2h',price:'£100',desc:'Our most advanced treatment for maximum shade lift and the most noticeable transformation.',badge:''},
+  {cat:'Teeth Whitening',name:'60 Minute Whitening Session',duration:'1h 30m',price:'£85',desc:'A powerful full session designed for deep stain removal and visible whitening results.',badge:''},
+  {cat:'Teeth Whitening',name:'45 Minute Whitening Session',duration:'1h 15m',price:'£70',desc:'Perfect balance of whitening and maintenance, lifting stains and enhancing your natural smile.',badge:''},
+  {cat:'Teeth Whitening',name:'30 Minute Whitening Session',duration:'1h',price:'£50',desc:'A quick express session ideal for a subtle refresh or maintenance.',badge:''},
+  // STUDENT
+  {cat:'Student Discount',name:'90 Minute Premium Session — Student',duration:'2h',price:'£80',desc:'Our most advanced treatment for maximum shade lift. Valid student ID required.',badge:'STUDENT'},
+  {cat:'Student Discount',name:'60 Minute Whitening Session — Student',duration:'1h 30m',price:'£68',desc:'A powerful full session for deep stain removal. Valid student ID required.',badge:'STUDENT'},
+  {cat:'Student Discount',name:'45 Minute Whitening Session — Student',duration:'1h 15m',price:'£56',desc:'Perfect balance of whitening and maintenance. Valid student ID required.',badge:'STUDENT'},
+  // BUNDLES
+  {cat:'Packages',name:'Ultimate Bright — 90min + 2x45min',duration:'3h',price:'£230',desc:'One 90 minute premium session plus two 45 minute sessions for the ultimate long-lasting result.',badge:'PACKAGE',isPackage:true},
+  {cat:'Packages',name:'Confidence Boost — 60min + 2x30min',duration:'2h',price:'£185',desc:'One 60 minute session plus two 30 minute sessions to build and maintain your brightness.',badge:'PACKAGE',isPackage:true},
+  {cat:'Packages',name:'Essential Care — 45min + 2x30min',duration:'1h 45m',price:'£150',desc:'One 45 minute session plus two 30 minute sessions — an easy way into regular whitening.',badge:'PACKAGE',isPackage:true},
+];
+
+const DEF_POLICIES=[
+  {title:'Deposit',text:'A non-refundable deposit is required to secure your booking — £15 for individual sessions. Packages are paid in full upfront. Your deposit goes towards your total appointment cost.'},
+  {title:'Late Arrivals',text:'Please let me know if you will not be on time. Late arrivals may result in a shorter session or rescheduling. If more than 10 minutes late, your appointment may be cancelled and deposit lost.'},
+  {title:'Cancellations',text:'Please give at least 24 hours notice to cancel or reschedule. Less than 24 hours notice or no shows will result in loss of deposit.'},
+];
+var policies=DEF_POLICIES.map(p=>({...p})),editPolicies=[];
+var svcs=DEF_SVCS,crevs=[],selStars=0,hbSrc='',editSvcs=[],bkSvc='';
+var galleryPhotos=[],allBookings={},adminBlocked={};
+var admCalY=new Date().getFullYear(),admCalM=new Date().getMonth(),admCalSel='';
+var blkCalY=new Date().getFullYear(),blkCalM=new Date().getMonth(),blkCalSel='';
+
+function parseDurationToMins(str){
+  if(!str)return 60;
+  var h=str.match(/(\d+)h/i),m=str.match(/(\d+)m/i);
+  return(h?parseInt(h[1])*60:0)+(m?parseInt(m[1]):0)||60;
+}
+function getIsDuo(){
+  var svc=svcs.find(s=>s.name===bkSvc);
+  return !!(svc&&svc.isDuo)||bkSvc.toLowerCase().includes('duo');
+}
+function getIsPackage(){var svc=svcs.find(s=>s.name===bkSvc);return !!(svc&&svc.isPackage);}
+function priceToPence(str){var n=parseFloat(String(str||'0').replace(/[^0-9.]/g,''));return Math.round((n||0)*100);}
+function blockSlotsForBooking(booking){
+  if(!booking||!booking.date||!booking.time)return;
+  var svc=svcs.find(s=>s.name===booking.service);
+  var durStr=booking.duration||(svc?svc.duration:'')||'1h';
+  var mins=parseDurationToMins(durStr);
+  var parts=booking.time.split(':');
+  var startMins=parseInt(parts[0])*60+parseInt(parts[1]);
+  var endMins=startMins+mins;
+  // Start from nearest :00 or :30 at or before start, so 14:15 blocks 14:00 onwards
+  var firstSlot=Math.floor(startMins/30)*30;
+  var pad=n=>String(n).padStart(2,'0');
+  for(var sm=firstSlot;sm<endMins;sm+=30){
+    var slotTime=pad(Math.floor(sm/60))+':'+pad(sm%60);
+    var key=booking.date+'||'+slotTime;
+    if(!allBookings[key])allBookings[key]=sm===firstSlot?booking:{continuation:true,service:booking.service,name:booking.name};
+  }
+}
+
+const get=async p=>{try{return await(await fetch(FB+'/'+p+'.json')).json();}catch{return null;}};
+const set=async(p,d)=>{try{await fetch(FB+'/'+p+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});}catch{}};
+const push=async(p,d)=>{try{return await(await fetch(FB+'/'+p+'.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})).json();}catch{return null;}};
+const del=async p=>{try{await fetch(FB+'/'+p+'.json',{method:'DELETE'});}catch{}};
+
+async function init(){
+  handlePaymentReturn();
+  var[rev,hb,gal,bkData,blkData,lg,pol]=await Promise.allSettled([
+    get('reviews'),get('heroBg'),get('gallery'),get('bookings'),get('adminBlocked'),get('siteLogo'),get('policies')
+  ]).then(r=>r.map(x=>x.status==='fulfilled'?x.value:null));
+  if(pol&&Array.isArray(pol)&&pol.length){policies=pol;renderPolicyCards();}
+  if(blkData&&typeof blkData==='object'){adminBlocked=blkData;}
+  if(hb&&hb.src)applyHB(hb.src);
+  if(lg&&lg.src)applyLogo(lg.src);
+  crevs=rev?Object.values(rev).filter(Boolean):[];
+  if(gal&&typeof gal==='object') galleryPhotos=Object.entries(gal).map(([k,v])=>Object.assign({fbKey:k},v)).filter(Boolean);
+  if(bkData&&typeof bkData==='object'){
+    Object.values(bkData).filter(Boolean).forEach(b=>{if(b.paid)blockSlotsForBooking(b);});
+  }
+  var savedSvcs=await get('services');
+  if(savedSvcs&&Array.isArray(savedSvcs)&&savedSvcs.length)svcs=savedSvcs;
+  else if(savedSvcs&&typeof savedSvcs==='object'&&!Array.isArray(savedSvcs)){var arr=Object.values(savedSvcs).filter(Boolean);if(arr.length)svcs=arr;}
+  // Always ensure packages from DEF_SVCS are present — they are never saved to Firebase
+  DEF_SVCS.filter(s=>s.isPackage).forEach(p=>{if(!svcs.some(s=>s.name===p.name))svcs.push(p);});
+  renderAll();
+  var d=new Date(),mn=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var inp=document.getElementById('bk-date');if(inp)inp.min=mn;
+}
+
+function renderAll(){renderSvcs();renderRevs();renderBkSvcs();renderPubGallery();}
+
+function renderSvcs(){
+  var g=document.getElementById('svc-grid');
+  var cats=[...new Set(svcs.map(s=>s.cat))];
+  g.innerHTML=cats.map(cat=>{
+    var items=svcs.filter(s=>s.cat===cat);
+    return`<div>
+      <div class="svc-cat-title">${cat}</div>
+      <div class="svc-list">
+        ${items.map(s=>`
+          <div class="svc-row">
+            <div class="svc-row-body">
+              ${s.img?`<img class="svc-img" src="${s.img}" alt="${s.name}"/>`:''}
+              <div>
+                ${s.badge?`<div class="svc-badge">${s.badge}</div>`:''}
+                <div class="svc-name">${s.name}</div>
+                ${s.duration?`<div class="svc-duration">${s.duration}</div>`:''}
+                ${s.desc?`<div class="svc-desc">${s.desc}</div>`:''}
+              </div>
+            </div>
+            <div class="svc-right">
+              <div class="svc-price">${s.price}</div>
+              <button class="svc-book-pill" onclick="selectAndBook('${s.name.replace(/'/g,"\\'")}','${s.price}')">Book</button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderRevs(){
+  var g=document.getElementById('rev-grid');
+  if(!crevs.length){g.innerHTML='<div class="rev-card"><p class="rev-text">No reviews yet — be the first!</p></div>';return;}
+  g.innerHTML=crevs.map(r=>`
+    <div class="rev-card">
+      <div class="rev-top"><div class="rev-stars">${[1,2,3,4,5].map(i=>i<=r.stars?'★':'☆').join('')}</div><span class="rev-date">${r.date}</span></div>
+      <p class="rev-text">"${r.text}"</p>
+      <div class="rev-author">— ${r.name}</div>
+      ${r.service?`<span class="rev-svc">${r.service}</span>`:''}
+    </div>`).join('');
+}
+
+function renderBkSvcs(){
+  var l=document.getElementById('bk-svc-list');
+  l.innerHTML=svcs.map(s=>`
+    <div class="bk-svc-item${bkSvc===s.name?' picked':''}" onclick="pickSvc('${s.name.replace(/'/g,"\\'")}','${s.price}',this)">
+      <span class="bk-svc-nm">${s.name}</span>
+      <span class="bk-svc-pr">${s.price}</span>
+    </div>`).join('');
+}
+
+function selectAndBook(name,price){
+  bkSvc=name;
+  document.getElementById('bk-sel-name').textContent=name+' — '+price;
+  document.getElementById('bk-sel-box').style.display='flex';
+  renderBkSvcs();
+  showPage('booking');
+  goStep(2);
+}
+
+function pickSvc(name,price,el){
+  bkSvc=name;
+  document.querySelectorAll('.bk-svc-item').forEach(x=>{x.classList.remove('picked');x.style.borderLeft='';});
+  el.classList.add('picked');
+  document.getElementById('bk-sel-name').textContent=name+' — '+price;
+  document.getElementById('bk-sel-box').style.display='flex';
+  // Update deposit button label & note
+  var isDuo=getIsDuo();var isPkg=getIsPackage();var svcObj=svcs.find(s=>s.name===name);
+  var depositBtn=document.getElementById('deposit-btn');
+  var depNote=document.getElementById('dep-note-text');
+  if(isPkg){
+    if(depositBtn){depositBtn.textContent='Pay '+(svcObj?svcObj.price:'')+' in Full';}
+    if(depNote)depNote.textContent='Pay the full bundle price now to secure all your sessions. Accepts Apple Pay, Google Pay, Klarna & all major cards.';
+  }else{
+    if(depositBtn){depositBtn.textContent=isDuo?'Pay £30 Duo Deposit & Book':'Pay £15 Deposit & Book';}
+    if(depNote)depNote.textContent=isDuo?'A £30 non-refundable duo deposit is required to secure your booking. Accepts Apple Pay, Google Pay, Klarna & all major cards.':'Pay the £15 non-refundable deposit now to secure your booking. Accepts Apple Pay, Google Pay, Klarna & all major cards.';
+  }
+}
+
+// Fri & Sat: all day, 9AM-9PM | Sun-Thu: evenings only, 6:30PM-midnight
+function slotsForDate(val){
+  var day=new Date(val).getDay(); // 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
+  var pad=n=>String(n).padStart(2,'0');
+  var startMin,endMin;
+  if(day===5||day===6){startMin=9*60;endMin=21*60;}else{startMin=18*60+30;endMin=24*60;}
+  var slots=[];
+  for(var m=startMin;m<endMin;m+=30){slots.push(pad(Math.floor(m/60))+':'+pad(m%60));}
+  return slots;
+}
+
+function updateSlots(){
+  var val=document.getElementById('bk-date').value;
+  var tw=document.getElementById('bk-time-wrap');
+  var cm=document.getElementById('bk-closed-msg');
+  var ts=document.getElementById('bk-time');
+  if(!val){tw.style.display='none';cm.style.display='none';return;}
+  cm.style.display='none';tw.style.display='block';
+  var slots=slotsForDate(val),pad=n=>String(n).padStart(2,'0');
+  // Get how many 30-min slots the selected service needs
+  var svc=svcs.find(s=>s.name===bkSvc);
+  var durMins=svc?parseDurationToMins(svc.duration):60;
+  var numSlots=Math.ceil(durMins/30);
+  var available=slots.filter(s=>{
+    var dayBlk=adminBlocked[val];
+    if(dayBlk){if(dayBlk.fullDay)return false;if(dayBlk.times&&dayBlk.times.indexOf(s)>-1)return false;}
+    // Check all slots the new booking would occupy are free
+    var parts=s.split(':');
+    var startMins=parseInt(parts[0])*60+parseInt(parts[1]);
+    for(var i=0;i<numSlots;i++){
+      var sm=startMins+(i*30);
+      if(allBookings[val+'||'+pad(Math.floor(sm/60))+':'+pad(sm%60)])return false;
+    }
+    return true;
+  });
+  ts.innerHTML='<option value="">Select a time...</option>'+available.map(s=>`<option value="${s}">${s}</option>`).join('')+
+    (available.length===0?'<option disabled>No available times — choose another date</option>':'');
+}
+
+function bkNext(step){
+  if(step===1){if(!bkSvc){alert('Please select a service');return;}goStep(2);}
+  else if(step===2){
+    var n=document.getElementById('bk-name').value.trim();
+    var p=document.getElementById('bk-phone').value.trim();
+    var d=document.getElementById('bk-date').value;
+    var t=document.getElementById('bk-time').value;
+    var em=document.getElementById('bk-email').value.trim();
+    if(!n||!p||!em){alert('Please fill in your name, phone number and email');return;}
+    if(d&&!t){alert('Please select a time for your chosen date');return;}
+    renderBkSummary();goStep(3);
+  }
+}
+function bkBack(s){goStep(s-1);}
+function goStep(n){
+  document.querySelectorAll('.bk-panel').forEach((p,i)=>p.classList.toggle('on',i+1===n));
+  document.querySelectorAll('.bk-si').forEach((s,i)=>s.classList.toggle('on',i+1===n));
+}
+function renderBkSummary(){
+  var isDuo=getIsDuo();var isPkg=getIsPackage();
+  var svcObj=svcs.find(s=>s.name===bkSvc);
+  var depositBtn=document.getElementById('deposit-btn');
+  var fullPayBtn=document.getElementById('fullpay-btn');
+  var depNote=document.getElementById('dep-note-text');
+  if(isPkg){
+    if(depositBtn){depositBtn.textContent='Pay '+(svcObj?svcObj.price:'')+' in Full';depositBtn.style.display='block';}
+    if(fullPayBtn)fullPayBtn.style.display='none';
+    if(depNote)depNote.textContent='Pay the full bundle price now to secure all your sessions. Accepts Apple Pay, Google Pay, Klarna & all major cards.';
+  }else{
+    if(depositBtn){depositBtn.textContent=isDuo?'Pay £30 Duo Deposit & Book':'Pay £15 Deposit & Book';depositBtn.style.display='block';}
+    if(fullPayBtn){fullPayBtn.style.display='block';fullPayBtn.textContent='Pay '+(svcObj?svcObj.price:'')+' in Full & Book';}
+    if(depNote)depNote.textContent=isDuo?'A £30 non-refundable duo deposit is required to secure your booking. Accepts Apple Pay, Google Pay, Klarna & all major cards.':'Pay the £15 deposit to secure your slot, or pay the full amount now. Accepts Apple Pay, Google Pay, Klarna & all major cards.';
+  }
+  var n=document.getElementById('bk-name').value.trim(),p=document.getElementById('bk-phone').value.trim(),em=document.getElementById('bk-email').value.trim(),d=document.getElementById('bk-date').value,t=document.getElementById('bk-time').value,nt=document.getElementById('bk-notes').value.trim();
+  document.getElementById('bk-summary').innerHTML=`
+    <div class="bk-sum-row"><span class="bk-sum-l">Service</span><span class="bk-sum-r">${bkSvc}</span></div>
+    <div class="bk-sum-row"><span class="bk-sum-l">Name</span><span class="bk-sum-r">${n}</span></div>
+    <div class="bk-sum-row"><span class="bk-sum-l">Phone</span><span class="bk-sum-r">${p}</span></div>
+    <div class="bk-sum-row"><span class="bk-sum-l">Email</span><span class="bk-sum-r">${em}</span></div>
+    ${d?`<div class="bk-sum-row"><span class="bk-sum-l">Date</span><span class="bk-sum-r">${d}</span></div>`:''}
+    ${t?`<div class="bk-sum-row"><span class="bk-sum-l">Time</span><span class="bk-sum-r">${t}</span></div>`:''}
+    ${nt?`<div class="bk-sum-row"><span class="bk-sum-l">Notes</span><span class="bk-sum-r">${nt}</span></div>`:''}`;
+}
+function getMsg(){var t=document.getElementById('bk-time').value;var dep=getIsDuo()?'£30':'£15';return`*Clean Smiles by Ari — Booking Request*\n━━━━━━━━━━━━━━\n\n*Service:* ${bkSvc}\n*Name:* ${document.getElementById('bk-name').value.trim()}\n*Phone:* ${document.getElementById('bk-phone').value.trim()}\n*Date:* ${document.getElementById('bk-date').value||'Flexible'}${t?' at '+t:''}\n\n${document.getElementById('bk-notes').value.trim()||''}\n\n━━━━━━━━━━━━━━\n_A ${dep} non-refundable deposit is required to confirm your booking_\n_cleansmilesbyari.co.uk_`;}
+var GAS_URL='https://script.google.com/macros/s/AKfycby8bCPQ64PbS6Bi5lzgOOu3oHokHEkSv0-y7qISGKtUDzpXCRL-U6pIAgILfLARFEYJ/exec';
+async function sendClientEmail(booking,isPreBook){
+  if(!booking.email||!GAS_URL||GAS_URL==='PASTE_YOUR_SCRIPT_URL_HERE')return;
+  var isPkg=booking.isPackage;
+  try{
+    var params=new URLSearchParams({
+      to:booking.email,
+      name:booking.name,
+      service:booking.service,
+      date:booking.date||'To be confirmed',
+      time:booking.time||'To be confirmed',
+      isPreBook:isPreBook?'1':'0',
+      isPkg:isPkg?'1':'0'
+    });
+    await fetch(GAS_URL+'?'+params,{method:'GET',mode:'no-cors'});
+  }catch(e){console.log('Client email error:',e);}
+}
+async function sendAriEmail(booking){
+  var isPkg=booking.isPackage;
+  var dep=isPkg?'Full package payment':'£'+(booking.isDuo?'30':'15')+' deposit';
+  try{
+    var ariBody=
+      'NEW BOOKING — Clean Smiles by Ari\n\n'+
+      'Client: '+booking.name+'\n'+
+      'Phone: '+booking.phone+'\n'+
+      (booking.email?'Email: '+booking.email+'\n':'')+
+      'Service: '+booking.service+'\n'+
+      'Date: '+(booking.date||'To be confirmed')+'\n'+
+      'Time: '+(booking.time||'To be confirmed')+'\n'+
+      'Payment: '+dep+'\n'+
+      (booking.notes?'Notes: '+booking.notes+'\n':'')+
+      'Booked: '+new Date().toLocaleString('en-GB');
+    await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      access_key:'efc9b52e-a3cd-4fe7-bc69-c20761d2ce16',
+      subject:'New Booking — '+booking.service,
+      from_name:'Clean Smiles by Ari',
+      message:ariBody
+    })});
+  }catch(e){console.log('Ari email error:',e);}
+  await sendClientEmail(booking,false);
+}
+
+/* ===== Stripe Payment Element — card, Apple Pay, Google Pay & Klarna in one embedded widget ===== */
+var stripeInstance=null,stripeElements=null,paymentElement=null,pendingPay=null;
+
+function rateLimited(key,max,windowMs){
+  var now=Date.now();
+  var hits=JSON.parse(localStorage.getItem('rl_'+key)||'[]').filter(t=>now-t<windowMs);
+  hits.push(now);
+  localStorage.setItem('rl_'+key,JSON.stringify(hits));
+  return hits.length>max;
+}
+
+function goToPayment(payFull){
+  var name=sanitize(document.getElementById('bk-name').value,80);
+  var phone=sanitize(document.getElementById('bk-phone').value,30);
+  var date=document.getElementById('bk-date').value;
+  var time=document.getElementById('bk-time').value;
+  var notes=sanitize(document.getElementById('bk-notes').value,300);
+  var email=sanitize(document.getElementById('bk-email').value,120);
+  var svc=svcs.find(s=>s.name===bkSvc);
+  var isDuo=getIsDuo();var isPkg=getIsPackage();
+  var amountPence=(isPkg||payFull)?priceToPence(svc?svc.price:'0'):(isDuo?3000:1500);
+  pendingPay={service:bkSvc,name:name,phone:phone,email:email,date:date,time:time,duration:svc?svc.duration:'',notes:notes,isDuo:isDuo,isPackage:isPkg,paidFull:isPkg?true:!!payFull};
+  document.getElementById('bk-pay-summary').innerHTML=
+    '<div class="bk-sum-row"><span class="bk-sum-l">Service</span><span class="bk-sum-r">'+bkSvc+'</span></div>'+
+    '<div class="bk-sum-row"><span class="bk-sum-l">Amount Due</span><span class="bk-sum-r">£'+(amountPence/100).toFixed(2)+'</span></div>';
+  goStep(4);
+  mountPayment(amountPence);
+}
+
+function initStripe(){
+  if(stripeInstance||!window.Stripe)return;
+  try{stripeInstance=Stripe(STRIPE_PK);}catch(e){console.warn('Stripe init failed',e);}
+}
+
+function mountPayment(amountPence){
+  initStripe();
+  var payMsg=document.getElementById('pay-msg');
+  payMsg.className='dep-note';payMsg.textContent='';
+  if(!stripeInstance){
+    payMsg.textContent='Payment could not load — please refresh and try again.';
+    payMsg.className='dep-note err';
+    return;
+  }
+  if(paymentElement){try{paymentElement.destroy();}catch(e){}paymentElement=null;}
+  stripeElements=stripeInstance.elements({
+    mode:'payment',amount:amountPence,currency:'gbp',
+    appearance:{variables:{colorPrimary:'#523f14',fontFamily:'Jost, sans-serif',borderRadius:'0px',colorText:'#242424',colorTextSecondary:'#474747'}}
+  });
+  paymentElement=stripeElements.create('payment',{layout:{type:'tabs',defaultCollapsed:false},wallets:{applePay:'auto',googlePay:'auto'}});
+  paymentElement.mount('#payment-element');
+}
+
+async function payNow(){
+  if(!pendingPay){goStep(3);return;}
+  if(!stripeInstance||!stripeElements||!paymentElement){
+    alert('Payment not ready. Please wait a moment.');
+    return;
+  }
+  var payMsg=document.getElementById('pay-msg');
+  payMsg.className='dep-note';payMsg.textContent='';
+  if(rateLimited('checkout',5,10*60*1000)){
+    payMsg.textContent='Too many payment attempts — please wait a few minutes and try again.';
+    payMsg.className='dep-note err';
+    return;
+  }
+  var btn=document.getElementById('pay-submit');
+  btn.disabled=true;btn.textContent='Processing...';
+
+  var amountPence=(pendingPay.isPackage||pendingPay.paidFull)?priceToPence((svcs.find(s=>s.name===pendingPay.service)||{}).price):(pendingPay.isDuo?3000:1500);
+  var booking=Object.assign({},pendingPay,{ts:new Date().toISOString(),via:'stripe',paid:false});
+  var fbRes=await push('bookings',booking);
+  var fbKey=fbRes&&fbRes.name?fbRes.name:null;
+  var withKey=Object.assign({},booking,{fbKey:fbKey});
+  localStorage.setItem('pendingBooking',JSON.stringify(withKey));
+
+  stripeElements.submit().then(function(submitResult){
+    if(submitResult.error)throw new Error(submitResult.error.message);
+    return fetch('/api/create-payment-intent',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        amount:amountPence,currency:'gbp',
+        description:'Clean Smiles by Ari — '+booking.service,
+        customer_email:booking.email,
+        metadata:{bookingId:fbKey||'',name:booking.name,phone:booking.phone,email:booking.email,service:booking.service,date:booking.date,time:booking.time,notes:booking.notes}
+      })
+    });
+  }).then(function(res){
+    return res.json().then(function(data){
+      if(!res.ok||!data.clientSecret)throw new Error(data.error||'Payment setup failed. Please try again.');
+      return data;
+    });
+  }).then(function(piData){
+    return stripeInstance.confirmPayment({
+      elements:stripeElements,
+      clientSecret:piData.clientSecret,
+      confirmParams:{
+        return_url:window.location.origin+window.location.pathname+'?paid=1',
+        payment_method_data:{billing_details:{name:booking.name,email:booking.email,phone:booking.phone}}
+      },
+      redirect:'if_required'
+    });
+  }).then(function(result){
+    if(result.error)throw new Error(result.error.message);
+    return finalizeBooking(withKey,result.paymentIntent?result.paymentIntent.id:'');
+  }).then(function(){
+    btn.disabled=false;btn.textContent='Pay Now';
+  }).catch(function(err){
+    payMsg.textContent=err.message||'Payment failed — please try again.';
+    payMsg.className='dep-note err';
+    btn.disabled=false;btn.textContent='Pay Now';
+  });
+}
+
+async function finalizeBooking(booking,paymentIntentId){
+  var confirmedBooking=Object.assign({},booking,{paid:true,stripePaymentIntent:paymentIntentId||'',fbKey:undefined});
+  if(booking.fbKey)await set('bookings/'+booking.fbKey,confirmedBooking);
+  blockSlotsForBooking(confirmedBooking);
+  localStorage.removeItem('pendingBooking');
+  pendingPay=null;
+  var detail=document.getElementById('bks-detail');
+  if(detail){
+    detail.innerHTML=
+      '<div class="bks-row"><span>Service</span><strong>'+booking.service+'</strong></div>'+
+      '<div class="bks-row"><span>Name</span><strong>'+booking.name+'</strong></div>'+
+      (booking.date?'<div class="bks-row"><span>Date</span><strong>'+booking.date+'</strong></div>':'')+
+      (booking.time?'<div class="bks-row"><span>Time</span><strong>'+booking.time+'</strong></div>':'');
+  }
+  document.getElementById('bk-success').style.display='flex';
+  await sendAriEmail(confirmedBooking);
+}
+
+/* Handles redirect-based payment methods (Klarna always leaves the page; some card issuers force 3D Secure) */
+async function handlePaymentReturn(){
+  var params=new URLSearchParams(window.location.search);
+  var clientSecret=params.get('payment_intent_client_secret');
+  if(params.get('paid')!=='1'||!clientSecret)return;
+  window.history.replaceState({},'',window.location.pathname);
+  var booking=JSON.parse(localStorage.getItem('pendingBooking')||'null');
+  if(!booking)return;
+  initStripe();
+  if(!stripeInstance)return;
+  try{
+    var res=await stripeInstance.retrievePaymentIntent(clientSecret);
+    if(res.paymentIntent&&res.paymentIntent.status==='succeeded'){
+      await finalizeBooking(booking,res.paymentIntent.id);
+    }
+  }catch(e){console.log('Payment return error:',e);}
+}
+async function sendWA(){var e={service:bkSvc,name:document.getElementById('bk-name').value.trim(),phone:document.getElementById('bk-phone').value.trim(),date:document.getElementById('bk-date').value,time:document.getElementById('bk-time').value,notes:document.getElementById('bk-notes').value.trim(),ts:new Date().toISOString(),via:'whatsapp'};await push('bookings',e);if(e.date&&e.time)allBookings[e.date+'||'+e.time]=e;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(getMsg()),'_blank');}
+function sendEmail(){var e={service:bkSvc,name:document.getElementById('bk-name').value.trim(),phone:document.getElementById('bk-phone').value.trim(),date:document.getElementById('bk-date').value,time:document.getElementById('bk-time').value,notes:document.getElementById('bk-notes').value.trim(),ts:new Date().toISOString(),via:'email'};push('bookings',e);if(e.date&&e.time)allBookings[e.date+'||'+e.time]=e;window.open(`mailto:${EMAIL}?subject=${encodeURIComponent('Booking — '+bkSvc)}&body=${encodeURIComponent(getMsg())}`,'_blank');}
+
+function openMenu(){var m=document.getElementById('mob-menu');m.style.display='flex';setTimeout(()=>m.classList.add('open'),10);document.body.style.overflow='hidden';}
+function closeMenu(){var m=document.getElementById('mob-menu');m.classList.remove('open');setTimeout(()=>{m.style.display='none';},320);document.body.style.overflow='';}
+
+function showPage(name,anchor){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  var target=document.getElementById('page-'+name);
+  if(target)target.classList.add('active');
+  closeMenu();
+  if(!anchor)window.scrollTo(0,0);
+  else setTimeout(()=>{var el=document.getElementById(anchor);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);
+  history.replaceState(null,'','#'+name);
+}
+
+function openRM(){document.getElementById('rev-modal').style.display='flex';document.body.style.overflow='hidden';selStars=0;renderStars();}
+function closeRM(){document.getElementById('rev-modal').style.display='none';document.body.style.overflow='';}
+function renderStars(){var r=document.getElementById('star-row');r.innerHTML='';[1,2,3,4,5].forEach(i=>{var s=document.createElement('span');s.textContent='★';s.style.cursor='pointer';s.style.color=i<=selStars?'#523f14':'#ddd';s.onclick=()=>{selStars=i;renderStars();};r.appendChild(s);});}
+async function submitRev(){var n=sanitize(document.getElementById('r-name').value,80),t=sanitize(document.getElementById('r-text').value,400),sv=document.getElementById('r-svc').value;if(!n||!t||!selStars)return;var e={name:n,text:t,stars:selStars,service:sv,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};await push('reviews',e);crevs.push(e);renderRevs();document.getElementById('r-name').value='';document.getElementById('r-text').value='';selStars=0;closeRM();}
+
+function sanitize(str,maxLen=400){return String(str||'').replace(/<[^>]*>/g,'').trim().slice(0,maxLen);}
+function compress(file){return new Promise(res=>{var r=new FileReader();r.onload=e=>{var img=new Image();img.onload=()=>{var cv=document.createElement('canvas'),w=img.width,h=img.height,M=900;if(w>M){h=Math.round(h*M/w);w=M;}if(h>M){w=Math.round(w*M/h);h=M;}cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);var o=cv.toDataURL('image/jpeg',.72);if(o.length>1100000)o=cv.toDataURL('image/jpeg',.5);res(o);};img.src=e.target.result;};r.readAsDataURL(file);});}
+
+function applyHB(src){hbSrc=src;document.getElementById('hero-bg-img').style.backgroundImage=src?'url('+src+')':'';renderHBAdmin();}
+function renderHBAdmin(){var p=document.getElementById('hbp'),ph=document.getElementById('hbph');if(!p)return;if(hbSrc){p.style.backgroundImage='url('+hbSrc+')';if(ph)ph.style.display='none';}else{p.style.backgroundImage='';if(ph)ph.style.display='';}}
+async function uploadHB(inp){var f=inp.files[0];if(!f)return;var src=await compress(f);await set('heroBg',{src});applyHB(src);inp.value='';}
+async function removeHB(){await del('heroBg');applyHB('');}
+
+var logoSrc='';
+function applyLogo(src){
+  logoSrc=src;
+  var img=document.getElementById('nav-logo-img'),txt=document.getElementById('nav-logo-txt'),tag=document.getElementById('nav-logo-tag');
+  if(src){img.src=src;img.style.display='block';if(txt)txt.style.display='none';if(tag)tag.style.display='none';}
+  else{img.style.display='none';img.src='';if(txt)txt.style.display='';if(tag)tag.style.display='';}
+  renderLogoAdmin();
+}
+function renderLogoAdmin(){var p=document.getElementById('lgp'),ph=document.getElementById('lgph');if(!p)return;if(logoSrc){p.style.backgroundImage='url('+logoSrc+')';if(ph)ph.style.display='none';}else{p.style.backgroundImage='';if(ph)ph.style.display='';}}
+async function uploadLogo(inp){var f=inp.files[0];if(!f)return;var src=await compress(f);await set('siteLogo',{src});applyLogo(src);inp.value='';}
+async function removeLogo(){await del('siteLogo');applyLogo('');}
+
+var tc=0,tt=null;
+document.getElementById('logo-tap').addEventListener('click',()=>{tc++;clearTimeout(tt);tt=setTimeout(()=>tc=0,900);if(tc>=5){tc=0;openAdmin();}});
+function openAdmin(){document.getElementById('admin').style.display='block';document.body.style.overflow='hidden';document.getElementById('adm-login').style.display='flex';document.getElementById('adm-dash').style.display='none';document.getElementById('adm-pw').value='';document.getElementById('adm-err').style.display='none';}
+function closeAdmin(){document.getElementById('admin').style.display='none';document.body.style.overflow='';}
+function doLogin(){var pw=document.getElementById('adm-pw').value;if(pw===PW){document.getElementById('adm-login').style.display='none';document.getElementById('adm-dash').style.display='block';renderSvcEdit();renderAdmRevs();renderHBAdmin();renderLogoAdmin();renderAdmGallery();renderAdmCal();renderBlkCal();renderBlkList();renderPolEdit();}else{document.getElementById('adm-err').style.display='block';document.getElementById('adm-pw').value='';}}
+function aTab(n,b){document.querySelectorAll('.at').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.ap').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ap-'+n).classList.add('on');}
+
+function renderSvcEditList(){var l=document.getElementById('svc-edit-list');if(!l)return;l.innerHTML=editSvcs.map((s,i)=>`<div class="se"><div class="se-img-row"><div class="se-img-thumb" onclick="document.getElementById('se-img-inp-${i}').click()">${s.img?`<img src="${s.img}" alt=""/>`:'<span>+ Add<br>Image</span>'}</div><input type="file" id="se-img-inp-${i}" accept="image/*" style="display:none;" onchange="uploadSvcImage(${i},this)"/>${s.img?`<button class="se-img-remove" onclick="editSvcs[${i}].img='';renderSvcEditList();">Remove Image</button>`:'<span style="font-size:.6rem;color:var(--muted);">Optional service photo</span>'}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.28rem;"><div><div class="al">Name</div><input value="${s.name||''}" onchange="editSvcs[${i}].name=this.value"/></div><div><div class="al">Price</div><input value="${s.price||''}" onchange="editSvcs[${i}].price=this.value"/></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.28rem;"><div><div class="al">Duration (e.g. 1h 30m)</div><input value="${s.duration||''}" onchange="editSvcs[${i}].duration=this.value"/></div><div><div class="al">Category</div><select onchange="editSvcs[${i}].cat=this.value" style="width:100%;background:var(--white);border:1px solid var(--border);color:var(--ink);padding:.48rem .7rem;font-family:inherit;font-size:.78rem;outline:none;margin-bottom:.28rem;">${[...new Set(['Teeth Whitening','Student Discount','Packages'].concat(editSvcs.map(x=>x.cat).filter(Boolean)))].map(c=>`<option value="${c}"${s.cat===c?' selected':''}>${c}</option>`).join('')}</select></div></div><div class="al" style="margin-bottom:.2rem;">Deposit Type</div><select onchange="editSvcs[${i}].isDuo=this.value==='duo'" style="width:100%;background:var(--white);border:1px solid var(--border);color:var(--ink);padding:.48rem .7rem;font-family:inherit;font-size:.78rem;outline:none;margin-bottom:.28rem;"><option value="solo" ${!s.isDuo?'selected':''}>Solo — £15 deposit</option><option value="duo" ${s.isDuo?'selected':''}>Duo — £30 deposit</option></select><div class="al">Description</div><textarea onchange="editSvcs[${i}].desc=this.value">${s.desc||''}</textarea><button onclick="rmSvc(${i})" style="background:none;border:1px solid var(--border);color:var(--muted);padding:.28rem .6rem;font-family:inherit;font-size:.52rem;cursor:pointer;margin-top:.22rem;">Remove</button></div>`).join('');}
+function renderSvcEdit(){editSvcs=svcs.map(s=>({...s}));renderSvcEditList();}
+function rmSvc(i){editSvcs.splice(i,1);renderSvcEditList();}
+function addSvc(){editSvcs.push({cat:'Teeth Whitening',name:'New Service',desc:'',duration:'1h',price:'£0',badge:'',isDuo:false,img:''});renderSvcEditList();}
+async function uploadSvcImage(i,inp){
+  var file=inp.files[0];if(!file)return;
+  try{
+    var auth=await(await fetch('/api/imagekit-auth')).json();
+    var fd=new FormData();
+    fd.append('file',file);
+    fd.append('fileName',file.name||'upload');
+    fd.append('publicKey',IK_PUBLIC_KEY);
+    fd.append('signature',auth.signature);
+    fd.append('expire',auth.expire);
+    fd.append('token',auth.token);
+    fd.append('folder','/cleansmiles');
+    var res=await fetch('https://upload.imagekit.io/api/v1/files/upload',{method:'POST',body:fd});
+    var data=await res.json();
+    if(data.url){editSvcs[i].img=data.url;renderSvcEditList();}
+  }catch(e){console.error('Service image upload failed',e);}
+  inp.value='';
+}
+async function saveSvcs(){
+  await set('services',editSvcs);
+  svcs=editSvcs.slice();
+  renderSvcs();renderBkSvcs();alert('Saved!');
+}
+
+// ── BOOKING POLICIES ────────────────────────────────────────────
+var POL_ICON='<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="2" width="16" height="18" rx="1.5" stroke="#523f14" stroke-width="1.2"/><path d="M6.5 7h9M6.5 11h9M6.5 15h5.5" stroke="#523f14" stroke-width="1.2" stroke-linecap="round"/></svg>';
+function renderPolicyCards(){
+  var g=document.getElementById('pol-grid');
+  if(!g)return;
+  g.innerHTML=policies.map((p,i)=>`<div class="pol-card"><div class="pol-ico">${POL_ICON}</div><div class="pol-title" id="pol-title-${i}">${p.title||''}</div><div class="pol-text" id="pol-text-${i}">${p.text||''}</div></div>`).join('');
+}
+function renderPolEditList(){
+  var l=document.getElementById('pol-edit-list');
+  if(!l)return;
+  l.innerHTML=editPolicies.map((p,i)=>`<div class="se"><div class="al">Title</div><input value="${p.title||''}" onchange="editPolicies[${i}].title=this.value"/><div class="al">Text</div><textarea onchange="editPolicies[${i}].text=this.value">${p.text||''}</textarea><button onclick="rmPol(${i})" style="background:none;border:1px solid var(--border);color:var(--muted);padding:.28rem .6rem;font-family:inherit;font-size:.52rem;cursor:pointer;margin-top:.22rem;">Remove</button></div>`).join('');
+}
+function renderPolEdit(){editPolicies=policies.map(p=>({...p}));renderPolEditList();}
+function addPol(){editPolicies.push({title:'',text:''});renderPolEditList();}
+function rmPol(i){editPolicies.splice(i,1);renderPolEditList();}
+async function savePolicies(){
+  editPolicies=editPolicies.map(p=>({title:sanitize(p.title,40),text:sanitize(p.text,400)})).filter(p=>p.title||p.text);
+  await set('policies',editPolicies);
+  policies=editPolicies.map(p=>({...p}));
+  editPolicies=policies.map(p=>({...p}));
+  renderPolicyCards();
+  renderPolEditList();
+  var m=document.getElementById('pol-save-msg');
+  if(m){m.textContent='Saved!';setTimeout(()=>{if(m)m.textContent='';},2500);}
+}
+
+function renderAdmRevs(){var l=document.getElementById('rev-adm-list');if(!crevs.length){l.innerHTML='<p style="color:var(--muted);font-style:italic;padding:1.2rem 0;">No reviews yet.</p>';return;}l.innerHTML=crevs.map(r=>`<div class="br-row"><strong style="color:var(--ink);">${r.name} · ${[1,2,3,4,5].map(i=>i<=r.stars?'★':'☆').join('')} · ${r.date}</strong>${r.service?` · <span style="color:var(--gold2);">${r.service}</span>`:''}<p style="margin-top:.28rem;font-style:italic;">${r.text}</p></div>`).join('');}
+// ── PUBLIC GALLERY ──────────────────────────────────────────────
+function renderPubGallery(){
+  var g=document.getElementById('pub-gal-grid');
+  if(!g)return;
+  if(!galleryPhotos.length){g.innerHTML='<p class="gal-empty">No media yet — check back soon.</p>';return;}
+  g.innerHTML=galleryPhotos.map((p,i)=>{
+    if(p.type==='video'){
+      return`<div class="gal-item" onclick="openLB(${i})">
+        <video src="${p.src}" muted playsinline preload="metadata"></video>
+        <div class="gal-vid-icon"></div>
+      </div>`;
+    }
+    return`<div class="gal-item" onclick="openLB(${i})"><img src="${p.src}" alt="Gallery image" loading="lazy"/></div>`;
+  }).join('');
+}
+
+function openLB(i){
+  var p=galleryPhotos[i];if(!p)return;
+  var img=document.getElementById('lb-img'),vid=document.getElementById('lb-vid');
+  var lb=document.getElementById('gal-lb');
+  if(p.type==='video'){img.style.display='none';img.src='';vid.src=p.src;vid.style.display='block';}
+  else{vid.style.display='none';vid.src='';vid.pause&&vid.pause();img.src=p.src;img.style.display='block';}
+  lb.style.display='flex';document.body.style.overflow='hidden';
+}
+function closeLB(){
+  var vid=document.getElementById('lb-vid');
+  vid.pause();vid.src='';
+  document.getElementById('lb-img').src='';
+  document.getElementById('gal-lb').style.display='none';
+  document.body.style.overflow='';
+}
+
+// ── ADMIN GALLERY ────────────────────────────────────────────────
+function renderAdmGallery(){
+  var grid=document.getElementById('adm-gal-grid');
+  var cnt=document.getElementById('gal-count');
+  if(!grid)return;
+  if(cnt)cnt.textContent=galleryPhotos.length?galleryPhotos.length+' item'+(galleryPhotos.length===1?'':'s')+' in gallery':'No media yet';
+  if(!galleryPhotos.length){grid.innerHTML='';return;}
+  grid.innerHTML=galleryPhotos.map((p,i)=>{
+    var media=p.type==='video'
+      ?`<video src="${p.src}" muted playsinline style="width:100%;height:100%;object-fit:cover;"></video>`
+      :`<img src="${p.src}" alt=""/>`;
+    return`<div class="ag-thumb">${media}<span class="ag-type">${p.type==='video'?'Video':'Photo'}</span><button class="ag-del" onclick="deleteGalleryItem(${i})">&#x2715;</button></div>`;
+  }).join('');
+}
+
+async function uploadGalleryFiles(inp){
+  var files=Array.from(inp.files);if(!files.length)return;
+  var status=document.getElementById('gal-status');
+  status.textContent='Uploading '+files.length+' file(s)…';
+  for(var i=0;i<files.length;i++){
+    var file=files[i];
+    var isVideo=file.type.startsWith('video/');
+    try{
+      var auth=await(await fetch('/api/imagekit-auth')).json();
+      var fd=new FormData();
+      fd.append('file',file);
+      fd.append('fileName',file.name||'upload');
+      fd.append('publicKey',IK_PUBLIC_KEY);
+      fd.append('signature',auth.signature);
+      fd.append('expire',auth.expire);
+      fd.append('token',auth.token);
+      fd.append('folder','/cleansmiles');
+      var res=await fetch('https://upload.imagekit.io/api/v1/files/upload',{method:'POST',body:fd});
+      var data=await res.json();
+      if(data.url){
+        var entry={src:data.url,type:isVideo?'video':'photo'};
+        var fbRes=await push('gallery',entry);
+        if(fbRes&&fbRes.name){entry.fbKey=fbRes.name;}
+        galleryPhotos.push(entry);
+      }
+    }catch(e){console.error('Upload failed',e);}
+  }
+  inp.value='';
+  status.textContent='Done! '+galleryPhotos.length+' item(s) in gallery.';
+  setTimeout(()=>{status.textContent='';},3500);
+  renderAdmGallery();
+  renderPubGallery();
+}
+
+async function deleteGalleryItem(i){
+  var p=galleryPhotos[i];
+  if(!p)return;
+  if(p.fbKey)await del('gallery/'+p.fbKey);
+  galleryPhotos.splice(i,1);
+  renderAdmGallery();
+  renderPubGallery();
+}
+
+// ── ADMIN CALENDAR ───────────────────────────────────────────────
+function renderAdmCal(){
+  var title=document.getElementById('adm-cal-title');
+  var grid=document.getElementById('adm-cal-grid');
+  if(!title||!grid)return;
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  title.textContent=months[admCalM]+' '+admCalY;
+  grid.innerHTML='';
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(d=>{var h=document.createElement('div');h.className='adm-cal-hd';h.textContent=d;grid.appendChild(h);});
+  var first=new Date(admCalY,admCalM,1).getDay();
+  var off=first===0?6:first-1;
+  var dim=new Date(admCalY,admCalM+1,0).getDate();
+  var today=new Date();today.setHours(0,0,0,0);
+  var pad=n=>String(n).padStart(2,'0');
+  for(var i=0;i<off;i++)grid.appendChild(document.createElement('div'));
+  for(var d=1;d<=dim;d++){
+    (function(day){
+      var ds=admCalY+'-'+pad(admCalM+1)+'-'+pad(day);
+      var dt=new Date(admCalY,admCalM,day);
+      var isPast=dt<today;
+      var hasBk=Object.keys(allBookings).some(k=>k.startsWith(ds+'||'));
+      var el=document.createElement('div');
+      el.className='adm-cal-day'+(isPast?' past':'')+(hasBk?' has-bk':'')+(admCalSel===ds?' sel':'');
+      el.textContent=day;
+      if(hasBk){el.onclick=function(){admCalSel=ds;renderAdmCal();showAdmCalSlots(ds);};}else{el.style.cursor='default';}
+      grid.appendChild(el);
+    })(d);
+  }
+  if(admCalSel)showAdmCalSlots(admCalSel);
+}
+
+function showAdmCalSlots(ds){
+  var wrap=document.getElementById('adm-cal-slots');
+  var lbl=document.getElementById('adm-cal-date-lbl');
+  var list=document.getElementById('adm-cal-slot-list');
+  if(!wrap||!list)return;
+  var bks=Object.entries(allBookings).filter(([k])=>k.startsWith(ds+'||')).map(([k,v])=>({time:k.split('||')[1],booking:v}));
+  bks.sort((a,b)=>a.time.localeCompare(b.time));
+  if(lbl)lbl.textContent=ds+(bks.length?' — '+bks.length+' booking'+(bks.length>1?'s':''):'— No bookings');
+  if(!bks.length){list.innerHTML='<p style="font-size:.68rem;color:var(--muted);font-style:italic;">No bookings for this date.</p>';wrap.style.display='block';return;}
+  list.innerHTML=bks.map(({time,booking:b})=>`
+    <div class="adm-cal-slot-row">
+      <strong style="color:var(--gold2);min-width:42px;">${time}</strong>
+      <span style="flex:1;padding:0 .5rem;">${b.name||'—'} &middot; ${b.phone||'—'}</span>
+      <span style="color:var(--muted);font-size:.62rem;">${b.service||''}</span>
+    </div>`).join('');
+  wrap.style.display='block';
+}
+
+function admCalPrev(){
+  admCalM--;if(admCalM<0){admCalM=11;admCalY--;}
+  admCalSel='';renderAdmCal();
+  var wrap=document.getElementById('adm-cal-slots');if(wrap)wrap.style.display='none';
+}
+function admCalNext(){
+  admCalM++;if(admCalM>11){admCalM=0;admCalY++;}
+  admCalSel='';renderAdmCal();
+  var wrap=document.getElementById('adm-cal-slots');if(wrap)wrap.style.display='none';
+}
+
+async function loadBk(){
+  var l=document.getElementById('bk-list');
+  l.innerHTML='<p style="color:var(--muted);font-size:.72rem;">Loading…</p>';
+  var[d,blkData]=await Promise.all([get('bookings'),get('adminBlocked')]);
+  if(blkData&&typeof blkData==='object')adminBlocked=blkData;
+  allBookings={};
+  if(!d||!Object.keys(d).length){l.innerHTML='<p style="color:var(--muted);font-style:italic;padding:1.2rem 0;">No bookings yet.</p>';renderAdmCal();return;}
+  Object.values(d).filter(Boolean).forEach(b=>{if(b.paid)blockSlotsForBooking(b);});
+  l.innerHTML=Object.entries(d).filter(([,b])=>b).reverse().map(([key,b])=>`<div class="br-row"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;"><strong style="color:var(--ink);">${b.name}</strong><div style="display:flex;gap:.4rem;align-items:center;"><span style="font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;padding:.12rem .4rem;${b.paid?(b.isPackage?'background:#cce5ff;color:#004085;':b.paidFull?'background:#d4edda;color:#155724;':'background:#e2f0d9;color:#2d6a3f;'):'background:#fff3cd;color:#856404;'}">${b.paid?(b.isPackage?'Package Paid':b.paidFull?'Paid in Full':'Deposit Paid'):'Processing'}</span><button onclick="deleteBooking('${key}')" style="background:none;border:1px solid #e0a0a0;color:#c0392b;padding:.15rem .4rem;font-size:.48rem;cursor:pointer;letter-spacing:.08em;">✕ Remove</button></div></div>${b.phone}${b.email?` &middot; <a href="mailto:${b.email}" style="color:var(--gold2);text-decoration:none;">${b.email}</a>`:''} &middot; <span style="color:var(--gold2);">${b.service}</span><br><span style="font-size:.65rem;">${b.date||''}${b.time?' at '+b.time:''}</span>${b.notes?`<p style="margin-top:.25rem;">${b.notes}</p>`:''}</div>`).join('');
+  renderAdmCal();renderBlkCal();
+}
+
+async function deleteBooking(key){
+  if(!confirm('Remove this booking? This will free up the time slot.'))return;
+  await del('bookings/'+key);
+  loadBk();
+}
+
+// ── ADMIN BLOCK DATES (click-to-block calendar) ─────────────────
+function renderBlkCal(){
+  var title=document.getElementById('blk-cal-title');
+  var grid=document.getElementById('blk-cal-grid');
+  if(!title||!grid)return;
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  title.textContent=months[blkCalM]+' '+blkCalY;
+  grid.innerHTML='';
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(d=>{var h=document.createElement('div');h.className='adm-cal-hd';h.textContent=d;grid.appendChild(h);});
+  var first=new Date(blkCalY,blkCalM,1).getDay();
+  var off=first===0?6:first-1;
+  var dim=new Date(blkCalY,blkCalM+1,0).getDate();
+  var today=new Date();today.setHours(0,0,0,0);
+  var pad=n=>String(n).padStart(2,'0');
+  for(var i=0;i<off;i++)grid.appendChild(document.createElement('div'));
+  for(var d=1;d<=dim;d++){
+    (function(day){
+      var ds=blkCalY+'-'+pad(blkCalM+1)+'-'+pad(day);
+      var dt=new Date(blkCalY,blkCalM,day);
+      var isPast=dt<today;
+      var blk=adminBlocked[ds];
+      var cls='adm-cal-day'+(isPast?' past':'');
+      if(blk){cls+=blk.fullDay?' has-blk':' has-blk-partial';}
+      if(blkCalSel===ds)cls+=' sel';
+      var el=document.createElement('div');
+      el.className=cls;
+      el.textContent=day;
+      if(!isPast){el.onclick=function(){blkCalSel=ds;renderBlkCal();openBlkDayEditor(ds);};}else{el.style.cursor='default';}
+      grid.appendChild(el);
+    })(d);
+  }
+}
+
+function renderBlkDaySlots(){
+  var host=document.getElementById('blk-day-slots');
+  if(!blkCalSel||!host)return;
+  var closed=document.getElementById('blk-day-closed').checked;
+  var blk=adminBlocked[blkCalSel]||{};
+  var times=blk.times||[];
+  host.style.opacity=closed?'.4':'1';
+  host.innerHTML=slotsForDate(blkCalSel).map(t=>`<label class="blk-slot-check"><input type="checkbox" value="${t}" ${closed?'disabled':''} ${times.indexOf(t)>-1?'checked':''}/>${t}</label>`).join('');
+}
+
+function openBlkDayEditor(ds){
+  var editor=document.getElementById('blk-day-editor');
+  if(!editor)return;
+  editor.style.display='block';
+  document.getElementById('blk-day-date-lbl').textContent=ds;
+  var blk=adminBlocked[ds]||{};
+  document.getElementById('blk-day-closed').checked=!!blk.fullDay;
+  document.getElementById('blk-day-reason').value=blk.reason||'';
+  renderBlkDaySlots();
+}
+
+async function saveBlkDay(){
+  if(!blkCalSel)return;
+  var closed=document.getElementById('blk-day-closed').checked;
+  var reason=document.getElementById('blk-day-reason').value.trim();
+  var times=Array.prototype.slice.call(document.querySelectorAll('#blk-day-slots input:checked')).map(el=>el.value);
+  if(!closed&&!times.length){delete adminBlocked[blkCalSel];}
+  else{adminBlocked[blkCalSel]={fullDay:closed,reason:closed?(reason||'Unavailable'):'',times:times};}
+  await set('adminBlocked',adminBlocked);
+  renderBlkCal();renderBlkList();
+  alert('Saved!');
+}
+
+async function clearBlkDay(){
+  if(!blkCalSel||!adminBlocked[blkCalSel])return;
+  delete adminBlocked[blkCalSel];
+  await set('adminBlocked',adminBlocked);
+  document.getElementById('blk-day-editor').style.display='none';
+  blkCalSel='';
+  renderBlkCal();renderBlkList();
+}
+
+function blkCalPrev(){
+  blkCalM--;if(blkCalM<0){blkCalM=11;blkCalY--;}
+  blkCalSel='';renderBlkCal();
+  var editor=document.getElementById('blk-day-editor');if(editor)editor.style.display='none';
+}
+function blkCalNext(){
+  blkCalM++;if(blkCalM>11){blkCalM=0;blkCalY++;}
+  blkCalSel='';renderBlkCal();
+  var editor=document.getElementById('blk-day-editor');if(editor)editor.style.display='none';
+}
+
+async function removeBlock(date,time){
+  if(!adminBlocked[date])return;
+  if(!time){delete adminBlocked[date];}
+  else{var idx=adminBlocked[date].times?adminBlocked[date].times.indexOf(time):-1;if(idx>-1)adminBlocked[date].times.splice(idx,1);if(!adminBlocked[date].fullDay&&(!adminBlocked[date].times||!adminBlocked[date].times.length))delete adminBlocked[date];}
+  await set('adminBlocked',adminBlocked);
+  renderBlkList();renderAdmCal();
+}
+
+function renderBlkList(){
+  var l=document.getElementById('blk-list');if(!l)return;
+  var keys=Object.keys(adminBlocked).sort();
+  if(!keys.length){l.innerHTML='<p style="font-size:.66rem;color:var(--muted);font-style:italic;">No blocked slots.</p>';return;}
+  l.innerHTML=keys.map(date=>{
+    var blk=adminBlocked[date];
+    var rows=[];
+    if(blk.fullDay)rows.push(`<div class="br-row" style="display:flex;justify-content:space-between;align-items:center;"><span><strong style="color:var(--ink);">${date}</strong> — Full Day${blk.reason?' ('+blk.reason+')':''}</span><button onclick="removeBlock('${date}','')" style="background:none;border:1px solid var(--border);color:var(--muted);padding:.2rem .5rem;font-size:.5rem;cursor:pointer;">Remove</button></div>`);
+    if(blk.times)blk.times.forEach(t=>rows.push(`<div class="br-row" style="display:flex;justify-content:space-between;align-items:center;"><span>${date} at ${t}</span><button onclick="removeBlock('${date}','${t}')" style="background:none;border:1px solid var(--border);color:var(--muted);padding:.2rem .5rem;font-size:.5rem;cursor:pointer;">Remove</button></div>`));
+    return rows.join('');
+  }).join('');
+}
+
+// ── ADMIN PRE-BOOKING ───────────────────────────────────────────
+function loadPbTimes(){
+  // Time is now a free input — just clear it when date changes
+  document.getElementById('pb-time').value='';
+}
+
+async function submitPreBook(){
+  var name=document.getElementById('pb-name').value.trim();
+  var phone=document.getElementById('pb-phone').value.trim();
+  var email=document.getElementById('pb-email').value.trim();
+  var service=document.getElementById('pb-service').value;
+  var date=document.getElementById('pb-date').value;
+  var time=document.getElementById('pb-time').value;
+  var status=document.getElementById('pb-status');
+  if(!name||!phone||!service||!date||!time){alert('Please fill in all fields');return;}
+  var svc=svcs.find(s=>s.name===service)||{duration:'1h'};
+  var booking={service:service,name:name,phone:phone,email:email,date:date,time:time,duration:svc.duration,notes:'Pre-booked by Ari',ts:new Date().toISOString(),via:'prebook',paid:true,preBooked:true};
+  var fbRes=await push('bookings',booking);
+  if(fbRes&&fbRes.name)booking.fbKey=fbRes.name;
+  blockSlotsForBooking(booking);
+  allBookings[date+'||'+time]=booking;
+  // Email to Ari + client
+  try{
+    var pbAriBody=
+      'PRE-BOOKED (by Ari) — Clean Smiles by Ari\n\n'+
+      'Client: '+name+'\n'+
+      'Phone: '+phone+'\n'+
+      (email?'Email: '+email+'\n':'')+
+      'Service: '+service+'\n'+
+      'Date: '+date+'\n'+
+      'Time: '+time+'\n'+
+      'Booked: '+new Date().toLocaleString('en-GB');
+    await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      access_key:'efc9b52e-a3cd-4fe7-bc69-c20761d2ce16',
+      subject:'Pre-Booked — '+service,
+      from_name:'Clean Smiles by Ari',
+      message:pbAriBody
+    })});
+  }catch(e){}
+  await sendClientEmail({service,name,phone,email,date,time,isPackage:false},true);
+  if(status)status.textContent=email?'Pre-booked! Slot blocked — confirmation sent to you and the client.':'Pre-booked! Slot blocked and your confirmation sent.';
+  setTimeout(()=>{if(status)status.textContent='';},4000);
+  document.getElementById('pb-name').value='';
+  document.getElementById('pb-phone').value='';
+  document.getElementById('pb-email').value='';
+  document.getElementById('pb-service').value='';
+  document.getElementById('pb-date').value='';
+  document.getElementById('pb-time').value='';
+  renderAdmCal();loadBk();
+}
+
+init();
+
+function openCancelModal(){document.getElementById('cancel-modal').style.display='flex';document.body.style.overflow='hidden';}
+function closeCancelModal(){document.getElementById('cancel-modal').style.display='none';document.body.style.overflow='';}
+function openPrivacyModal(){document.getElementById('privacy-modal').style.display='flex';document.body.style.overflow='hidden';}
+function closePrivacyModal(){document.getElementById('privacy-modal').style.display='none';document.body.style.overflow='';}
+async function submitCancelReq(){
+  var name=document.getElementById('cr-name').value.trim();
+  var phone=document.getElementById('cr-phone').value.trim();
+  var email=document.getElementById('cr-email').value.trim();
+  var date=document.getElementById('cr-date').value;
+  var type=document.getElementById('cr-type').value;
+  var msg=document.getElementById('cr-msg').value.trim();
+  var st=document.getElementById('cr-status');
+  if(!name||!phone||!type){alert('Please fill in your name, phone and request type');return;}
+  try{
+    // Email to Ari
+    await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      access_key:'efc9b52e-a3cd-4fe7-bc69-c20761d2ce16',
+      subject:type+' Request — '+name,
+      from_name:'Clean Smiles by Ari Website',
+      message:type+' REQUEST\n\nName: '+name+'\nPhone: '+phone+'\nEmail: '+(email||'Not provided')+'\nBooking Date: '+(date||'Not specified')+'\nMessage: '+(msg||'None')+'\n\nSubmitted: '+new Date().toLocaleString('en-GB')
+    })});
+    // Confirmation email to client
+    if(email){
+      var clientNote=type==='Cancellation'
+        ?'We have received your cancellation request. Ari will be in touch shortly to confirm.\n\nPlease note: deposits are non-refundable. If you paid in full, the full amount is retained per our cancellation policy.'
+        :'We have received your reschedule request. Ari will be in touch shortly to arrange a new appointment time for you.';
+      var params=new URLSearchParams({
+        to:email,name:name,
+        service:type+' Request',
+        date:date||'N/A',time:'',
+        isPreBook:'0',isPkg:'0',
+        customMsg:clientNote
+      });
+      await fetch(GAS_URL+'?'+params,{method:'GET',mode:'no-cors'});
+    }
+    if(st)st.textContent='Request sent! Ari will be in touch shortly.';
+    document.getElementById('cr-name').value='';document.getElementById('cr-phone').value='';document.getElementById('cr-email').value='';document.getElementById('cr-date').value='';document.getElementById('cr-msg').value='';
+    setTimeout(()=>{if(st)st.textContent='';closeCancelModal();},3000);
+  }catch(e){if(st)st.textContent='Something went wrong — please contact Ari directly on Instagram.';}
+}
+
+function startMusic(){
+  var frame=document.getElementById('spotify-frame');
+  function playTrack(){
+    frame.src='about:blank';
+    setTimeout(function(){
+      // YouTube embed — works on iPhone Safari after user tap
+      frame.src='https://www.youtube.com/embed/mXV03g1978M?autoplay=1&loop=1&playlist=mXV03g1978M&controls=0&mute=0&rel=0';
+    },100);
+  }
+  playTrack();
+  var btn=document.getElementById('music-btn');
+  btn.style.opacity='0';
+  btn.style.pointerEvents='none';
+}
+</script>
+
+<!-- CANCEL / RESCHEDULE MODAL -->
+<div id="cancel-modal" style="display:none;position:fixed;inset:0;background:rgba(168,134,58,.7);z-index:700;align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:var(--white);max-width:420px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;">
+    <button onclick="closeCancelModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);">✕</button>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:.3rem;">Cancel / Reschedule</div>
+    <div style="font-size:.68rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.7;">
+      <strong>Cancellation Policy:</strong> Deposits are non-refundable. If you have paid in full and do not attend, the full amount is retained. To reschedule, please give at least 24 hours notice — Ari will do her best to find you a new slot.
+    </div>
+    <div class="al">Your Name *</div><input class="ai" id="cr-name" placeholder="Full name" style="margin-bottom:.6rem;"/>
+    <div class="al">Phone Number *</div><input class="ai" id="cr-phone" placeholder="07..." style="margin-bottom:.6rem;"/>
+    <div class="al">Email</div><input class="ai" id="cr-email" type="email" placeholder="your@email.com" style="margin-bottom:.6rem;"/>
+    <div class="al">Booking Date</div><input class="ai" id="cr-date" type="date" style="margin-bottom:.6rem;"/>
+    <div class="al">Request Type *</div>
+    <select class="ai" id="cr-type" style="margin-bottom:.6rem;cursor:pointer;">
+      <option value="">Select...</option>
+      <option value="Reschedule">Reschedule my appointment</option>
+      <option value="Cancellation">Cancel my appointment</option>
+    </select>
+    <div class="al">Additional Message</div><textarea class="ai" id="cr-msg" placeholder="Any details..." style="margin-bottom:.8rem;min-height:70px;"></textarea>
+    <button onclick="submitCancelReq()" class="bk-wa" style="background:var(--gold);font-size:.65rem;">Submit Request</button>
+    <div id="cr-status" style="font-size:.68rem;color:var(--gold);margin-top:.6rem;text-align:center;"></div>
+  </div>
+</div>
+
+<!-- PRIVACY POLICY MODAL -->
+<div id="privacy-modal" style="display:none;position:fixed;inset:0;background:rgba(168,134,58,.7);z-index:700;align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:var(--white);max-width:480px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;">
+    <button onclick="closePrivacyModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);">✕</button>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:1rem;">Privacy Policy</div>
+    <div style="font-size:.68rem;color:var(--muted);line-height:1.8;">
+      <p style="margin-bottom:.9rem;"><strong>Who we are.</strong> Clean Smiles by Ari provides cosmetic teeth whitening services in Nottingham and operates this website for browsing services and booking appointments.</p>
+      <p style="margin-bottom:.9rem;"><strong>What we collect.</strong> When you book an appointment or get in touch, we collect the details you provide: your name, phone number, email address, chosen service, date and time, and any notes you add. If you pay a deposit or in full online, your payment is processed by Stripe — your card details go straight to Stripe and are never seen or stored by us.</p>
+      <p style="margin-bottom:.9rem;"><strong>How we use it.</strong> Your information is used to confirm and manage your appointment and to contact you about your booking. We don't sell your information or use it for marketing without your consent.</p>
+      <p style="margin-bottom:.9rem;"><strong>Where it's stored.</strong> Booking details are stored in Firebase Realtime Database (provided by Google) with restricted access, and may be processed outside the UK/EEA under Google's standard safeguards.</p>
+      <p style="margin-bottom:.9rem;"><strong>Cookies.</strong> This site doesn't use tracking or advertising cookies.</p>
+      <p style="margin-bottom:.9rem;"><strong>How long we keep it.</strong> Booking records are kept only as long as needed to manage your appointment and for reasonable record-keeping afterwards. You can ask us to delete your data at any time.</p>
+      <p style="margin-bottom:0;"><strong>Your rights.</strong> Under UK GDPR, you can ask what information we hold about you, request corrections, or request deletion — just email <a href="mailto:cleansmilesbyari@gmail.com" style="color:var(--gold);">cleansmilesbyari@gmail.com</a>. If you're unhappy with how your data is handled, you can complain to the UK Information Commissioner's Office (ico.org.uk).</p>
+    </div>
+  </div>
+</div>
+
+<!-- SPOTIFY HIDDEN BACKGROUND PLAYER -->
+<button id="music-btn" onclick="startMusic()" title="Play background music" style="position:fixed;bottom:1.4rem;left:1.4rem;z-index:400;width:44px;height:44px;border-radius:50%;background:var(--ink);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(168,134,58,.3);opacity:.6;transition:opacity .2s;-webkit-tap-highlight-color:transparent;">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+</button>
+<div id="music-player" style="position:fixed;bottom:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none;">
+  <iframe id="spotify-frame" src="about:blank" width="1" height="1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen playsinline></iframe>
+</div>
+
+</body>
+</html>
