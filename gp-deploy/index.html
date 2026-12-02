@@ -1511,6 +1511,12 @@ footer.rk-footer{background:var(--rk-panel2);border-top:1px solid var(--rk-line)
 #consult{position:relative;}
 span#contact{background:none !important;padding:0 !important;}
 @media(max-width:520px){#rk-announce{font-size:.6rem;letter-spacing:.08em;}#rk-announce .slide{white-space:normal;line-height:1.2;}}
+/* Category chips */
+.rk-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px;margin:0 0 22px;}
+#shopChips{padding:20px 16px 0;margin:0;background:var(--surf);}
+.rk-chips button{padding:9px 16px;border:1px solid var(--rk-line);background:#fff;color:var(--rk-dim);font-family:'EB Garamond',serif;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;cursor:pointer;border-radius:2px;}
+.rk-chips button.on{background:var(--rk-brand);color:#fff;border-color:var(--rk-brand);}
+.rk-cat-empty{padding:30px 10px;text-align:center;color:var(--rk-dim);font-style:italic;display:flex;flex-direction:column;gap:14px;align-items:center;}
 /* Separate pages */
 .rk-page{display:none;}
 body:not([data-rkpage]) .rk-page[data-page="home"],
@@ -1533,7 +1539,6 @@ footer{background:var(--rk-panel2);}
   .rk-cat-tile h3{font-size:4.6rem;}
   section.rk-tiles{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
   section.rk-tiles .rk-cat-tile{margin:0;}
-  section.rk-tiles .rk-cat-tile:last-child{grid-column:1/-1;}
   .rk-footer-grid{grid-template-columns:repeat(4,1fr);}
   .rk-info-grid{grid-template-columns:repeat(2,1fr);max-width:800px;margin:0 auto;}
   .rk-prod-card{flex:0 0 260px;}
@@ -1658,14 +1663,17 @@ footer{background:var(--rk-panel2);}
 
 <!-- Category tiles (photos set in Admin → Media → Category Images) -->
 <section class="rk-tiles">
-  <a class="rk-cat-tile" id="catBg1" href="#" onclick="goShop();return false;">
+  <a class="rk-cat-tile" id="catBg1" href="#" onclick="goShop('gold');return false;">
     <div class="rk-cat-inner"><div class="rk-eyebrow">Solid 9K &ndash; 18K Gold</div><h3 class="rk-script">Gold Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
   </a>
-  <a class="rk-cat-tile" id="catBg2" href="#" onclick="goShop();return false;">
+  <a class="rk-cat-tile" id="catBg2" href="#" onclick="goShop('diamond');return false;">
     <div class="rk-cat-inner"><div class="rk-eyebrow">Iced Out To Order</div><h3 class="rk-script">Diamond Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
   </a>
-  <a class="rk-cat-tile" id="catBg5" href="#" onclick="rkGo('consult');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow">Rings, Chains &amp; Custom Pieces</div><h3 class="rk-script">Bespoke</h3><hr><span class="rk-btn rk-btn-outline">Get A Quote &#8599;</span></div>
+  <a class="rk-cat-tile" id="catBg4" href="#" onclick="goShop('silver');return false;">
+    <div class="rk-cat-inner"><div class="rk-eyebrow">Sterling Silver &middot; Made To Fit</div><h3 class="rk-script">Silver Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
+  </a>
+  <a class="rk-cat-tile" id="catBg5" href="#" onclick="goShop('bespoke');return false;">
+    <div class="rk-cat-inner"><div class="rk-eyebrow">Rings, Chains &amp; Custom Pieces</div><h3 class="rk-script">Bespoke</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
   </a>
 </section>
 
@@ -1675,6 +1683,13 @@ footer{background:var(--rk-panel2);}
     <div class="rk-eyebrow">Browse The Collection</div>
     <h2>Shop Grillz</h2>
     <p>Made to your mould, in the metal you choose</p>
+  </div>
+  <div class="rk-chips" id="homeChips">
+    <button data-cat="" class="on" onclick="rkSetHomeCat('')">All</button>
+    <button data-cat="gold" onclick="rkSetHomeCat('gold')">Gold</button>
+    <button data-cat="diamond" onclick="rkSetHomeCat('diamond')">Diamond</button>
+    <button data-cat="silver" onclick="rkSetHomeCat('silver')">Silver</button>
+    <button data-cat="bespoke" onclick="rkSetHomeCat('bespoke')">Bespoke</button>
   </div>
   <div class="rk-prod-scroll" id="rkProdScroll"><div class="rk-empty">Loading pieces&hellip;</div></div>
   <div class="rk-swipe-hint">Swipe or watch it move &middot; <a href="#" onclick="goShop();return false;">View all grillz &#8599;</a></div>
@@ -1888,12 +1903,20 @@ footer{background:var(--rk-panel2);}
     <div class="shop-pg-hd-in">
       <div>
         <div class="shop-pg-eyebrow">gpjewellerz</div>
-        <div class="shop-pg-title">Choose Your <em>Style</em></div>
+        <div class="shop-pg-title" id="shopTitle">Choose Your <em>Style</em></div>
       </div>
       <div class="shop-pg-count" id="styleCount"></div>
     </div>
   </div>
+  <div class="rk-chips" id="shopChips">
+    <button data-cat="" class="on" onclick="rkSetShopCat('')">All</button>
+    <button data-cat="gold" onclick="rkSetShopCat('gold')">Gold</button>
+    <button data-cat="diamond" onclick="rkSetShopCat('diamond')">Diamond</button>
+    <button data-cat="silver" onclick="rkSetShopCat('silver')">Silver</button>
+    <button data-cat="bespoke" onclick="rkSetShopCat('bespoke')">Bespoke</button>
+  </div>
   <div class="shop-pg-body">
+    <div class="rk-cat-empty" id="shopCatEmpty" style="display:none;">Nothing in this category yet. <button class="rk-btn rk-btn-solid" onclick="rkGo('contact')">Ask about a custom piece</button></div>
     <div class="style-grid" id="styleGrid"><div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--mid);font-size:13px;">Loading styles...</div></div>
   </div>
 </div>
@@ -2297,6 +2320,16 @@ footer{background:var(--rk-panel2);}
               <input class="adm-sc-input" id="stTag" placeholder="e.g. Most Popular">
             </div>
             <div class="adm-sc-row">
+              <div class="adm-sc-label">Category — which home page tile it shows under *</div>
+              <select class="adm-sc-input" id="stCategory">
+                <option value="">— Choose a category —</option>
+                <option value="gold">Gold Grillz</option>
+                <option value="diamond">Diamond Grillz</option>
+                <option value="silver">Silver Grillz</option>
+                <option value="bespoke">Bespoke</option>
+              </select>
+            </div>
+            <div class="adm-sc-row">
               <div class="adm-sc-label">Base Price (£) — leave blank for POA</div>
               <input class="adm-sc-input" id="stPrice" placeholder="e.g. 150" type="number" min="0">
             </div>
@@ -2561,7 +2594,7 @@ footer{background:var(--rk-panel2);}
         </div>
         <div class="adm-card">
           <div class="adm-card-title">Category Images</div>
-          <div style="font-size:11px;color:rgba(31,21,16,.4);margin-bottom:14px;">Photo for each big tile on the home page (Gold Grillz, Diamond Grillz, Bespoke). Tap Upload photo to add or change it.</div>
+          <div style="font-size:11px;color:rgba(31,21,16,.4);margin-bottom:14px;">Photo for each big tile on the home page (Gold, Diamond, Silver, Bespoke). Tap Upload photo to add or change it.</div>
           <div id="catImgAdmin"></div>
         </div>
       </div>
@@ -2837,12 +2870,14 @@ function fmt(t){if(!t)return t;var p=t.split(':'),h=parseInt(p[0]),m=p[1];return
 
 // ── ORDER MODAL ──
 
-function goShop(){
+function goShop(cat){
+  window._rkShopCat=(typeof cat==='string')?cat:'';
   document.body.classList.add('subpage');document.body.classList.remove('rk-home');
   document.getElementById('shopPage').classList.add('active');
   document.querySelectorAll('section,footer').forEach(function(el){el.style.display='none';});
   document.getElementById('hdr').style.display='none';
   window.scrollTo(0,0);
+  rkApplyShopCat();
   loadStyles();
 }
 function goMain(){
@@ -3333,14 +3368,14 @@ function closeAdm(){document.getElementById('adm').classList.remove('open');}
 
 
 // ── RANGE CATEGORY IMAGES ──
-var CAT_NAMES=['Gold Grillz tile','Diamond Grillz tile','Bespoke tile'];
+var CAT_NAMES=['Gold Grillz tile','Diamond Grillz tile','Bespoke tile','Silver Grillz tile'];
 function loadCatImages(){
   fetch(FB+'/settings/catImages.json')
     .then(function(r){return r.json();})
     .then(function(d){
       d=d||{};  // nothing saved yet → still show the 3 upload buttons in the admin
-      var _catElMap={1:'catBg1',2:'catBg2',3:'catBg5'};
-      for(var i=1;i<=3;i++){
+      var _catElMap={1:'catBg1',2:'catBg2',3:'catBg5',4:'catBg4'};
+      for(var i=1;i<=4;i++){
         var url=d['cat'+i];
         var el=document.getElementById(_catElMap[i]);
         if(!el)continue;
@@ -3468,7 +3503,7 @@ function loadStyles(){
       }
       var items=Object.entries(d).map(function(e){return Object.assign({},e[1],{_key:e[0]});})
         .sort(function(a,b){return(a.order||0)-(b.order||0)||(a.ts||0)-(b.ts||0);});
-      setTimeout(function(){try{renderHomePieces(items);}catch(e){}},0);
+      setTimeout(function(){try{renderHomePieces(items);rkApplyShopCat();}catch(e){}},0);
       grid.innerHTML=items.map(function(s,i){
         var imgHtml=s.videoUrl
           ?'<video src="'+s.videoUrl+'" autoplay muted loop playsinline poster="'+(s.imgUrl||'')+'" style="width:100%;height:100%;object-fit:cover;display:block;"></video>'
@@ -3489,7 +3524,7 @@ function loadStyles(){
         var tg=san(s.tag||'',40).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
         var btnLabel=s.isCustom?'Get Quote →':(s.price>0?'View & Order →':'Enquire →');
         var btnClick="openProductPage('"+itemId+"','"+nm+"',"+(s.price||0)+",'"+itemImg+"','"+dc+"','"+tg+"',"+(s.isCustom?'true':'false')+")";
-        return '<div class="style-card">'
+        return '<div class="style-card" data-cat="'+san(s.category||'',20)+'">'
           +'<div class="sc-num">0'+(i+1)+'</div>'
           +'<div class="sc-img">'+imgHtml+'</div>'
           +'<div class="sc-name">'+san(s.name,60)+'</div>'
@@ -3514,7 +3549,7 @@ function loadAdmStyles(){
         return '<div class="adm-piece">'
           +(s.imgUrl?'<div class="adm-piece-img" style="background-image:url('+s.imgUrl+')"></div>':'<div class="adm-piece-img"></div>')
           +'<div class="adm-piece-info"><div class="adm-piece-name">'+san(s.name,60)+'</div>'
-          +'<div class="adm-piece-metal">'+san(s.tag||'',40)+'</div></div>'
+          +'<div class="adm-piece-metal">'+(RK_CAT_LABEL[s.category]?'<span style="color:var(--gold);">'+RK_CAT_LABEL[s.category]+'</span>':'<span style="color:#c0392b;">No category — tap Edit</span>')+(s.tag?' · '+san(s.tag,40):'')+'</div></div>'
           +'<button class="adm-sc-btn" style="font-size:8px;padding:6px 10px;" onclick="editStylePiece(\''+s._key+'\',\''+encodeURIComponent(JSON.stringify(s))+'\')">Edit</button>'
           +'<button class="adm-piece-del" onclick="deleteStyle(\''+s._key+'\')">×</button>'
           +'</div>';
@@ -3552,6 +3587,8 @@ function saveStyle(){
   var img=document.getElementById('stImgUrl').value;
   var key=document.getElementById('stEditKey').value;
   if(!nm){toast('Please enter a style name.');return;}
+  var cat=document.getElementById('stCategory').value;
+  if(!cat){toast('Please choose a category (Gold, Diamond, Silver or Bespoke).');return;}
   var metals=getMetalPickerValues('stMetalsPicker');
   var metalPrices=getMetalPriceValues('stMetalsPicker');
   var isCustom=document.getElementById('stIsCustom').checked;
@@ -3568,7 +3605,7 @@ function saveStyle(){
     imgUrl2:document.getElementById('stExtraImgUrl0').value||'',
     imgUrl3:document.getElementById('stExtraImgUrl1').value||'',
     imgUrl4:document.getElementById('stExtraImgUrl2').value||'',
-    metals:metals,metalPrices:metalPrices,isCustom:isCustom,showSetType:showSetType,setTypePrices:stp,ts:Date.now()};
+    metals:metals,metalPrices:metalPrices,isCustom:isCustom,showSetType:showSetType,setTypePrices:stp,category:cat,ts:Date.now()};
   var url=key?FB+'/styles/'+key+'.json':FB+'/styles.json';
   var method=key?'PUT':'POST';
   fetch(url,{method:method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
@@ -3581,6 +3618,7 @@ function editStylePiece(key,encoded){
   document.getElementById('stName').value=s.name||'';
   document.getElementById('stDesc').value=s.desc||'';
   document.getElementById('stTag').value=s.tag||'';
+  document.getElementById('stCategory').value=s.category||'';
   document.getElementById('stPrice').value=s.price||'';
   document.getElementById('stImgUrl').value=s.imgUrl||'';
   document.getElementById('stVideoUrl').value=s.videoUrl||'';
@@ -3620,7 +3658,7 @@ function deleteStyle(key){
 }
 
 function clearStyleForm(){
-  ['stName','stDesc','stTag','stPrice'].forEach(function(id){document.getElementById(id).value='';});
+  ['stName','stDesc','stTag','stPrice','stCategory'].forEach(function(id){document.getElementById(id).value='';});
   renderMetalPicker('stMetalsPicker',null);
   document.getElementById('stImgUrl').value='';
   document.getElementById('stVideoUrl').value='';
@@ -5514,9 +5552,28 @@ window.addEventListener('popstate',function(){
 rkShowPage(rkPageFromHash(),true);
 function rkSyncText(k,v){document.querySelectorAll('[data-st="'+k+'"]').forEach(function(el){el.textContent=v;});}
 function rkEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var RK_CAT_LABEL={gold:'Gold Grillz',diamond:'Diamond Grillz',silver:'Silver Grillz',bespoke:'Bespoke'};
+var _rkHomeItems=[],_rkHomeCat='';
+function rkChipsOn(id,cat){document.querySelectorAll('#'+id+' button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-cat')||'')===cat);});}
+function rkSetHomeCat(cat){_rkHomeCat=cat;rkChipsOn('homeChips',cat);renderHomePieces(_rkHomeItems);var w=document.getElementById('rkProdScroll');if(w)w.scrollLeft=0;}
+function rkSetShopCat(cat){window._rkShopCat=cat;rkApplyShopCat();window.scrollTo(0,0);}
+function rkApplyShopCat(){
+  var cat=window._rkShopCat||'';
+  rkChipsOn('shopChips',cat);
+  var t=document.getElementById('shopTitle');
+  if(t)t.innerHTML=cat?(RK_CAT_LABEL[cat].replace(/ (\S+)$/,' <em>$1</em>')):'Choose Your <em>Style</em>';
+  var shown=0;
+  document.querySelectorAll('#styleGrid .style-card').forEach(function(c){var ok=!cat||c.getAttribute('data-cat')===cat;c.style.display=ok?'':'none';if(ok)shown++;});
+  var empty=document.getElementById('shopCatEmpty');
+  var loaded=document.querySelectorAll('#styleGrid .style-card').length>0;
+  if(empty)empty.style.display=(loaded&&cat&&!shown)?'block':'none';
+  var cnt=document.getElementById('styleCount');if(cnt&&loaded)cnt.textContent=shown+' style'+(shown===1?'':'s');
+}
 function renderHomePieces(items){
   var wrap=document.getElementById('rkProdScroll');if(!wrap)return;
-  if(!items||!items.length){wrap.innerHTML='<div class="rk-empty">New pieces coming soon.</div>';return;}
+  _rkHomeItems=items||[];
+  items=_rkHomeItems.filter(function(s){return !_rkHomeCat||s.category===_rkHomeCat;});
+  if(!items.length){wrap.innerHTML='<div class="rk-empty">'+(_rkHomeCat?'Nothing in '+RK_CAT_LABEL[_rkHomeCat]+' yet — <a href="#" onclick="rkGo(\'contact\');return false;" style="color:var(--rk-brand);">ask about a custom piece</a>.':'New pieces coming soon.')+'</div>';return;}
   wrap.innerHTML=items.slice(0,12).map(function(s,i){
     var itemId=s._key||('s'+i);
     var nm=san(s.name,60).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
