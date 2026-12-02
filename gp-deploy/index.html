@@ -2561,7 +2561,7 @@ footer{background:var(--rk-panel2);}
         </div>
         <div class="adm-card">
           <div class="adm-card-title">Category Images</div>
-          <div style="font-size:11px;color:rgba(31,21,16,.4);margin-bottom:14px;">Background photo for each tile in the "Explore Our Range" section.</div>
+          <div style="font-size:11px;color:rgba(31,21,16,.4);margin-bottom:14px;">Photo for each big tile on the home page (Gold Grillz, Diamond Grillz, Bespoke). Tap Upload photo to add or change it.</div>
           <div id="catImgAdmin"></div>
         </div>
       </div>
@@ -3338,15 +3338,17 @@ function loadCatImages(){
   fetch(FB+'/settings/catImages.json')
     .then(function(r){return r.json();})
     .then(function(d){
-      if(!d)return;
+      d=d||{};  // nothing saved yet → still show the 3 upload buttons in the admin
       var _catElMap={1:'catBg1',2:'catBg2',3:'catBg5'};
       for(var i=1;i<=3;i++){
         var url=d['cat'+i];
         var el=document.getElementById(_catElMap[i]);
-        if(el&&url){el.style.backgroundImage='url('+url+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';}
+        if(!el)continue;
+        if(url){el.style.backgroundImage='url('+url+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';}
+        else{el.style.backgroundImage='';}
       }
       renderCatImgAdmin(d);
-    }).catch(function(){});
+    }).catch(function(){renderCatImgAdmin({});});
 }
 function renderCatImgAdmin(data){
   var el=document.getElementById('catImgAdmin');
