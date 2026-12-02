@@ -1521,6 +1521,7 @@ footer{background:var(--rk-panel2);}
   .rk-cat-tile h3{font-size:4.6rem;}
   section.rk-tiles{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
   section.rk-tiles .rk-cat-tile{margin:0;}
+  section.rk-tiles .rk-cat-tile:last-child{grid-column:1/-1;}
   .rk-footer-grid{grid-template-columns:repeat(4,1fr);}
   .rk-info-grid{grid-template-columns:repeat(2,1fr);max-width:800px;margin:0 auto;}
   .rk-prod-card{flex:0 0 260px;}
@@ -1593,7 +1594,6 @@ footer{background:var(--rk-panel2);}
       <summary>Shop <span>&#8250;</span></summary>
       <div class="sub-links">
         <a href="#" onclick="closeMobMenu();goShop();return false;">Grillz</a>
-        <a href="#" onclick="closeMobMenu();goPrints();return false;">3D Prints</a>
         <a href="#" onclick="rkGo('showcase');return false;">Showcase</a>
         <a href="#" onclick="closeMobMenu();openGallery();return false;">Gallery</a>
       </div>
@@ -1651,9 +1651,6 @@ footer{background:var(--rk-panel2);}
   </a>
   <a class="rk-cat-tile" id="catBg5" href="#" onclick="rkGo('consult');return false;">
     <div class="rk-cat-inner"><div class="rk-eyebrow">Rings, Chains &amp; Custom Pieces</div><h3 class="rk-script">Bespoke</h3><hr><span class="rk-btn rk-btn-outline">Get A Quote &#8599;</span></div>
-  </a>
-  <a class="rk-cat-tile" id="catBg4" href="#" onclick="goPrints();return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow">Custom 3D Printing</div><h3 class="rk-script">3D Prints</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
   </a>
 </section>
 
@@ -1992,7 +1989,6 @@ footer{background:var(--rk-panel2);}
   <div class="rk-footer-grid">
     <div class="rk-footer-col"><h4>Explore</h4>
       <a href="#" onclick="goShop();return false;">Grillz</a>
-      <a href="#" onclick="goPrints();return false;">3D Prints</a>
       <a href="#" onclick="rkGo('showcase');return false;">Showcase</a>
       <a href="#" onclick="openGallery();return false;">Gallery</a>
     </div>
@@ -2233,7 +2229,6 @@ footer{background:var(--rk-panel2);}
       <div class="adm-nav-label">Products</div>
       <button class="adm-nav-btn active" onclick="admTab(this,'tabGrillz')">Grillz</button>
       <button class="adm-nav-btn" onclick="admTab(this,'tabShowcase')">Showcase</button>
-      <button class="adm-nav-btn" onclick="admTab(this,'tabPrints');loadAdmPrints()">Prints</button>
       <div class="adm-nav-divider"></div>
       <div class="adm-nav-label">Manage</div>
       <button class="adm-nav-btn" onclick="admTab(this,'tabOrders')">Orders</button>
@@ -3300,14 +3295,14 @@ function closeAdm(){document.getElementById('adm').classList.remove('open');}
 
 
 // ── RANGE CATEGORY IMAGES ──
-var CAT_NAMES=['Gold Grillz tile','Diamond Grillz tile','Bespoke tile','3D Prints tile'];
+var CAT_NAMES=['Gold Grillz tile','Diamond Grillz tile','Bespoke tile'];
 function loadCatImages(){
   fetch(FB+'/settings/catImages.json')
     .then(function(r){return r.json();})
     .then(function(d){
       if(!d)return;
-      var _catElMap={1:'catBg1',2:'catBg2',3:'catBg5',4:'catBg4'};
-      for(var i=1;i<=4;i++){
+      var _catElMap={1:'catBg1',2:'catBg2',3:'catBg5'};
+      for(var i=1;i<=3;i++){
         var url=d['cat'+i];
         var el=document.getElementById(_catElMap[i]);
         if(el&&url){el.style.backgroundImage='url('+url+')';el.style.backgroundSize='cover';el.style.backgroundPosition='center';}
