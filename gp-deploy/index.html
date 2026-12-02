@@ -1511,6 +1511,18 @@ footer.rk-footer{background:var(--rk-panel2);border-top:1px solid var(--rk-line)
 #consult{position:relative;}
 span#contact{background:none !important;padding:0 !important;}
 @media(max-width:520px){#rk-announce{font-size:.6rem;letter-spacing:.08em;}#rk-announce .slide{white-space:normal;line-height:1.2;}}
+/* Separate pages */
+.rk-page{display:none;}
+body:not([data-rkpage]) .rk-page[data-page="home"],
+body[data-rkpage="home"] .rk-page[data-page="home"],
+body[data-rkpage="showcase"] .rk-page[data-page="showcase"],
+body[data-rkpage="reviews"] .rk-page[data-page="reviews"],
+body[data-rkpage="contact"] .rk-page[data-page="contact"],
+body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
+.rk-page-hero{text-align:center;padding:48px 20px 8px;background:var(--rk-panel);border-bottom:1px solid var(--rk-line);}
+.rk-page-hero h1{font-size:3.6rem;color:var(--rk-brand);line-height:1.05;margin:4px 0 8px;}
+.rk-page-hero p{color:var(--rk-dim);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;max-width:520px;margin:0 auto 32px;}
+.rk-page-hero + section .rk-section-head .rk-eyebrow{display:none;}
 /* Remaining dark bits in the shop/product/cart pages → light */
 #cartDrawer{background:#fff !important;}
 footer{background:var(--rk-panel2);}
@@ -1594,10 +1606,11 @@ footer{background:var(--rk-panel2);}
       <summary>Shop <span>&#8250;</span></summary>
       <div class="sub-links">
         <a href="#" onclick="closeMobMenu();goShop();return false;">Grillz</a>
-        <a href="#" onclick="rkGo('showcase');return false;">Showcase</a>
-        <a href="#" onclick="closeMobMenu();openGallery();return false;">Gallery</a>
+        <a href="#" onclick="rkGo('showcase');return false;">Showcase &amp; Recent Work</a>
+        <a href="#" onclick="closeMobMenu();openGallery();return false;">Full Gallery</a>
       </div>
     </details>
+    <a class="plain" href="#" onclick="rkGo('home');return false;">Home</a>
     <a class="plain" href="#" onclick="rkGo('consult');return false;">Custom &amp; Consultations</a>
     <a class="plain" href="#" onclick="rkGo('reviews');return false;">Reviews</a>
     <a class="plain" href="#" onclick="rkGo('faq-home');return false;">FAQ</a>
@@ -1612,6 +1625,8 @@ footer{background:var(--rk-panel2);}
   </div>
 </div>
 
+<!-- ===== PAGE: home ===== -->
+<div class="rk-page" data-page="home">
 <!-- Hero (his hero image is set in Admin → Media) -->
 <section id="hero" class="rk-hero">
   <div class="hero-bg" id="heroBg"></div>
@@ -1681,60 +1696,6 @@ footer{background:var(--rk-panel2);}
   <p id="bmText">Every piece we create is handcrafted to your exact specification. From bespoke diamond sets to engagement rings and bespoke pieces — precision is at the heart of everything we do.</p>
 </section>
 
-<!-- Recent work (his gallery, managed in Admin → Media) -->
-<section id="gram" class="rk-gallery-sec">
-  <div class="rk-section-head">
-    <div class="rk-eyebrow">Behind The Craft</div>
-    <h2>Recent Work</h2>
-  </div>
-  <div class="rk-gallery-scroll" id="rkGallery"></div>
-  <div class="rk-swipe-hint"><a href="#" onclick="openGallery();return false;">View the full gallery &#8599;</a></div>
-</section>
-
-<!-- Showcase (managed in Admin → Showcase) -->
-<section id="showcase">
-  <span id="metals" style="position:absolute;top:-80px;"></span>
-  <div class="rk-section-head">
-    <div class="rk-eyebrow">Current Pieces</div>
-    <h2>The Showcase</h2>
-  </div>
-  <div class="show-grid" id="showGrid"></div>
-</section>
-
-<!-- GALLERY OVERLAY -->
-<div id="galOverlay" style="position:fixed;inset:0;background:var(--bg);z-index:490;display:none;overflow-y:auto;animation:ppFadeIn .2s ease;">
-  <div style="position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid rgba(31,21,16,.07);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;">
-    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(31,21,16,.5);">Gallery</div>
-    <button onclick="closeGallery()" style="background:none;border:none;color:rgba(31,21,16,.5);font-size:28px;cursor:pointer;line-height:1;padding:4px 8px;transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(31,21,16,.5)'">×</button>
-  </div>
-  <div style="max-width:1400px;margin:0 auto;padding:40px;">
-    <div id="galGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;"></div>
-    <div id="galEmpty" style="display:none;text-align:center;padding:80px 0;font-family:'DM Mono',monospace;font-size:11px;color:rgba(31,21,16,.3);letter-spacing:1px;">NO PHOTOS YET</div>
-  </div>
-</div>
-
-<!-- GALLERY LIGHTBOX -->
-<div id="galLightbox" style="position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:500;display:none;align-items:center;justify-content:center;cursor:zoom-out;" onclick="closeGalLightbox()">
-  <img id="galLightboxImg" src="" alt="" style="max-width:92vw;max-height:92vh;object-fit:contain;display:block;border-radius:2px;">
-  <video id="galLightboxVid" src="" controls playsinline style="display:none;max-width:92vw;max-height:92vh;border-radius:2px;outline:none;" onclick="event.stopPropagation()"></video>
-  <button onclick="event.stopPropagation();closeGalLightbox()" style="position:fixed;top:20px;right:28px;background:none;border:none;color:rgba(255,255,255,.5);font-size:32px;cursor:pointer;line-height:1;z-index:501;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">×</button>
-  <button id="galLbPrev" onclick="event.stopPropagation();galLbNav(-1)" style="position:fixed;left:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;width:48px;height:48px;border-radius:50%;line-height:1;z-index:501;">‹</button>
-  <button id="galLbNext" onclick="event.stopPropagation();galLbNav(1)" style="position:fixed;right:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;width:48px;height:48px;border-radius:50%;line-height:1;z-index:501;">›</button>
-</div>
-
-
-
-
-
-<!-- Reviews (managed in Admin → Reviews) -->
-<section id="reviews">
-  <div class="rk-section-head">
-    <div class="rk-eyebrow">What Clients Say</div>
-    <h2>Customer Reviews</h2>
-  </div>
-  <div class="rev-track" id="revTrack"><div class="rev-empty">Loading reviews...</div></div>
-</section>
-
 <!-- Appointment CTA -->
 <section class="rk-appt">
   <div class="rk-eyebrow">Free Consultations &middot; Free UK Delivery</div>
@@ -1746,6 +1707,50 @@ footer{background:var(--rk-panel2);}
   </div>
 </section>
 
+</div>
+
+<!-- ===== PAGE: showcase ===== -->
+<div class="rk-page" data-page="showcase">
+<div class="rk-page-hero"><div class="rk-eyebrow">GP Jewellerz</div><h1 class="rk-script">Our Work</h1><p>Current pieces and recent work, straight from the workshop.</p></div>
+<!-- Showcase (managed in Admin → Showcase) -->
+<section id="showcase">
+  <span id="metals" style="position:absolute;top:-80px;"></span>
+  <div class="rk-section-head">
+    <div class="rk-eyebrow">Current Pieces</div>
+    <h2>The Showcase</h2>
+  </div>
+  <div class="show-grid" id="showGrid"></div>
+</section>
+
+<!-- Recent work (his gallery, managed in Admin → Media) -->
+<section id="gram" class="rk-gallery-sec">
+  <div class="rk-section-head">
+    <div class="rk-eyebrow">Behind The Craft</div>
+    <h2>Recent Work</h2>
+  </div>
+  <div class="rk-gallery-scroll" id="rkGallery"></div>
+  <div class="rk-swipe-hint"><a href="#" onclick="openGallery();return false;">View the full gallery &#8599;</a></div>
+</section>
+
+</div>
+
+<!-- ===== PAGE: reviews ===== -->
+<div class="rk-page" data-page="reviews">
+<div class="rk-page-hero"><div class="rk-eyebrow">GP Jewellerz</div><h1 class="rk-script">Reviews</h1><p>What our clients say about their pieces.</p></div>
+<!-- Reviews (managed in Admin → Reviews) -->
+<section id="reviews">
+  <div class="rk-section-head">
+    <div class="rk-eyebrow">What Clients Say</div>
+    <h2>Customer Reviews</h2>
+  </div>
+  <div class="rev-track" id="revTrack"><div class="rev-empty">Loading reviews...</div></div>
+</section>
+
+</div>
+
+<!-- ===== PAGE: contact ===== -->
+<div class="rk-page" data-page="contact">
+<div class="rk-page-hero"><div class="rk-eyebrow">GP Jewellerz</div><h1 class="rk-script">Contact</h1><p>Book a free consultation or get in touch — we'll get back to you shortly.</p></div>
 <!-- Consultation booking -->
 <section id="consult" data-alias="contact">
   <span id="contact" style="position:absolute;top:-80px;"></span>
@@ -1796,15 +1801,6 @@ footer{background:var(--rk-panel2);}
   </div>
 </section>
 
-<!-- FAQ (managed in Admin → FAQ) -->
-<section id="faq-home">
-  <div class="rk-section-head">
-    <div class="rk-eyebrow">Frequently Asked</div>
-    <h2>Questions &amp; Answers</h2>
-  </div>
-  <div class="rk-container faq-list" id="faqHome"></div>
-</section>
-
 <!-- Find us -->
 <section id="visit" class="rk-visit">
   <div class="rk-section-head">
@@ -1826,6 +1822,47 @@ footer{background:var(--rk-panel2);}
       <div><div class="label">Orders</div><div class="val"><a href="#" onclick="openCan();return false;">Cancel or change an order</a></div></div></div>
   </div>
 </section>
+
+</div>
+
+<!-- ===== PAGE: faq ===== -->
+<div class="rk-page" data-page="faq">
+<div class="rk-page-hero"><div class="rk-eyebrow">GP Jewellerz</div><h1 class="rk-script">FAQ</h1><p>Everything you need to know before you order.</p></div>
+<!-- FAQ (managed in Admin → FAQ) -->
+<section id="faq-home">
+  <div class="rk-section-head">
+    <div class="rk-eyebrow">Frequently Asked</div>
+    <h2>Questions &amp; Answers</h2>
+  </div>
+  <div class="rk-container faq-list" id="faqHome"></div>
+</section>
+
+</div>
+
+<!-- GALLERY OVERLAY -->
+<div id="galOverlay" style="position:fixed;inset:0;background:var(--bg);z-index:490;display:none;overflow-y:auto;animation:ppFadeIn .2s ease;">
+  <div style="position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid rgba(31,21,16,.07);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(31,21,16,.5);">Gallery</div>
+    <button onclick="closeGallery()" style="background:none;border:none;color:rgba(31,21,16,.5);font-size:28px;cursor:pointer;line-height:1;padding:4px 8px;transition:color .15s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(31,21,16,.5)'">×</button>
+  </div>
+  <div style="max-width:1400px;margin:0 auto;padding:40px;">
+    <div id="galGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;"></div>
+    <div id="galEmpty" style="display:none;text-align:center;padding:80px 0;font-family:'DM Mono',monospace;font-size:11px;color:rgba(31,21,16,.3);letter-spacing:1px;">NO PHOTOS YET</div>
+  </div>
+</div>
+
+<!-- GALLERY LIGHTBOX -->
+<div id="galLightbox" style="position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:500;display:none;align-items:center;justify-content:center;cursor:zoom-out;" onclick="closeGalLightbox()">
+  <img id="galLightboxImg" src="" alt="" style="max-width:92vw;max-height:92vh;object-fit:contain;display:block;border-radius:2px;">
+  <video id="galLightboxVid" src="" controls playsinline style="display:none;max-width:92vw;max-height:92vh;border-radius:2px;outline:none;" onclick="event.stopPropagation()"></video>
+  <button onclick="event.stopPropagation();closeGalLightbox()" style="position:fixed;top:20px;right:28px;background:none;border:none;color:rgba(255,255,255,.5);font-size:32px;cursor:pointer;line-height:1;z-index:501;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">×</button>
+  <button id="galLbPrev" onclick="event.stopPropagation();galLbNav(-1)" style="position:fixed;left:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;width:48px;height:48px;border-radius:50%;line-height:1;z-index:501;">‹</button>
+  <button id="galLbNext" onclick="event.stopPropagation();galLbNav(1)" style="position:fixed;right:20px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;width:48px;height:48px;border-radius:50%;line-height:1;z-index:501;">›</button>
+</div>
+
+
+
+
 
 <!-- FAQ PAGE OVERLAY -->
 <div id="faqPage" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:800;overflow-y:auto;">
@@ -1993,8 +2030,9 @@ footer{background:var(--rk-panel2);}
       <a href="#" onclick="openGallery();return false;">Gallery</a>
     </div>
     <div class="rk-footer-col"><h4>Information</h4>
-      <a href="#" onclick="rkGo('consult');return false;">Book a Consultation</a>
-      <a href="#" onclick="openFaqPage();return false;">FAQ</a>
+      <a href="#" onclick="rkGo('contact');return false;">Contact &amp; Consultations</a>
+      <a href="#" onclick="rkGo('reviews');return false;">Reviews</a>
+      <a href="#" onclick="rkGo('faq');return false;">FAQ</a>
       <a href="#" onclick="openCan();return false;">Cancel an Order</a>
       <a href="#" onclick="handleAuthClick();return false;">My Account</a>
     </div>
@@ -2019,10 +2057,10 @@ footer{background:var(--rk-panel2);}
 
 <!-- Bottom tab bar -->
 <nav id="rk-tabbar" class="home-only">
-  <a href="#" class="active" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#" class="active" data-tab="home" onclick="rkGo('home');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="#" onclick="goShop();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10c0-2 2-6 8-6s8 4 8 6-2 8-8 8-8-6-8-8z"/></svg>Grillz</a>
   <a href="#" onclick="openCart();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Cart</a>
-  <a href="#" onclick="rkGo('consult');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
+  <a href="#" data-tab="contact" onclick="rkGo('contact');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
 </nav>
 <a id="rk-chat" class="home-only" href="https://ig.me/m/gpjewellerz" target="_blank" rel="noopener">Chat with us &#128172;</a>
 
@@ -5446,12 +5484,32 @@ function savePrintPricing(){
 
 
 /* ===================== Regal Kettles layout helpers ===================== */
+var RK_PAGES=['home','showcase','reviews','contact','faq'];
+var RK_PAGE_OF={home:'home',top:'home',showcase:'showcase',gram:'showcase',reviews:'reviews',contact:'contact',consult:'contact',visit:'contact',faq:'faq','faq-home':'faq'};
+function rkPageFromHash(){var h=(location.hash||'').replace(/^#\/?/,'');return RK_PAGES.indexOf(h)>-1?h:'home';}
+function rkShowPage(name,fromHistory){
+  if(RK_PAGES.indexOf(name)<0)name='home';
+  document.body.setAttribute('data-rkpage',name);
+  document.querySelectorAll('#rk-tabbar a').forEach(function(a){a.classList.toggle('active',(a.getAttribute('data-tab')||'')===name);});
+  if(!fromHistory){
+    var url=name==='home'?location.pathname+location.search:'#/'+name;
+    try{history.pushState({rk:name},'',url);}catch(e){}
+  }
+  window.scrollTo(0,0);
+}
 function rkGo(id){
   try{closeMobMenu();}catch(e){}
   try{closeFaqPage();}catch(e){}
   if(document.body.classList.contains('subpage'))goMain();
-  setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);
+  var page=RK_PAGE_OF[id]||'home';
+  rkShowPage(page);
+  if(id!==page&&id!=='top'){setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},80);}
 }
+window.addEventListener('popstate',function(){
+  if(document.body.classList.contains('subpage'))goMain();
+  rkShowPage(rkPageFromHash(),true);
+});
+rkShowPage(rkPageFromHash(),true);
 function rkSyncText(k,v){document.querySelectorAll('[data-st="'+k+'"]').forEach(function(el){el.textContent=v;});}
 function rkEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function renderHomePieces(items){
