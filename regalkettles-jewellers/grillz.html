@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Grillz | X10 Jewellers</title>
+<meta name="description" content="Custom silver, gold and diamond bussdown grillz from X10 Jewellers. Everything produced in house. Moulding kits shipped worldwide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232f5233'/%3E%3Ctext x='50' y='62' font-family='Georgia,serif' font-size='26' fill='%23ffffff' text-anchor='middle'%3EX10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f4f7f2; --panel2:#eef2ea;
+    --cream:#2f5233; --cream-dim:#5c7a5a; --text:#15241a; --text-dim:#5b6b58;
+    --line:rgba(20,40,20,0.14); --gold:#2f5233;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'EB Garamond', serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:64px;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .script{font-family:'Tangerine',cursive;}
+  .eyebrow{font-family:'EB Garamond',serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--cream);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;border-radius:2px;cursor:pointer;transition:all .2s ease;border:1px solid var(--cream);}
+  .btn-solid{background:var(--cream);color:#ffffff;}
+  .btn-solid:hover{background:#1c3a1f;}
+  .btn-outline{background:transparent;color:var(--cream);}
+  .btn-outline:hover{background:rgba(47,82,51,0.08);}
+  .btn-block{width:100%;}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  .header-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1200px;margin:0 auto;}
+  .header-icon{background:none;border:none;color:var(--cream);cursor:pointer;padding:6px;}
+  .logo-wrap{text-align:center;}
+  .logo-wrap .script{font-size:2.2rem;line-height:1;color:var(--cream);}
+  .logo-wrap .sub{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--text-dim);display:block;margin-top:-4px;}
+  .breadcrumb{padding:14px 20px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+  .breadcrumb a{color:var(--text-dim);}
+  .breadcrumb span{color:var(--cream);}
+  .page-hero{position:relative;min-height:38vh;display:flex;align-items:flex-end;background-size:cover;background-position:center;}
+  .page-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.88) 100%);}
+  .page-hero-inner{position:relative;z-index:2;padding:32px 20px;}
+  .page-hero h1{font-family:'Tangerine',cursive;font-size:3.6rem;color:#fff;line-height:1;}
+  .page-hero p{font-family:'Cormorant Garamond',serif;font-style:italic;color:#f0f0f0;margin-top:8px;max-width:440px;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;padding:22px 20px 6px;}
+  .chip{padding:9px 18px;border:1px solid var(--line);background:transparent;color:var(--text-dim);font-family:'EB Garamond',serif;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;cursor:pointer;}
+  .chip.active{background:var(--cream);color:#ffffff;border-color:var(--cream);}
+  .grid-prod{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px;}
+  .prod-card{background:var(--panel);border:1px solid var(--line);}
+  .prod-img-wrap{position:relative;background:#eef2ea;aspect-ratio:1/1;overflow:hidden;}
+  .prod-img-wrap img{width:100%;height:100%;object-fit:cover;}
+  .prod-badge{position:absolute;top:8px;left:8px;background:var(--bg);color:var(--cream);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;}
+  .prod-body{padding:12px;}
+  .prod-body .name{font-size:.8rem;letter-spacing:.02em;text-transform:uppercase;color:var(--text);margin-bottom:4px;min-height:2.4em;}
+  .prod-body .price{color:var(--cream-dim);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.92rem;margin-bottom:10px;}
+  .prod-btns{display:flex;flex-direction:column;gap:6px;}
+  .prod-btns .btn{padding:9px 8px;font-size:.78rem;}
+  .empty-msg{grid-column:1/-1;text-align:center;color:var(--text-dim);font-style:italic;padding:30px 10px;}
+  .mould-card{background:var(--panel);border:1px solid var(--line);grid-column:1/-1;display:flex;flex-direction:column;gap:14px;padding:20px;align-items:center;text-align:center;}
+  .mould-card img{width:120px;height:120px;object-fit:cover;border-radius:6px;}
+  .prod-body .desc{color:var(--text-dim);font-size:.72rem;line-height:1.4;margin-bottom:8px;min-height:2.6em;}
+  .pricing-wrap{padding:26px 20px 6px;display:flex;flex-direction:column;gap:16px;}
+  .price-card{background:var(--panel);border:1px solid var(--line);padding:20px;}
+  .price-card h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:#fff;margin-bottom:4px;}
+  .price-card .price-note{color:var(--text-dim);font-size:.78rem;margin-bottom:14px;}
+  .price-table{width:100%;border-collapse:collapse;}
+  .price-table th{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);}
+  .price-table td{font-family:'Cormorant Garamond',serif;font-size:.95rem;padding:8px 4px;border-bottom:1px solid rgba(0,0,0,.06);}
+  .price-table td.amt{color:var(--cream);text-align:right;}
+  .price-card .badge-row{display:inline-block;margin-top:12px;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);border:1px solid var(--line);padding:5px 10px;}
+  .faq-section{padding:40px 20px 10px;max-width:760px;margin:0 auto;}
+  .faq-section h2{font-family:'Tangerine',cursive;font-size:2.4rem;color:var(--cream);text-align:center;margin-bottom:18px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);padding:16px 4px;display:flex;justify-content:space-between;align-items:center;font-family:'Cormorant Garamond',serif;font-size:1.02rem;cursor:pointer;gap:10px;}
+  .faq-q .plus{transition:transform .25s;color:var(--cream);font-size:1.2rem;flex:none;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--text-dim);font-size:.88rem;line-height:1.6;}
+  .faq-item.open .faq-a{max-height:280px;padding-bottom:16px;}
+  #intro-overlay{position:fixed;inset:0;background:#1f3321;z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;transition:opacity .7s ease, transform .7s ease;}
+  #intro-overlay.hide{opacity:0;transform:scale(1.06);pointer-events:none;}
+  #intro-overlay.gone{display:none;}
+  .intro-particles{position:absolute;inset:0;pointer-events:none;}
+  .intro-spark{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 6px 1px rgba(255,255,255,.9);opacity:0;animation:sparkfloat 2.6s ease-in forwards;}
+  @keyframes sparkfloat{0%{opacity:0;transform:translateY(0) scale(.4);}15%{opacity:1;}70%{opacity:.9;}100%{opacity:0;transform:translateY(-40px) scale(1.2);}}
+  .intro-inner{position:relative;z-index:2;text-align:center;}
+  .intro-logo{display:block;font-size:4.2rem;color:#fff;opacity:0;transform:translateY(14px) scale(.92);animation:introLogoIn 1s ease forwards .15s;background:linear-gradient(100deg,#6b6b6b 20%,#ffffff 40%,#8a8a8a 60%,#3f3f3f 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:220% 100%;}
+  @keyframes introLogoIn{0%{opacity:0;transform:translateY(14px) scale(.92);}100%{opacity:1;transform:translateY(0) scale(1);background-position:200% 0;}}
+  .intro-sub{display:inline-block;font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:#cfe0cf;opacity:0;animation:introFadeUp .8s ease forwards 1.05s;}
+  .intro-line{width:0;height:1px;background:#fff;margin:16px auto;animation:introLine .6s ease forwards 1.5s;}
+  .intro-tag{display:block;margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:#cfe0cf;opacity:0;animation:introFadeUp .8s ease forwards 1.75s;}
+  @keyframes introFadeUp{0%{opacity:0;transform:translateY(8px);}100%{opacity:1;transform:translateY(0);}}
+  @keyframes introLine{0%{width:0;}100%{width:120px;}}
+  @media(prefers-reduced-motion: reduce){ #intro-overlay{display:none !important;} }
+  .source-cta{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:50px 20px;text-align:center;margin-top:20px;}
+  .source-cta h2{font-family:'Tangerine',cursive;font-size:2.6rem;color:var(--cream);margin-bottom:8px;}
+  .source-cta p{color:var(--text-dim);max-width:420px;margin:0 auto 22px;font-family:'Cormorant Garamond',serif;font-style:italic;}
+  footer{background:var(--panel2);border-top:1px solid var(--line);padding:50px 20px 100px;}
+  .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1200px;margin:0 auto 40px;}
+  .footer-col h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:14px;}
+  .footer-col a{display:block;font-size:.88rem;color:var(--text-dim);margin-bottom:10px;}
+  .footer-social{display:flex;gap:16px;justify-content:center;margin:30px 0;}
+  .footer-bottom{text-align:center;font-size:.72rem;color:var(--text-dim);border-top:1px solid var(--line);padding-top:22px;max-width:1200px;margin:0 auto;}
+  .disclaimer{text-align:center;font-size:.68rem;color:var(--text-dim);opacity:.7;margin-top:10px;max-width:520px;margin-left:auto;margin-right:auto;}
+  #menu-overlay{position:fixed;inset:0;background:var(--bg);z-index:100;transform:translateX(100%);transition:transform .35s ease;overflow-y:auto;}
+  #menu-overlay.open{transform:translateX(0);}
+  .menu-top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);}
+  .menu-top .script{font-size:2.2rem;color:var(--cream);}
+  .menu-icons{display:flex;justify-content:space-around;padding:22px 20px;border-bottom:1px solid var(--line);}
+  .menu-icons button,.menu-icons a{background:none;border:none;color:var(--cream);}
+  .menu-nav{padding:6px 20px;}
+  .menu-nav details{border-bottom:1px solid var(--line);}
+  .menu-nav summary{padding:17px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--text);}
+  .menu-nav summary::-webkit-details-marker{display:none;}
+  .menu-nav .sub-links{padding:0 4px 14px 14px;display:flex;flex-direction:column;gap:10px;}
+  .menu-nav .sub-links a{color:var(--text-dim);font-size:.9rem;}
+  .menu-nav a.plain{display:block;padding:17px 4px;border-bottom:1px solid var(--line);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);}
+  .menu-info{padding:22px 20px;border-top:1px solid var(--line);margin-top:8px;display:flex;flex-direction:column;gap:16px;}
+  .menu-info .row{display:flex;gap:12px;font-size:.85rem;color:var(--text-dim);align-items:flex-start;}
+  .menu-info svg{flex:none;color:var(--cream);margin-top:2px;}
+  .menu-book{display:block;text-align:center;border:1px solid var(--cream);color:var(--cream);padding:13px;margin-top:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;}
+  .menu-social{display:flex;gap:18px;padding:24px 20px 60px;}
+  #tabbar{position:fixed;bottom:0;left:0;right:0;z-index:80;background:rgba(255,255,255,0.98);backdrop-filter:blur(6px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px 10px;}
+  #tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-dim);font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;flex:1;}
+  #tabbar a.active{color:var(--cream);}
+  #tabbar svg{width:19px;height:19px;}
+  #floaters{position:fixed;right:16px;bottom:82px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:12px;}
+  #chat-pill{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 18px;border-radius:30px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;}
+  #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--cream);color:#fff;padding:12px 20px;border-radius:4px;font-size:.85rem;z-index:200;opacity:0;pointer-events:none;transition:all .3s ease;max-width:86%;text-align:center;}
+  #enquiry-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;}
+  #enquiry-overlay.open{display:flex;}
+  #enquiry-modal{background:var(--bg);border:1px solid var(--line);max-width:400px;width:100%;padding:26px 22px;position:relative;}
+  #enquiry-modal h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:#fff;margin-bottom:4px;}
+  #enquiry-modal .sub{color:var(--text-dim);font-size:.82rem;margin-bottom:18px;}
+  #enquiry-modal label{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin:14px 0 6px;}
+  #enquiry-modal input, #enquiry-modal textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 13px;font-family:'EB Garamond',serif;font-size:.92rem;border-radius:2px;}
+  #enquiry-modal textarea{min-height:70px;resize:vertical;}
+  #enquiry-modal input:focus, #enquiry-modal textarea:focus{outline:none;border-color:var(--cream);}
+  #enquiry-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--text-dim);cursor:pointer;}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+  #cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:110;display:none;}
+  #cart-drawer{position:absolute;right:0;top:0;bottom:0;width:88%;max-width:380px;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;}
+  @media(min-width:760px){
+    .grid-prod{grid-template-columns:repeat(4,1fr);max-width:1200px;margin:0 auto;}
+    .page-hero h1{font-size:5rem;}
+    .footer-grid{grid-template-columns:repeat(4,1fr);}
+    .mould-card{flex-direction:row;text-align:left;}
+    .pricing-wrap{flex-direction:row;max-width:1200px;margin:0 auto;}
+    .price-card{flex:1;}
+  }
+</style>
+</head>
+<body>
+
+<div id="intro-overlay">
+  <div class="intro-inner">
+    <span class="script intro-logo">X10</span>
+    <span class="intro-sub">Jewellers</span>
+    <div class="intro-line"></div>
+    <span class="intro-tag">Fine Jewellery &amp; Custom Grillz</span>
+  </div>
+  <div class="intro-particles" id="intro-particles"></div>
+</div>
+
+<header>
+  <div class="header-row">
+    <button class="header-icon" aria-label="Search" onclick="toggleSearch()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <div class="logo-wrap">
+      <a href="index.html"><span class="script">X10</span></a>
+      <span class="sub">Jewellers</span>
+    </div>
+    <div class="header-actions">
+      <button class="header-icon" aria-label="Menu" onclick="toggleMenu(true)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Home</a> &middot; <span id="page-crumb">Grillz Collection</span></div>
+
+<section class="page-hero" style="background-image:url('assets/cropped/hs-grillz-emerald-bussdown.jpg')">
+  <div class="page-hero-inner">
+    <h1 id="page-title">Grillz Collection</h1>
+    <p id="page-sub">Silver, gold and diamond bussdown grillz — custom fit from your own mould, produced entirely in house. Kits shipped worldwide.</p>
+  </div>
+</section>
+
+<div class="pricing-wrap">
+  <div class="price-card">
+    <h3>Silver Grillz Pricing</h3>
+    <div class="price-note">Tarnish-resistant silver, comfortable bite and fit. Free next-day mould kit included with every purchase.</div>
+    <table class="price-table">
+      <tr><th>Teeth</th><th style="text-align:right;">Price</th></tr>
+      <tr><td>1 Tooth</td><td class="amt">£40</td></tr>
+      <tr><td>2 Teeth</td><td class="amt">£60</td></tr>
+      <tr><td>4 Teeth</td><td class="amt">£100</td></tr>
+      <tr><td>6 Teeth</td><td class="amt">£120</td></tr>
+      <tr><td>8 Teeth</td><td class="amt">£160</td></tr>
+      <tr><td>10 Teeth</td><td class="amt">£200</td></tr>
+      <tr><td>6/6 (Top &amp; Bottom)</td><td class="amt">£240</td></tr>
+      <tr><td>8/8 (Top &amp; Bottom)</td><td class="amt">£320</td></tr>
+      <tr><td>10/10 (Top &amp; Bottom)</td><td class="amt">£400</td></tr>
+    </table>
+  </div>
+  <div class="price-card">
+    <h3>Bussdown Teeth</h3>
+    <div class="price-note">Lab diamond VVS or moissanite, hand set to perfection. 10&ndash;14 day turnaround.</div>
+    <table class="price-table">
+      <tr><th>Teeth</th><th>VVS Lab Diamond</th><th style="text-align:right;">Moissanite</th></tr>
+      <tr><td>6 Teeth</td><td class="amt">£900</td><td class="amt">£450</td></tr>
+      <tr><td>8 Teeth</td><td class="amt">£1,100</td><td class="amt">£550</td></tr>
+      <tr><td>6/6 (Top &amp; Bottom)</td><td class="amt">£1,600</td><td class="amt">£800</td></tr>
+      <tr><td>8/8 (Top &amp; Bottom)</td><td class="amt">£1,900</td><td class="amt">£950</td></tr>
+    </table>
+    <span class="badge-row">Limited-time pricing</span>
+  </div>
+</div>
+
+<div class="chips" id="cat-chips">
+  <button class="chip active" data-cat="all">All</button>
+  <button class="chip" data-cat="silver">Silver Caps</button>
+  <button class="chip" data-cat="diamond">Diamond &amp; Bussdown</button>
+  <button class="chip" data-cat="gold">Gold</button>
+  <button class="chip" data-cat="custom">Custom Designs</button>
+  <button class="chip" data-cat="mouldings">Worldwide Mouldings</button>
+</div>
+
+<div class="grid-prod" id="prod-grid"></div>
+
+<div class="source-cta">
+  <h2>Not Local?</h2>
+  <p>We post moulding kits anywhere in the world. Take your impression at home, send it back, and we craft your grillz to fit.</p>
+  <a class="btn btn-solid" href="#" onclick="openEnquiry('Hi, I want a grillz moulding kit sent to me'); return false;">Request a Moulding Kit &#8599;</a>
+</div>
+
+<div class="faq-section" id="grillz-faq">
+  <h2>Grillz FAQ</h2>
+  <div class="faq-item open">
+    <button class="faq-q" onclick="toggleFaq(this)">Where are you based?<span class="plus">+</span></button>
+    <div class="faq-a">We run a mobile service in and around Birmingham — we come to you and take your moulds.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How do I book in?<span class="plus">+</span></button>
+    <div class="faq-a">We take moulds across Birmingham every Saturday, with hourly slots available from morning until evening.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Do you offer a postal service?<span class="plus">+</span></button>
+    <div class="faq-a">Yes — we can post a mould kit to your address, delivered next day by 1pm with tracking if ordered before 5pm. When you receive the kit we'll help you through the process to ensure accuracy.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How does payment work?<span class="plus">+</span></button>
+    <div class="faq-a">A 50% deposit is required at the time of moulds for in-person bookings, or before postal for online orders. The remaining balance is due when your set is complete. Payment by bank transfer or cash.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How long does the process take?<span class="plus">+</span></button>
+    <div class="faq-a">Most plain teeth sets are completed in 5-7 days. Sets which require diamond setting will be complete within 10-14 days.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="grillz.html?cat=silver">Silver Caps</a>
+      <a href="grillz.html?cat=diamond">Diamond &amp; Bussdown</a>
+      <a href="grillz.html?cat=gold">Gold</a>
+      <a href="grillz.html?cat=mouldings">Worldwide Mouldings</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="book-appointment.html">Book Appointment</a>
+      <a href="#grillz-faq">FAQ</a>
+      <a href="#" onclick="openEnquiry('Hi, I have a question for X10 Jewellers'); return false;">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>X10 Jewellers</h4>
+      <a href="#grillz-faq">Mobile service, Birmingham</a>
+      <a href="#grillz-faq">Postal kits, worldwide</a>
+      <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener">@x10.jewellers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Privacy</h4>
+      <a href="#" onclick="showToast('We only use your details to respond to your enquiry.'); return false;">How we use your info</a>
+    </div>
+  </div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+    <a href="#" onclick="openEnquiry('Hi, I\'d like to enquire'); return false;" aria-label="Message Us"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 X10 Jewellers. All rights reserved.
+    <div class="disclaimer">X10 Jewellers — custom grillz, hand finished and produced entirely in house.</div>
+  </div>
+</footer>
+
+<div id="menu-overlay">
+  <div class="menu-top">
+    <span class="script">X10</span>
+    <button class="header-icon" onclick="toggleMenu(false)" aria-label="Close menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="menu-icons">
+    <button aria-label="Search" onclick="toggleSearch()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button aria-label="Cart" onclick="toggleCart(true)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>
+    <button aria-label="Account" onclick="showToast('Accounts coming soon — send us an enquiry for order history.')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+    <button aria-label="Wishlist" onclick="showToast('Wishlist coming soon — tap Enquire on any piece to save it via an enquiry.')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+    <a href="book-appointment.html" aria-label="Book appointment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></a>
+  </div>
+  <nav class="menu-nav">
+    <details open>
+      <summary>Shop <span>&#8250;</span></summary>
+      <div class="sub-links">
+        <a href="index.html?filter=rings#shop">Rings</a>
+        <a href="index.html?filter=watches#shop">Watches</a>
+        <a href="index.html?filter=custom#shop">Custom Jewellery</a>
+        <a href="grillz.html">All Grillz</a>
+        <a href="grillz.html?cat=silver">Silver Caps</a>
+        <a href="grillz.html?cat=diamond">Diamond &amp; Bussdown</a>
+        <a href="grillz.html?cat=gold">Gold</a>
+        <a href="grillz.html?cat=mouldings">Worldwide Mouldings</a>
+      </div>
+    </details>
+  </nav>
+  <div class="menu-info">
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 7 11 7 11z"/></svg> Mobile service, in and around Birmingham</div>
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg> Every Saturday, by appointment</div>
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg> Postal grillz kits shipped worldwide</div>
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg> <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener" style="text-decoration:underline;">DM @x10.jewellers</a></div>
+    <a class="menu-book" href="book-appointment.html">Book Appointment</a>
+  </div>
+  <div class="menu-social">
+    <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+    <a href="#" onclick="openEnquiry('Hi, I\'d like to enquire'); return false;" aria-label="Message Us"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+</div>
+
+<div id="cart-overlay">
+  <div id="cart-drawer">
+    <div class="menu-top">
+      <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;">Your Cart</span>
+      <button class="header-icon" onclick="toggleCart(false)" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cart-items" style="flex:1;overflow-y:auto;padding:16px 20px;"></div>
+    <div style="padding:18px 20px;border-top:1px solid var(--line);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;">
+        <span>Total</span><span id="cart-total">&pound;0</span>
+      </div>
+      <button class="btn btn-solid btn-block" onclick="checkout()">Checkout Securely &#8599;</button>
+      <div style="font-size:.7rem;color:var(--text-dim);text-align:center;margin-top:10px;">Payments processed securely by Stripe</div>
+    </div>
+  </div>
+</div>
+
+<nav id="tabbar">
+  <a href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    Home
+  </a>
+  <a href="grillz.html" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10c0-2 2-6 8-6s8 4 8 6-2 8-8 8-8-6-8-8z"/></svg>
+    Grillz
+  </a>
+  <a href="#" onclick="toggleCart(true); return false;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Cart
+  </a>
+  <a href="#" onclick="openEnquiry('Hi, I have a question for X10 Jewellers'); return false;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Contact
+  </a>
+</nav>
+
+<div id="floaters">
+  <button id="chat-pill" onclick="openEnquiry('Hi, I\'d like to enquire')">Chat with us &#128172;</button>
+</div>
+
+<div id="enquiry-overlay">
+  <div id="enquiry-modal">
+    <button id="enquiry-close" onclick="closeEnquiry()" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3>Send an Enquiry</h3>
+    <div class="sub">We'll get back to you shortly.</div>
+    <label>Name</label>
+    <input type="text" id="enq-name" maxlength="80" placeholder="Your name">
+    <label>Email or phone</label>
+    <input type="text" id="enq-contact" maxlength="120" placeholder="you@email.com">
+    <label>Message</label>
+    <textarea id="enq-message" maxlength="500"></textarea>
+    <button class="btn btn-solid btn-block" style="margin-top:18px;" onclick="submitEnquiry()">Send Enquiry &#8599;</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const RATE_LIMITS = { checkout: { max: 5, windowMs: 10*60*1000 }, enquire: { max: 20, windowMs: 60*60*1000 } };
+
+const PRODUCTS = [
+  { id:"grillz-emerald-bussdown", name:"Emerald Stone Bussdown Grillz", category:"grillz", subcat:"diamond", priceGBP:null, badge:"EMERALD ACCENTS", buyable:false,
+    desc:"Fully iced bussdown set finished with emerald stone accents for a standout colour pop.",
+    image:"assets/cropped/hs-grillz-emerald-bussdown.jpg" }
+];
+const MOULD_CARD = `
+  <div class="mould-card">
+    <img src="assets/cropped/hs-custom-initial-pendant.jpg" alt="Grillz moulding kit">
+    <div>
+      <div style="font-size:.95rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;">Worldwide Moulding Kit</div>
+      <div style="color:var(--text-dim);font-size:.88rem;margin-bottom:14px;">Take your impression at home, post it back, and we craft your custom grillz to fit — shipped anywhere in the world.</div>
+      <button class="btn btn-outline" onclick="openEnquiry('Hi, I want a grillz moulding kit sent to me')">Request a Kit</button>
+    </div>
+  </div>
+`;
+
+function sanitize(str, maxLen){ if(typeof str !== "string") return ""; return str.replace(/<[^>]*>/g,"").trim().slice(0, maxLen || 500); }
+function checkRateLimit(key){
+  const cfg = RATE_LIMITS[key]; if(!cfg) return true;
+  const now = Date.now(); const storeKey = "rl_" + key;
+  let hits = JSON.parse(localStorage.getItem(storeKey) || "[]").filter(t => now - t < cfg.windowMs);
+  if(hits.length >= cfg.max){ return false; }
+  hits.push(now); localStorage.setItem(storeKey, JSON.stringify(hits)); return true;
+}
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+function openEnquiry(msg){
+  document.getElementById("enq-message").value = sanitize(msg || "", 500);
+  document.getElementById("enquiry-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeEnquiry(){
+  document.getElementById("enquiry-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("enquiry-overlay").addEventListener("click", e => { if(e.target.id === "enquiry-overlay") closeEnquiry(); });
+async function submitEnquiry(){
+  if(!checkRateLimit("enquire")){ showToast("You've reached the enquiry limit for now — please try again shortly."); return; }
+  const name = sanitize(document.getElementById("enq-name").value, 80);
+  const contact = sanitize(document.getElementById("enq-contact").value, 120);
+  const message = sanitize(document.getElementById("enq-message").value, 500);
+  if(!contact){ showToast("Please add an email or phone number so we can reach you."); return; }
+  try{
+    await fetch("/.netlify/functions/contact", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, contact, message })
+    });
+  }catch(err){}
+  closeEnquiry();
+  document.getElementById("enq-name").value = "";
+  document.getElementById("enq-contact").value = "";
+  document.getElementById("enq-message").value = "";
+  showToast("Thanks — your enquiry has been sent. We'll be in touch shortly.");
+}
+function toggleMenu(open){ document.getElementById("menu-overlay").classList.toggle("open", open); document.body.style.overflow = open ? "hidden" : ""; }
+function toggleCart(open){ document.getElementById("cart-overlay").style.display = open ? "block" : "none"; document.body.style.overflow = open ? "hidden" : ""; }
+document.getElementById("cart-overlay").addEventListener("click", e => { if(e.target.id === "cart-overlay") toggleCart(false); });
+function toggleSearch(){ showToast("Search coming soon — send us an enquiry for a specific piece."); }
+
+const CAT_LABELS = {
+  all: { title:"Grillz Collection", sub:"Silver, gold and diamond bussdown grillz — custom fit from your own mould, produced entirely in house. Kits shipped worldwide." },
+  silver: { title:"Silver Grillz", sub:"Tarnish-resistant silver caps, mirror polished and comfortable fit. From £40." },
+  diamond: { title:"Diamond &amp; Bussdown", sub:"VVS lab diamond and moissanite bussdown, hand set to perfection with zero gaps." },
+  gold: { title:"Gold Grillz", sub:"Solid gold grillz, cast and polished entirely in house." },
+  custom: { title:"Custom Grillz", sub:"Bespoke shapes, colours and stone combinations — fully iced to your own design." },
+  mouldings: { title:"Worldwide Mouldings", sub:"Postal mould kits, shipped anywhere in the world." }
+};
+function setPageHeading(cat){
+  const l = CAT_LABELS[cat] || CAT_LABELS.all;
+  document.getElementById("page-title").innerHTML = l.title;
+  document.getElementById("page-crumb").innerHTML = l.title;
+  document.getElementById("page-sub").textContent = l.sub;
+  document.title = l.title.replace(/&amp;/g, "&") + " | X10 Jewellers";
+}
+function renderGrid(cat){
+  setPageHeading(cat);
+  const wrap = document.getElementById("prod-grid");
+  if(cat === "mouldings"){ wrap.innerHTML = MOULD_CARD; return; }
+  const list = cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.subcat === cat);
+  if(list.length === 0){
+    wrap.innerHTML = `<div class="empty-msg">No pieces in this style listed yet — enquire and we'll craft it to your spec.<br><br><button class="btn btn-outline" onclick="openEnquiry('Hi, I\\'m interested in ${CAT_LABELS[cat] ? CAT_LABELS[cat].title.replace(/&amp;/g,"&").replace(/'/g,"") : "your grillz"}')">Enquire Now</button></div>`;
+    return;
+  }
+  let html = list.map(p => `
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ""}
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="prod-body">
+        <div class="name">${p.name}</div>
+        ${p.desc ? `<div class="desc">${p.desc}</div>` : ""}
+        <div class="price">${p.priceGBP ? "£" + p.priceGBP.toLocaleString() : "Enquire for price"}</div>
+        <div class="prod-btns">
+          ${p.buyable ? `<button class="btn btn-solid" onclick="addToCart('${p.id}')">Add to Cart</button>` : ""}
+          <button class="btn btn-outline" onclick="openEnquiry('Hi, I\\'m interested in the ${p.name.replace(/'/g,"")}')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  if(cat === "all") html += MOULD_CARD;
+  wrap.innerHTML = html;
+}
+document.getElementById("cat-chips").addEventListener("click", e => {
+  const btn = e.target.closest(".chip"); if(!btn) return;
+  document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderGrid(btn.dataset.cat);
+  const url = new URL(location.href);
+  if(btn.dataset.cat === "all") url.searchParams.delete("cat"); else url.searchParams.set("cat", btn.dataset.cat);
+  history.replaceState(null, "", url);
+});
+const initCat = new URLSearchParams(location.search).get("cat") || "all";
+document.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.cat === initCat));
+renderGrid(initCat);
+
+function getCart(){ return JSON.parse(localStorage.getItem("rg_cart") || "[]"); }
+function saveCart(c){ localStorage.setItem("rg_cart", JSON.stringify(c)); renderCart(); }
+function addToCart(id){
+  const p = PRODUCTS.find(x => x.id === id); if(!p) return;
+  const cart = getCart(); const existing = cart.find(i => i.id === id);
+  if(existing){ existing.qty += 1; } else { cart.push({ id:p.id, name:p.name, priceGBP:p.priceGBP, image:p.image, qty:1 }); }
+  saveCart(cart); showToast(`${p.name} added to cart`);
+}
+function removeFromCart(id){ saveCart(getCart().filter(i => i.id !== id)); }
+function renderCart(){
+  const cart = getCart(); const wrap = document.getElementById("cart-items");
+  if(cart.length === 0){
+    wrap.innerHTML = `<p style="color:var(--text-dim);font-style:italic;">Your cart is empty. Browse our <a href="grillz.html" style="color:var(--cream);">grillz collection</a>.</p>`;
+  } else {
+    wrap.innerHTML = cart.map(i => `
+      <div style="display:flex;gap:12px;margin-bottom:16px;">
+        <img src="${i.image}" style="width:64px;height:64px;object-fit:cover;background:#eef2ea;">
+        <div style="flex:1;">
+          <div style="font-size:.85rem;">${i.name}</div>
+          <div style="color:var(--cream-dim);font-size:.85rem;">£${i.priceGBP.toLocaleString()} × ${i.qty}</div>
+          <button onclick="removeFromCart('${i.id}')" style="background:none;border:none;color:var(--text-dim);font-size:.72rem;text-decoration:underline;cursor:pointer;padding:0;margin-top:4px;">Remove</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  const total = cart.reduce((s,i) => s + i.priceGBP*i.qty, 0);
+  document.getElementById("cart-total").textContent = "£" + total.toLocaleString();
+}
+renderCart();
+
+async function checkout(){
+  const cart = getCart();
+  if(cart.length === 0){ showToast("Your cart is empty."); return; }
+  if(!checkRateLimit("checkout")){ showToast("Too many checkout attempts — please wait a few minutes and try again."); return; }
+  showToast("Opening secure checkout…");
+  try{
+    const res = await fetch("/.netlify/functions/create-checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: cart.map(i => ({ id:i.id, qty:i.qty })) })
+    });
+    if(!res.ok) throw new Error("checkout unavailable");
+    const data = await res.json();
+    if(data.url){ window.location.href = data.url; return; }
+    throw new Error("no session url");
+  }catch(err){
+    showToast("Checkout isn't live yet — tap Enquire and we'll take payment securely on request.");
+  }
+}
+
+document.querySelectorAll("#tabbar a[href]").forEach(a => {
+  if(a.getAttribute("href") === location.pathname.split("/").pop()) a.classList.add("active");
+});
+
+function toggleFaq(btn){
+  const item = btn.closest(".faq-item");
+  const wasOpen = item.classList.contains("open");
+  document.querySelectorAll("#grillz-faq .faq-item").forEach(i => i.classList.remove("open"));
+  if(!wasOpen) item.classList.add("open");
+}
+
+(function initIntro(){
+  const overlay = document.getElementById("intro-overlay");
+  if(!overlay) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced || sessionStorage.getItem("rg_intro_seen")){
+    overlay.classList.add("gone");
+    return;
+  }
+  const field = document.getElementById("intro-particles");
+  for(let i=0;i<26;i++){
+    const s = document.createElement("span");
+    s.className = "intro-spark";
+    s.style.left = Math.random()*100 + "%";
+    s.style.top = 40 + Math.random()*40 + "%";
+    s.style.animationDelay = (Math.random()*1.8) + "s";
+    field.appendChild(s);
+  }
+  sessionStorage.setItem("rg_intro_seen", "1");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => {
+    overlay.classList.add("hide");
+    document.body.style.overflow = "";
+    setTimeout(() => overlay.classList.add("gone"), 750);
+  }, 2400);
+})();
+</script>
+</body>
+</html>

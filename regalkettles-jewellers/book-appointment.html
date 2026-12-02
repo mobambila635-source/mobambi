@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Appointment | X10 Jewellers</title>
+<meta name="description" content="Book a private appointment with X10 Jewellers — rings, watches, custom jewellery and grillz, in and around Birmingham, or request a postal mould kit worldwide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232f5233'/%3E%3Ctext x='50' y='62' font-family='Georgia,serif' font-size='26' fill='%23ffffff' text-anchor='middle'%3EX10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f4f7f2; --panel2:#eef2ea;
+    --cream:#2f5233; --cream-dim:#5c7a5a; --text:#15241a; --text-dim:#5b6b58;
+    --line:rgba(20,40,20,0.14); --gold:#2f5233;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'EB Garamond', serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:40px;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .script{font-family:'Tangerine',cursive;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;border-radius:2px;cursor:pointer;transition:all .2s ease;border:1px solid var(--cream);}
+  .btn-solid{background:var(--cream);color:#ffffff;}
+  .btn-solid:hover{background:#1c3a1f;}
+  .btn-solid:disabled{opacity:.4;cursor:not-allowed;}
+  .btn-outline{background:transparent;color:var(--cream);}
+  .btn-outline:hover{background:rgba(47,82,51,0.08);}
+  .btn-block{width:100%;}
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  .header-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1200px;margin:0 auto;}
+  .header-icon{background:none;border:none;color:var(--cream);cursor:pointer;padding:6px;}
+  .logo-wrap{text-align:center;}
+  .logo-wrap .script{font-size:2.2rem;line-height:1;color:var(--cream);}
+  .logo-wrap .sub{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--text-dim);display:block;margin-top:-4px;}
+  .breadcrumb{padding:14px 20px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+  .breadcrumb a{color:var(--text-dim);}
+  .breadcrumb span{color:var(--cream);}
+
+  .book-head{text-align:center;padding:20px 20px 6px;}
+  .book-head h1{font-family:'Tangerine',cursive;font-size:3.4rem;color:var(--cream);}
+  .book-head p{color:var(--text-dim);font-family:'Cormorant Garamond',serif;font-style:italic;margin-top:6px;}
+
+  .steps{display:flex;justify-content:center;gap:8px;padding:22px 20px;}
+  .step-dot{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--text-dim);}
+  .step-dot.active{border-color:var(--cream);color:var(--cream);}
+  .step-dot.done{background:var(--cream);color:#ffffff;border-color:var(--cream);}
+
+  .book-panel{max-width:520px;margin:0 auto;padding:0 20px;}
+  .step{display:none;}
+  .step.active{display:block;}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px;}
+  .opt-card{border:1px solid var(--line);background:var(--panel);padding:20px 14px;text-align:center;cursor:pointer;transition:border-color .2s;}
+  .opt-card.selected{border-color:var(--cream);}
+  .opt-card .name{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-top:8px;}
+  .opt-card svg{color:var(--cream);}
+
+  label{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px;margin-top:16px;}
+  input, textarea, select{
+    width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;
+    font-family:'EB Garamond',serif;font-size:.95rem;border-radius:2px;
+  }
+  input:focus, textarea:focus, select:focus{outline:none;border-color:var(--cream);}
+  textarea{resize:vertical;min-height:80px;}
+
+  .summary{background:var(--panel);border:1px solid var(--line);padding:18px;margin:20px 0;font-size:.88rem;color:var(--text-dim);line-height:1.8;}
+  .summary b{color:var(--text);}
+  .step-nav{display:flex;gap:10px;margin:26px 0 60px;}
+  .step-nav .btn{flex:1;}
+
+  .confirm-box{text-align:center;padding:60px 20px;}
+  .confirm-box h2{font-family:'Tangerine',cursive;font-size:2.8rem;color:var(--cream);margin-bottom:10px;}
+  .confirm-box p{color:var(--text-dim);font-family:'Cormorant Garamond',serif;font-style:italic;max-width:400px;margin:0 auto 24px;}
+
+  footer{background:var(--panel2);border-top:1px solid var(--line);padding:36px 20px;text-align:center;font-size:.72rem;color:var(--text-dim);margin-top:20px;}
+  .disclaimer{opacity:.7;max-width:520px;margin:8px auto 0;}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--cream);color:#fff;padding:12px 20px;border-radius:4px;font-size:.85rem;z-index:200;opacity:0;pointer-events:none;transition:all .3s ease;max-width:86%;text-align:center;}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <button class="header-icon" aria-label="Back" onclick="location.href='index.html'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <div class="logo-wrap">
+      <a href="index.html"><span class="script">X10</span></a>
+      <span class="sub">Jewellers</span>
+    </div>
+    <div style="width:32px;"></div>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Home</a> &middot; <span>Book Appointment</span></div>
+
+<div class="book-head">
+  <h1>Let's Talk Business</h1>
+  <p>Four quick steps and we'll confirm your private appointment shortly.</p>
+</div>
+
+<div class="steps">
+  <div class="step-dot active" id="dot-1">1</div>
+  <div class="step-dot" id="dot-2">2</div>
+  <div class="step-dot" id="dot-3">3</div>
+  <div class="step-dot" id="dot-4">4</div>
+</div>
+
+<div class="book-panel">
+
+  <!-- Step 1: type -->
+  <div class="step active" id="step-1">
+    <label style="margin-top:0;">What are you here for?</label>
+    <div class="opt-grid" id="type-grid">
+      <div class="opt-card" data-val="Rings">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="7"/><path d="M9 5l3-3 3 3"/></svg>
+        <div class="name">Rings</div>
+      </div>
+      <div class="opt-card" data-val="Watches">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="7"/><path d="M12 9v3l2 1"/><path d="M9 2h6M9 22h6"/></svg>
+        <div class="name">Watches</div>
+      </div>
+      <div class="opt-card" data-val="Custom Jewellery">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>
+        <div class="name">Custom Jewellery</div>
+      </div>
+      <div class="opt-card" data-val="Custom Grillz">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10c0-2 2-6 8-6s8 4 8 6-2 8-8 8-8-6-8-8z"/></svg>
+        <div class="name">Custom Grillz</div>
+      </div>
+    </div>
+    <div class="step-nav"><button class="btn btn-solid btn-block" id="next-1" disabled onclick="goStep(2)">Continue &#8599;</button></div>
+  </div>
+
+  <!-- Step 2: location -->
+  <div class="step" id="step-2">
+    <label style="margin-top:0;">How would you like your mould taken?</label>
+    <div class="opt-grid" id="loc-grid">
+      <div class="opt-card" data-val="In-Person (Birmingham, Saturday)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 7 11 7 11z"/></svg>
+        <div class="name">In-Person &mdash; Birmingham, Saturday</div>
+      </div>
+      <div class="opt-card" data-val="Postal Mould Kit">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+        <div class="name">Postal Mould Kit</div>
+      </div>
+    </div>
+    <div class="step-nav">
+      <button class="btn btn-outline" onclick="goStep(1)">Back</button>
+      <button class="btn btn-solid" id="next-2" disabled onclick="goStep(3)">Continue &#8599;</button>
+    </div>
+  </div>
+
+  <!-- Step 3: details -->
+  <div class="step" id="step-3">
+    <label style="margin-top:0;">Your name</label>
+    <input type="text" id="f-name" maxlength="80" placeholder="Full name">
+    <label>Phone or email</label>
+    <input type="text" id="f-contact" maxlength="120" placeholder="+44 or you@email.com">
+    <label>Preferred date</label>
+    <input type="date" id="f-date">
+    <label>Anything else we should know?</label>
+    <textarea id="f-notes" maxlength="400" placeholder="e.g. specific reference, budget, mould kit needed..."></textarea>
+    <div class="step-nav">
+      <button class="btn btn-outline" onclick="goStep(2)">Back</button>
+      <button class="btn btn-solid" onclick="goStep(4)">Review &#8599;</button>
+    </div>
+  </div>
+
+  <!-- Step 4: summary -->
+  <div class="step" id="step-4">
+    <div class="summary" id="summary-box"></div>
+    <div class="step-nav">
+      <button class="btn btn-outline" onclick="goStep(3)">Back</button>
+      <button class="btn btn-solid" onclick="submitBooking()">Confirm Appointment &#8599;</button>
+    </div>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="confirm-box" id="confirm-box" style="display:none;">
+    <h2>Almost There</h2>
+    <p>We've received your appointment details and we'll confirm your slot shortly.</p>
+    <a class="btn btn-solid" href="index.html">Back to Home</a>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2026 X10 Jewellers. All rights reserved.
+  <div class="disclaimer">X10 Jewellers — fine jewellery and custom grillz, hand finished and produced entirely in house.</div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const RATE_LIMITS = { enquire: { max: 20, windowMs: 60*60*1000 } };
+const state = { type:null, location:null };
+
+function sanitize(str, maxLen){ if(typeof str !== "string") return ""; return str.replace(/<[^>]*>/g,"").trim().slice(0, maxLen || 500); }
+function checkRateLimit(key){
+  const cfg = RATE_LIMITS[key]; if(!cfg) return true;
+  const now = Date.now(); const storeKey = "rl_" + key;
+  let hits = JSON.parse(localStorage.getItem(storeKey) || "[]").filter(t => now - t < cfg.windowMs);
+  if(hits.length >= cfg.max){ return false; }
+  hits.push(now); localStorage.setItem(storeKey, JSON.stringify(hits)); return true;
+}
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+
+document.getElementById("type-grid").addEventListener("click", e => {
+  const c = e.target.closest(".opt-card"); if(!c) return;
+  document.querySelectorAll("#type-grid .opt-card").forEach(x => x.classList.remove("selected"));
+  c.classList.add("selected");
+  state.type = c.dataset.val;
+  document.getElementById("next-1").disabled = false;
+});
+document.getElementById("loc-grid").addEventListener("click", e => {
+  const c = e.target.closest(".opt-card"); if(!c) return;
+  document.querySelectorAll("#loc-grid .opt-card").forEach(x => x.classList.remove("selected"));
+  c.classList.add("selected");
+  state.location = c.dataset.val;
+  document.getElementById("next-2").disabled = false;
+});
+
+function goStep(n){
+  for(let i=1;i<=4;i++){
+    document.getElementById(`step-${i}`).classList.toggle("active", i===n);
+    const dot = document.getElementById(`dot-${i}`);
+    dot.classList.toggle("active", i===n);
+    dot.classList.toggle("done", i<n);
+  }
+  if(n === 4) buildSummary();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function buildSummary(){
+  const name = sanitize(document.getElementById("f-name").value, 80) || "—";
+  const contact = sanitize(document.getElementById("f-contact").value, 120) || "—";
+  const date = document.getElementById("f-date").value || "—";
+  const notes = sanitize(document.getElementById("f-notes").value, 400) || "—";
+  document.getElementById("summary-box").innerHTML = `
+    <div><b>Enquiry:</b> ${state.type}</div>
+    <div><b>Location:</b> ${state.location}</div>
+    <div><b>Name:</b> ${name}</div>
+    <div><b>Contact:</b> ${contact}</div>
+    <div><b>Preferred date:</b> ${date}</div>
+    <div><b>Notes:</b> ${notes}</div>
+  `;
+}
+
+async function submitBooking(){
+  if(!checkRateLimit("enquire")){ showToast("You've reached the enquiry limit for now — please try again shortly."); return; }
+  const name = sanitize(document.getElementById("f-name").value, 80);
+  const contact = sanitize(document.getElementById("f-contact").value, 120);
+  const date = document.getElementById("f-date").value;
+  const notes = sanitize(document.getElementById("f-notes").value, 400);
+  const msg = [
+    "New appointment booking.",
+    `Enquiry: ${state.type}`,
+    `Location: ${state.location}`,
+    date ? `Preferred date: ${date}` : "",
+    notes ? `Notes: ${notes}` : ""
+  ].filter(Boolean).join("\n");
+  try{
+    await fetch("/.netlify/functions/contact", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, contact, message: sanitize(msg, 600) })
+    });
+  }catch(err){}
+  document.getElementById("step-4").classList.remove("active");
+  document.getElementById("confirm-box").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+</body>
+</html>

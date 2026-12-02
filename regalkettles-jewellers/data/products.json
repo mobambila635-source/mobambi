@@ -1,0 +1,82 @@
+{
+  "rolex-gmt-rootbeer": {
+    "id": "rolex-gmt-rootbeer",
+    "name": "Rolex GMT-Master II — Rootbeer",
+    "category": "watches",
+    "priceGBP": 16250,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/rolex-gmt-rootbeer-1.jpg",
+    "badge": "NEW ARRIVAL",
+    "buyable": true,
+    "sold": false
+  },
+  "rolex-gmt-pepsi": {
+    "id": "rolex-gmt-pepsi",
+    "name": "Rolex GMT-Master II — Pepsi (2023)",
+    "category": "watches",
+    "priceGBP": 16850,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/rolex-gmt-pepsi-1.jpg",
+    "badge": "2023",
+    "buyable": true,
+    "sold": false
+  },
+  "rolex-gmt-batman": {
+    "id": "rolex-gmt-batman",
+    "name": "Rolex GMT-Master II — Batman",
+    "category": "watches",
+    "priceGBP": null,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/rolex-gmt-batman-vca-blue-1.jpg",
+    "badge": null,
+    "buyable": false,
+    "sold": false
+  },
+  "rolex-submariner-hulk": {
+    "id": "rolex-submariner-hulk",
+    "name": "Rolex Submariner — Hulk",
+    "category": "watches",
+    "priceGBP": null,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/rolex-submariner-hulk-vca-green-1.jpg",
+    "badge": null,
+    "buyable": false,
+    "sold": false
+  },
+  "vca-alhambra-blue": {
+    "id": "vca-alhambra-blue",
+    "name": "Vintage Alhambra Bracelet — Lapis Blue",
+    "category": "jewellery",
+    "priceGBP": null,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/vca-bracelet-blue-box.jpg",
+    "badge": null,
+    "buyable": false,
+    "sold": false
+  },
+  "vca-mop": {
+    "id": "vca-mop",
+    "name": "Alhambra Bracelet — Mother of Pearl",
+    "category": "jewellery",
+    "priceGBP": null,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/vca-bracelet-mop-box.jpg",
+    "badge": null,
+    "buyable": false,
+    "sold": false
+  },
+  "grillz-silver-set": {
+    "id": "grillz-silver-set",
+    "name": "Custom Silver Grillz",
+    "category": "grillz",
+    "priceGBP": null,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/grillz-silver-caps-set.jpg",
+    "badge": null,
+    "buyable": false,
+    "sold": false
+  },
+  "grillz-diamond-window": {
+    "id": "grillz-diamond-window",
+    "name": "Diamond Window Grillz",
+    "category": "grillz",
+    "priceGBP": null,
+    "image": "https://res.cloudinary.com/dfwcxntef/image/upload/regalkettles/grillz-diamond-window.jpg",
+    "badge": "WINDOWS AVAILABLE",
+    "buyable": false,
+    "sold": false
+  }
+}

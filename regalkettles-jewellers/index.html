@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X10 Jewellers | Custom &amp; High-End Jewellery, Watches &amp; Grillz</title>
+<meta name="description" content="X10 Jewellers — custom &amp; high-end jewellery, watches, chains and grillz. Bespoke pieces crafted in Birmingham's Jewellery Quarter, shipped worldwide. DM @x10.jewellers or book a consultation online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232f5233'/%3E%3Ctext x='50' y='62' font-family='Georgia,serif' font-size='26' fill='%23ffffff' text-anchor='middle'%3EX10%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#f4f7f2;
+    --panel2:#eef2ea;
+    --cream:#2f5233;
+    --cream-dim:#5c7a5a;
+    --text:#15241a;
+    --text-dim:#5b6b58;
+    --line:rgba(20,40,20,0.14);
+    --gold:#2f5233;
+    --rose:#2f5233;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'EB Garamond', serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:64px;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .script{font-family:'Alex Brush',cursive;}
+  .tracked{letter-spacing:.14em;text-transform:uppercase;}
+  .eyebrow{font-family:'EB Garamond',serif;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--cream);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;
+    border-radius:2px;cursor:pointer;transition:all .2s ease;border:1px solid var(--cream);
+  }
+  .btn-solid{background:var(--cream);color:#ffffff;}
+  .btn-solid:hover{background:#1c3a1f;}
+  .btn-outline{background:transparent;color:var(--cream);}
+  .btn-outline:hover{background:rgba(47,82,51,0.08);}
+  .btn-block{width:100%;}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px;}
+
+  /* Announcement bar */
+  #announce{
+    background:var(--panel2);border-bottom:1px solid var(--line);
+    text-align:center;padding:9px 16px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    overflow:hidden;position:relative;height:34px;
+  }
+  #announce .slide{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;
+    opacity:0;transition:opacity .6s ease;
+  }
+  #announce .slide.active{opacity:1;}
+  #announce u{text-decoration:underline;color:var(--cream);}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1200px;margin:0 auto;}
+  .header-icon{background:none;border:none;color:var(--cream);cursor:pointer;padding:6px;}
+  .logo-wrap{text-align:center;}
+  .logo-wrap .script{font-size:2.4rem;line-height:1;color:var(--cream);}
+  .logo-wrap .sub{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--text-dim);display:block;margin-top:-4px;}
+  .header-actions{display:flex;gap:14px;align-items:center;}
+
+  /* Hero */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:#1f3321;}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.95) 100%);z-index:1;}
+  .hero-content{position:relative;z-index:2;padding:60px 24px 44px;width:100%;max-width:640px;}
+  .hero-content .eyebrow{margin-bottom:10px;color:#fff;}
+  .hero-content h1{font-family:'Alex Brush',cursive;font-size:4.4rem;line-height:1;color:#fff;margin-bottom:16px;}
+  .hero-content p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:#f0f0f0;margin-bottom:22px;max-width:480px;}
+  .hero-cta{display:flex;flex-direction:column;gap:10px;max-width:320px;}
+  .hero-content .btn-solid{background:#fff;color:#15241a;border-color:#fff;}
+  .hero-content .btn-solid:hover{background:#eef2ea;}
+  .hero-content .btn-outline{color:#fff;border-color:#fff;}
+  .hero-content .btn-outline:hover{background:rgba(255,255,255,.12);}
+
+  /* Ticker */
+  .ticker-wrap{background:var(--panel2);border-bottom:1px solid var(--line);padding:12px 0;overflow:hidden;white-space:nowrap;}
+  .ticker{display:inline-block;padding-left:100%;animation:scroll-left 34s linear infinite;}
+  .ticker span{display:inline-block;padding:0 32px;font-size:.78rem;letter-spacing:.08em;color:var(--cream-dim);}
+  .ticker span b{color:var(--cream);}
+  @keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+  section{padding:64px 0;}
+  .section-head{text-align:center;margin-bottom:34px;padding:0 20px;}
+  .section-head .eyebrow{color:var(--cream-dim);}
+  .section-head h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:2.1rem;color:#fff;margin-top:6px;}
+  .section-head p{color:var(--text-dim);font-size:.95rem;margin-top:6px;}
+
+  /* Category tiles */
+  .cat-tile{position:relative;min-height:48vh;display:flex;align-items:flex-end;background-size:cover;background-position:center;margin-bottom:2px;}
+  .cat-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.92) 100%);}
+  .cat-tile-inner{position:relative;z-index:2;padding:32px 24px;width:100%;}
+  .cat-tile .eyebrow{color:#fff;}
+  .cat-tile h3{font-family:'Alex Brush',cursive;font-size:3.4rem;color:#fff;line-height:1;margin:6px 0 14px;}
+  .cat-tile hr{border:none;border-top:1px solid rgba(255,255,255,.3);width:60px;margin-bottom:14px;}
+  .cat-tile .btn-outline{color:#fff;border-color:#fff;}
+  .cat-tile .btn-outline:hover{background:rgba(255,255,255,.12);}
+
+  /* Filter tabs */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 20px;margin-bottom:30px;}
+  .filter-btn{
+    padding:9px 18px;border:1px solid var(--line);background:transparent;color:var(--text-dim);
+    font-family:'EB Garamond',serif;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;
+    cursor:pointer;transition:all .2s;
+  }
+  .filter-btn.active{background:var(--cream);color:#ffffff;border-color:var(--cream);}
+
+  /* Product carousel */
+  .prod-scroll{display:flex;gap:16px;overflow-x:auto;padding:0 20px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;}
+  .prod-scroll::-webkit-scrollbar{display:none;}
+  .prod-card{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);}
+  .prod-img-wrap{position:relative;background:#eef2ea;aspect-ratio:1/1;overflow:hidden;}
+  .prod-img-wrap img{width:100%;height:100%;object-fit:cover;}
+  .prod-badge{position:absolute;top:10px;left:10px;background:var(--bg);color:var(--cream);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);}
+  .prod-body{padding:16px;}
+  .prod-body .name{font-size:.92rem;letter-spacing:.03em;text-transform:uppercase;color:var(--text);margin-bottom:4px;min-height:2.6em;}
+  .prod-body .price{color:var(--cream-dim);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;margin-bottom:12px;}
+  .prod-btns{display:flex;gap:8px;}
+  .prod-btns .btn{flex:1;padding:10px 8px;font-size:.85rem;}
+  .swipe-hint{text-align:center;color:var(--text-dim);font-size:.72rem;font-style:italic;margin-top:6px;}
+
+  /* IG strip */
+  .ig-strip{background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 20px;display:flex;align-items:center;gap:12px;}
+  .ig-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;border:1px solid var(--line);background:#eef2ea;display:flex;align-items:center;justify-content:center;}
+  .ig-strip .handle{font-weight:600;font-size:.95rem;color:#fff;}
+  .ig-strip .meta{font-size:.78rem;color:var(--text-dim);}
+  .ig-strip .follow{margin-left:auto;}
+
+  /* Gallery / Reels strip */
+  .gallery-scroll{display:flex;gap:4px;overflow-x:auto;padding:0 4px;-webkit-overflow-scrolling:touch;}
+  .gallery-scroll::-webkit-scrollbar{display:none;}
+  .gallery-item{position:relative;flex:0 0 46%;max-width:230px;aspect-ratio:3/4;overflow:hidden;}
+  .gallery-item img, .gallery-item video{width:100%;height:100%;object-fit:cover;}
+  .gallery-item .cap{position:absolute;bottom:0;left:0;right:0;padding:10px;font-size:.72rem;letter-spacing:.05em;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff;}
+  .gallery-item .play-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;}
+
+  /* Appointment CTA */
+  .appt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:60px 20px;text-align:center;}
+  .appt h2{font-family:'Alex Brush',cursive;font-size:3rem;color:var(--cream);margin-bottom:10px;}
+  .appt p{color:var(--text-dim);max-width:440px;margin:0 auto 26px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;}
+  .appt-btns{display:flex;flex-direction:column;gap:10px;max-width:300px;margin:0 auto;}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);padding:18px 4px;display:flex;justify-content:space-between;align-items:center;font-family:'Cormorant Garamond',serif;font-size:1.08rem;cursor:pointer;}
+  .faq-q .plus{transition:transform .25s;color:var(--cream);font-size:1.3rem;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--text-dim);font-size:.92rem;line-height:1.6;}
+  .faq-item.open .faq-a{max-height:260px;padding-bottom:18px;}
+
+  /* Info section */
+  .info-grid{display:grid;grid-template-columns:1fr;gap:26px;padding:0 20px;}
+  .info-block{display:flex;gap:14px;align-items:flex-start;}
+  .info-block svg{flex:none;margin-top:2px;color:var(--cream);}
+  .info-block .label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:3px;}
+  .info-block .val{font-size:.98rem;color:var(--text);}
+
+  /* Footer */
+  footer{background:var(--panel2);border-top:1px solid var(--line);padding:50px 20px 100px;}
+  .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1200px;margin:0 auto 40px;}
+  .footer-col h4{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:14px;}
+  .footer-col a{display:block;font-size:.88rem;color:var(--text-dim);margin-bottom:10px;}
+  .footer-social{display:flex;gap:16px;justify-content:center;margin:30px 0;}
+  .footer-bottom{text-align:center;font-size:.72rem;color:var(--text-dim);border-top:1px solid var(--line);padding-top:22px;max-width:1200px;margin:0 auto;}
+  .disclaimer{opacity:.7;max-width:520px;margin:8px auto 0;}
+
+  /* Menu overlay */
+  #menu-overlay{
+    position:fixed;inset:0;background:var(--bg);z-index:100;transform:translateX(100%);
+    transition:transform .35s ease;overflow-y:auto;
+  }
+  #menu-overlay.open{transform:translateX(0);}
+  .menu-top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);}
+  .menu-top .script{font-size:2.2rem;color:var(--cream);}
+  .menu-icons{display:flex;justify-content:space-around;padding:22px 20px;border-bottom:1px solid var(--line);}
+  .menu-icons button,.menu-icons a{background:none;border:none;color:var(--cream);}
+  .menu-nav{padding:6px 20px;}
+  .menu-nav details{border-bottom:1px solid var(--line);}
+  .menu-nav summary{padding:17px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--text);}
+  .menu-nav summary::-webkit-details-marker{display:none;}
+  .menu-nav .sub-links{padding:0 4px 14px 14px;display:flex;flex-direction:column;gap:10px;}
+  .menu-nav .sub-links a{color:var(--text-dim);font-size:.9rem;}
+  .menu-nav a.plain{display:block;padding:17px 4px;border-bottom:1px solid var(--line);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);}
+  .menu-info{padding:22px 20px;border-top:1px solid var(--line);margin-top:8px;display:flex;flex-direction:column;gap:16px;}
+  .menu-info .row{display:flex;gap:12px;font-size:.85rem;color:var(--text-dim);align-items:flex-start;}
+  .menu-info svg{flex:none;color:var(--cream);margin-top:2px;}
+  .menu-book{display:block;text-align:center;border:1px solid var(--cream);color:var(--cream);padding:13px;margin-top:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;}
+  .menu-social{display:flex;gap:18px;padding:24px 20px 60px;}
+
+  /* Bottom tab bar */
+  #tabbar{
+    position:fixed;bottom:0;left:0;right:0;z-index:80;background:rgba(255,255,255,0.98);backdrop-filter:blur(6px);
+    border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px 10px;
+  }
+  #tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-dim);font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;flex:1;}
+  #tabbar a.active{color:var(--cream);}
+  #tabbar svg{width:19px;height:19px;}
+
+  /* Floating buttons */
+  #floaters{position:fixed;right:16px;bottom:82px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:12px;}
+  #chat-pill{
+    display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+    color:var(--text);padding:12px 18px;border-radius:30px;font-size:.85rem;box-shadow:0 6px 18px rgba(0,0,0,.4);
+  }
+
+  /* Toast */
+  #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--cream);color:#fff;padding:12px 20px;border-radius:4px;font-size:.85rem;z-index:200;opacity:0;pointer-events:none;transition:all .3s ease;max-width:86%;text-align:center;}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* Enquiry modal */
+  #enquiry-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:150;display:none;align-items:center;justify-content:center;padding:20px;}
+  #enquiry-overlay.open{display:flex;}
+  #enquiry-modal{background:var(--bg);border:1px solid var(--line);max-width:400px;width:100%;padding:26px 22px;position:relative;}
+  #enquiry-modal h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:#fff;margin-bottom:4px;}
+  #enquiry-modal .sub{color:var(--text-dim);font-size:.82rem;margin-bottom:18px;}
+  #enquiry-modal label{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin:14px 0 6px;}
+  #enquiry-modal input, #enquiry-modal textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 13px;font-family:'EB Garamond',serif;font-size:.92rem;border-radius:2px;}
+  #enquiry-modal textarea{min-height:70px;resize:vertical;}
+  #enquiry-modal input:focus, #enquiry-modal textarea:focus{outline:none;border-color:var(--cream);}
+  #enquiry-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--text-dim);cursor:pointer;}
+
+  @media(min-width:760px){
+    .hero-content h1{font-size:6rem;}
+    .cat-tile h3{font-size:4.6rem;}
+    .footer-grid{grid-template-columns:repeat(4,1fr);}
+    .info-grid{grid-template-columns:repeat(2,1fr);max-width:800px;margin:0 auto;}
+    .prod-card{flex:0 0 260px;}
+  }
+
+  /* Intro splash */
+  #intro-overlay{position:fixed;inset:0;background:#1f3321;z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;transition:opacity .7s ease, transform .7s ease;}
+  #intro-overlay.hide{opacity:0;transform:scale(1.06);pointer-events:none;}
+  #intro-overlay.gone{display:none;}
+  .intro-particles{position:absolute;inset:0;pointer-events:none;}
+  .intro-spark{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 6px 1px rgba(255,255,255,.9);opacity:0;animation:sparkfloat 2.6s ease-in forwards;}
+  @keyframes sparkfloat{0%{opacity:0;transform:translateY(0) scale(.4);}15%{opacity:1;}70%{opacity:.9;}100%{opacity:0;transform:translateY(-40px) scale(1.2);}}
+  .intro-inner{position:relative;z-index:2;text-align:center;}
+  .intro-logo{display:block;font-size:4.4rem;color:#fff;opacity:0;transform:translateY(14px) scale(.92);animation:introLogoIn 1s ease forwards .15s;background:linear-gradient(100deg,#6b6b6b 20%,#ffffff 40%,#8a8a8a 60%,#3f3f3f 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:220% 100%;}
+  @keyframes introLogoIn{0%{opacity:0;transform:translateY(14px) scale(.92);}100%{opacity:1;transform:translateY(0) scale(1);background-position:200% 0;}}
+  .intro-sub{display:inline-block;font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:#cfe0cf;opacity:0;animation:introFadeUp .8s ease forwards 1.05s;}
+  .intro-line{width:0;height:1px;background:#fff;margin:16px auto;animation:introLine .6s ease forwards 1.5s;}
+  .intro-tag{display:block;margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:#cfe0cf;opacity:0;animation:introFadeUp .8s ease forwards 1.75s;}
+  @keyframes introFadeUp{0%{opacity:0;transform:translateY(8px);}100%{opacity:1;transform:translateY(0);}}
+  @keyframes introLine{0%{width:0;}100%{width:120px;}}
+  @media(prefers-reduced-motion: reduce){ #intro-overlay{display:none !important;} }
+</style>
+</head>
+<body>
+
+<div id="intro-overlay">
+  <div class="intro-inner">
+    <span class="script intro-logo">X10</span>
+    <span class="intro-sub">Jewellers</span>
+    <div class="intro-line"></div>
+    <span class="intro-tag">Custom &amp; High-End Jewellery</span>
+  </div>
+  <div class="intro-particles" id="intro-particles"></div>
+</div>
+
+<!-- Announcement bar -->
+<div id="announce">
+  <div class="slide active">WATCHES &middot; GRILLZ &middot; CHAINS &middot; CUSTOM &middot; <u onclick="openEnquiry('Hi, I\'d like to enquire')">ENQUIRE</u></div>
+  <div class="slide">BESPOKE JEWELLERY &mdash; BIRMINGHAM &amp; WORLDWIDE</div>
+  <div class="slide">WORLDWIDE SHIPPING ON ALL ORDERS &middot; <u onclick="openEnquiry('Hi, I want to know more about worldwide shipping')">ENQUIRE</u></div>
+  <div class="slide">BOOK A CONSULTATION &middot; JEWELLERY QUARTER, BIRMINGHAM &middot; <u onclick="location.href='book-appointment.html'">BOOK NOW</u></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-row">
+    <button class="header-icon" aria-label="Search" onclick="toggleSearch()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <div class="logo-wrap">
+      <a href="index.html"><span class="script">X10</span></a>
+      <span class="sub">Jewellers</span>
+    </div>
+    <div class="header-actions">
+      <button class="header-icon" aria-label="Menu" onclick="toggleMenu(true)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" style="padding:0;">
+  <video class="hero-video" autoplay muted loop playsinline poster="assets/cropped/13d-grillz-fully-iced-mouth.jpg">
+    <source src="assets/video/13diamonds-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-content">
+    <div class="eyebrow">Watches &middot; Grillz &middot; Chains &middot; Custom</div>
+    <h1>Fully Iced, Fully Custom</h1>
+    <p>Custom &amp; high-end jewellery, watches, chains and grillz, crafted to the highest standard in Birmingham's Jewellery Quarter. Shipped worldwide.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid btn-block" href="#shop">Shop The Collection &#8599;</a>
+      <a class="btn btn-outline btn-block" href="#" onclick="openEnquiry('Hi, I\'d like to enquire'); return false;">Send an Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>WATCHES &amp; CHAINS &mdash; <b>SOURCED TO ORDER</b></span>
+    <span>CUSTOM JEWELLERY &mdash; <b>DRAW YOUR OWN DESIGN</b></span>
+    <span>BESPOKE GRILLZ &mdash; <b>FULLY ICED TO SPEC</b></span>
+    <span>SILVER GRILLZ &mdash; <b>FROM &pound;40</b></span>
+    <span>DIAMOND BUSSDOWN &mdash; <b>VVS LAB &amp; MOISSANITE</b></span>
+    <span>WORLDWIDE SHIPPING &mdash; <b>ON ALL ORDERS</b></span>
+    <span>CONSULTATIONS BY APPOINTMENT &mdash; <b>JEWELLERY QUARTER, BIRMINGHAM</b></span>
+    <span>WATCHES &amp; CHAINS &mdash; <b>SOURCED TO ORDER</b></span>
+    <span>CUSTOM JEWELLERY &mdash; <b>DRAW YOUR OWN DESIGN</b></span>
+    <span>BESPOKE GRILLZ &mdash; <b>FULLY ICED TO SPEC</b></span>
+  </div>
+</div>
+
+<!-- Category tiles -->
+<section style="padding:0;">
+  <a class="cat-tile" href="#shop" onclick="document.querySelector('[data-filter=watches]').click(); return true;" style="background-image:url('assets/cropped/13d-watch-rolex-datejust.jpg')">
+    <div class="cat-tile-inner">
+      <div class="eyebrow">Pre-Owned &amp; Fully Iced</div>
+      <h3>Watches</h3>
+      <hr>
+      <span class="btn btn-outline">Explore &#8599;</span>
+    </div>
+  </a>
+  <a class="cat-tile" href="grillz.html" style="background-image:url('assets/cropped/13d-grillz-fully-iced-mouth.jpg')">
+    <div class="cat-tile-inner">
+      <div class="eyebrow">Silver, Gold &amp; Diamond &middot; From &pound;40</div>
+      <h3>Grillz</h3>
+      <hr>
+      <span class="btn btn-outline">Explore &#8599;</span>
+    </div>
+  </a>
+  <a class="cat-tile" href="#shop" onclick="document.querySelector('[data-filter=chains]').click(); return true;" style="background-image:url('assets/cropped/13d-chain-cuban-link.jpg')">
+    <div class="cat-tile-inner">
+      <div class="eyebrow">Cuban Links &amp; Pendants</div>
+      <h3>Chains</h3>
+      <hr>
+      <span class="btn btn-outline">Explore &#8599;</span>
+    </div>
+  </a>
+  <a class="cat-tile" href="#shop" onclick="document.querySelector('[data-filter=custom]').click(); return true;" style="background-image:url('assets/cropped/13d-custom-diamond-m-pendant.jpg')">
+    <div class="cat-tile-inner">
+      <div class="eyebrow">Bespoke Pieces &middot; Fully Iced</div>
+      <h3>Custom</h3>
+      <hr>
+      <span class="btn btn-outline">Explore &#8599;</span>
+    </div>
+  </a>
+</section>
+
+<!-- Product carousel -->
+<section id="shop">
+  <div class="section-head">
+    <div class="eyebrow">Browse The Collection</div>
+    <h2>Recent Pieces</h2>
+    <p>A look at what's been sourced, set and finished lately</p>
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="watches">Watches</button>
+    <button class="filter-btn" data-filter="grillz">Grillz</button>
+    <button class="filter-btn" data-filter="chains">Chains</button>
+    <button class="filter-btn" data-filter="custom">Custom</button>
+  </div>
+  <div class="prod-scroll" id="prod-scroll"></div>
+  <div class="swipe-hint">Swipe to explore</div>
+</section>
+
+<!-- Instagram strip -->
+<a class="ig-strip" href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener">
+  <div class="ig-avatar"><img src="assets/cropped/13d-logo-mark.jpg" style="width:100%;height:100%;object-fit:cover;" alt="X10 Jewellers"></div>
+  <div>
+    <div class="handle">@x10.jewellers &#10003;</div>
+    <div class="meta">Follow us on Instagram</div>
+  </div>
+  <span class="follow btn btn-outline" style="padding:8px 16px;font-size:.75rem;">Follow</span>
+</a>
+
+<!-- Gallery / Reels -->
+<section>
+  <div class="section-head">
+    <div class="eyebrow">Behind The Craft</div>
+    <h2>Recent Work</h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="gallery-item"><img src="assets/cropped/13d-grillz-pave-diamond-mold-hand.jpg" alt="Pavé diamond grillz mould"><div class="cap">Pav&eacute; Diamond Grillz Mould</div></div>
+    <div class="gallery-item"><img src="assets/cropped/13d-custom-diamond-m-pendant.jpg" alt="Custom diamond pendant"><div class="cap">Custom Diamond Pendant</div></div>
+    <div class="gallery-item"><img src="assets/cropped/13d-grillz-rose-gold-mold.jpg" alt="Rose gold grillz, full set"><div class="cap">Rose Gold Grillz, Full Set</div></div>
+    <div class="gallery-item"><img src="assets/cropped/13d-chain-cuban-link.jpg" alt="Iced Cuban link chain"><div class="cap">Iced Cuban Link Chain</div></div>
+    <div class="gallery-item"><img src="assets/cropped/13d-grillz-scalloped-diamond-mold.jpg" alt="Scalloped diamond grillz"><div class="cap">Scalloped Diamond Grillz</div></div>
+  </div>
+</section>
+
+<!-- Appointment CTA -->
+<div class="appt">
+  <div class="eyebrow" style="color:var(--cream-dim);">Studio Consultations, Jewellery Quarter &middot; Worldwide Shipping</div>
+  <h2 class="script">Let's Talk Business</h2>
+  <p>Whether it's a watch, a chain, a custom pendant or bespoke grillz — every order starts with a conversation. Book a consultation and a deposit secures your slot.</p>
+  <div class="appt-btns">
+    <a class="btn btn-solid btn-block" href="book-appointment.html">Book an Appointment &#8599;</a>
+    <a class="btn btn-outline btn-block" href="#" onclick="openEnquiry('Hi, I\'d like to chat'); return false;">Message Us</a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-head">
+    <div class="eyebrow">Frequently Asked</div>
+    <h2>Questions &amp; Answers</h2>
+  </div>
+  <div class="container" style="max-width:720px;">
+    <div class="faq-item open">
+      <button class="faq-q" onclick="toggleFaq(this)">Where are you based?<span class="plus">+</span></button>
+      <div class="faq-a">We're based at JQ Modern, 120 Vyse Street, Birmingham — the historic Jewellery Quarter. Consultations by appointment, with worldwide shipping available.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do I book in?<span class="plus">+</span></button>
+      <div class="faq-a">Book a consultation online or DM us on Instagram @x10.jewellers to arrange a time that suits you.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do you ship worldwide?<span class="plus">+</span></button>
+      <div class="faq-a">Yes — grillz mould kits and finished pieces are shipped worldwide with tracking. Take your impression at home, send it back, and we craft your set to fit.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How does payment work?<span class="plus">+</span></button>
+      <div class="faq-a">A deposit is required to secure your order. The remaining balance is due when your piece is complete. Payment by bank transfer or in person.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How long does the process take?<span class="plus">+</span></button>
+      <div class="faq-a">Most grillz sets are completed in 5-7 days. Diamond-set pieces and bespoke jewellery typically take 10-14 days.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Find Us -->
+<section id="visit" style="background:var(--panel);border-top:1px solid var(--line);">
+  <div class="section-head">
+    <div class="eyebrow">Find Us</div>
+    <h2>Studio &amp; Worldwide</h2>
+  </div>
+  <div class="info-grid">
+    <div class="info-block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 7 11 7 11z"/></svg>
+      <div><div class="label">Location</div><div class="val">JQ Modern, 120 Vyse Street, Birmingham, United Kingdom</div></div>
+    </div>
+    <div class="info-block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+      <div><div class="label">Appointments</div><div class="val">By appointment &mdash; book online or DM to arrange</div></div>
+    </div>
+    <div class="info-block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      <div><div class="label">Worldwide Shipping</div><div class="val">Grillz kits &amp; finished pieces shipped worldwide</div></div>
+    </div>
+    <div class="info-block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      <div><div class="label">Get In Touch</div><div class="val"><a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener" style="text-decoration:underline;">DM us on Instagram</a> or send an enquiry</div></div>
+    </div>
+    <div class="info-block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <div><div class="label">WhatsApp</div><div class="val"><a href="https://wa.me/447852518136" target="_blank" rel="noopener" style="text-decoration:underline;">07852 518136</a></div></div>
+    </div>
+    <div class="info-block">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div><div class="label">Email</div><div class="val"><a href="mailto:x10jewellerss@gmail.com" style="text-decoration:underline;">x10jewellerss@gmail.com</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="index.html?filter=watches#shop">Watches</a>
+      <a href="grillz.html">Grillz</a>
+      <a href="index.html?filter=chains#shop">Chains</a>
+      <a href="index.html?filter=custom#shop">Custom</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="book-appointment.html">Book Appointment</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" onclick="openEnquiry('Hi, I have a question for X10 Jewellers'); return false;">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>X10 Jewellers</h4>
+      <a href="#visit">JQ Modern, 120 Vyse Street, Birmingham</a>
+      <a href="#visit">Worldwide shipping</a>
+      <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener">@x10.jewellers</a>
+      <a href="https://wa.me/447852518136" target="_blank" rel="noopener">WhatsApp 07852 518136</a>
+      <a href="mailto:x10jewellerss@gmail.com">x10jewellerss@gmail.com</a>
+    </div>
+    <div class="footer-col">
+      <h4>Privacy</h4>
+      <a href="#" onclick="showToast('We only use your details to respond to your enquiry.'); return false;">How we use your info</a>
+    </div>
+  </div>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+    <a href="#" onclick="openEnquiry('Hi, I\'d like to enquire'); return false;" aria-label="Message Us"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 X10 Jewellers. All rights reserved.
+    <div class="disclaimer">X10 Jewellers — custom &amp; high-end jewellery, watches and grillz, crafted to the highest standard in Birmingham, shipped worldwide.</div>
+  </div>
+</footer>
+
+<!-- Full menu overlay -->
+<div id="menu-overlay">
+  <div class="menu-top">
+    <span class="script">X10</span>
+    <button class="header-icon" onclick="toggleMenu(false)" aria-label="Close menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="menu-icons">
+    <button aria-label="Search" onclick="toggleSearch()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button aria-label="Cart" onclick="toggleCart(true)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>
+    <button aria-label="Account" onclick="showToast('Accounts coming soon — send us an enquiry for order history.')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+    <button aria-label="Wishlist" onclick="showToast('Wishlist coming soon — tap Enquire on any piece to save it via an enquiry.')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+    <a href="book-appointment.html" aria-label="Book appointment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></a>
+  </div>
+  <nav class="menu-nav">
+    <details open>
+      <summary>Shop <span>&#8250;</span></summary>
+      <div class="sub-links">
+        <a href="index.html?filter=watches#shop">Watches</a>
+        <a href="grillz.html">Grillz</a>
+        <a href="index.html?filter=chains#shop">Chains</a>
+        <a href="index.html?filter=custom#shop">Custom</a>
+      </div>
+    </details>
+  </nav>
+  <div class="menu-info">
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.5 7-11a7 7 0 0 0-14 0c0 4.5 7 11 7 11z"/></svg> JQ Modern, 120 Vyse Street, Birmingham</div>
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg> By appointment, consultations welcome</div>
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg> Grillz kits &amp; pieces shipped worldwide</div>
+    <div class="row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg> <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener" style="text-decoration:underline;">DM @x10.jewellers</a></div>
+    <a class="menu-book" href="book-appointment.html">Book Appointment</a>
+  </div>
+  <div class="menu-social">
+    <a href="https://www.instagram.com/x10.jewellers" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+    <a href="#" onclick="openEnquiry('Hi, I\'d like to enquire'); return false;" aria-label="Message Us"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div id="cart-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:110;display:none;">
+  <div id="cart-drawer" style="position:absolute;right:0;top:0;bottom:0;width:88%;max-width:380px;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;">
+    <div class="menu-top">
+      <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;">Your Cart</span>
+      <button class="header-icon" onclick="toggleCart(false)" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cart-items" style="flex:1;overflow-y:auto;padding:16px 20px;"></div>
+    <div style="padding:18px 20px;border-top:1px solid var(--line);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;">
+        <span>Estimated Total</span><span id="cart-total">&pound;0</span>
+      </div>
+      <button class="btn btn-solid btn-block" onclick="checkout()">Reserve With Deposit &#8599;</button>
+      <div style="font-size:.7rem;color:var(--text-dim);text-align:center;margin-top:10px;">Deposit secures your order — balance due on completion (bank transfer or cash)</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom tab bar -->
+<nav id="tabbar">
+  <a href="index.html" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    Home
+  </a>
+  <a href="grillz.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10c0-2 2-6 8-6s8 4 8 6-2 8-8 8-8-6-8-8z"/></svg>
+    Grillz
+  </a>
+  <a href="#" onclick="toggleCart(true); return false;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Cart
+  </a>
+  <a href="#" onclick="openEnquiry('Hi, I have a question for X10 Jewellers'); return false;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Contact
+  </a>
+</nav>
+
+<!-- Floating buttons -->
+<div id="floaters">
+  <button id="chat-pill" onclick="openEnquiry('Hi, I\'d like to enquire')">Chat with us &#128172;</button>
+</div>
+
+<div id="enquiry-overlay">
+  <div id="enquiry-modal">
+    <button id="enquiry-close" onclick="closeEnquiry()" aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3>Send an Enquiry</h3>
+    <div class="sub">We'll get back to you shortly.</div>
+    <label>Name</label>
+    <input type="text" id="enq-name" maxlength="80" placeholder="Your name">
+    <label>Email or phone</label>
+    <input type="text" id="enq-contact" maxlength="120" placeholder="you@email.com">
+    <label>Message</label>
+    <textarea id="enq-message" maxlength="500"></textarea>
+    <button class="btn btn-solid btn-block" style="margin-top:18px;" onclick="submitEnquiry()">Send Enquiry &#8599;</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ---------- Config ---------- */
+const RATE_LIMITS = { checkout: { max: 5, windowMs: 10*60*1000 }, enquire: { max: 20, windowMs: 60*60*1000 } };
+
+const PRODUCTS = [
+  { id:"watch-rolex-datejust", name:"Rolex Datejust — Two-Tone", subcat:"watches", priceGBP:null, badge:"PRE-OWNED", buyable:false,
+    image:"assets/cropped/13d-watch-rolex-datejust.jpg" },
+  { id:"custom-diamond-m-pendant", name:"Custom Diamond Initial Pendant", subcat:"custom", priceGBP:null, badge:"MADE TO ORDER", buyable:false,
+    image:"assets/cropped/13d-custom-diamond-m-pendant.jpg" },
+  { id:"chain-cuban-link", name:"Iced Cuban Link Chain", subcat:"chains", priceGBP:null, badge:"FULLY ICED", buyable:false,
+    image:"assets/cropped/13d-chain-cuban-link.jpg" },
+  { id:"grillz-emerald-iced", name:"Emerald Accent Iced Grillz", subcat:"grillz", priceGBP:null, badge:"EMERALD ACCENTS", buyable:false,
+    image:"assets/cropped/13d-grillz-emerald-iced-mouth.jpg" },
+  { id:"grillz-diamond-top", name:"Fully Iced Top Grillz", subcat:"grillz", priceGBP:null, badge:"SIGNATURE PIECE", buyable:false,
+    image:"assets/cropped/13d-grillz-diamond-top-mouth.jpg" },
+  { id:"grillz-fully-iced", name:"Fully Iced Top &amp; Bottom Grillz", subcat:"grillz", priceGBP:null, badge:"BUSSDOWN", buyable:false,
+    image:"assets/cropped/13d-grillz-fully-iced-mouth.jpg" },
+  { id:"grillz-pave-diamond-mold", name:"Pav&eacute; Diamond Bar Grillz", subcat:"grillz", priceGBP:null, badge:"CUSTOM FIT", buyable:false,
+    image:"assets/cropped/13d-grillz-pave-diamond-mold-hand.jpg" },
+  { id:"grillz-heart-bar-gold", name:"Heart &amp; Bar Gold Grillz", subcat:"grillz", priceGBP:null, badge:"SOLID GOLD", buyable:false,
+    image:"assets/cropped/13d-grillz-heart-bar-gold-mold.jpg" },
+  { id:"grillz-scalloped-diamond", name:"Scalloped Diamond Grillz", subcat:"grillz", priceGBP:null, badge:"FULLY ICED", buyable:false,
+    image:"assets/cropped/13d-grillz-scalloped-diamond-mold.jpg" },
+  { id:"grillz-pink-heart", name:"Pink Heart Accent Grillz", subcat:"grillz", priceGBP:null, badge:"CUSTOM DESIGN", buyable:false,
+    image:"assets/cropped/13d-grillz-pink-heart-mold.jpg" },
+  { id:"grillz-rose-gold", name:"Rose Gold Grillz Set", subcat:"grillz", priceGBP:null, badge:"FULL SET", buyable:false,
+    image:"assets/cropped/13d-grillz-rose-gold-mold.jpg" },
+  { id:"grillz-pink-diamond-heart", name:"Pink Diamond Heart Fang", subcat:"grillz", priceGBP:null, badge:"CUSTOM DESIGN", buyable:false,
+    image:"assets/cropped/13d-grillz-pink-diamond-heart-tooth.jpg" },
+  { id:"grillz-silver-fang", name:"Silver Fang Grillz", subcat:"grillz", priceGBP:null, badge:"SINGLE TOOTH", buyable:false,
+    image:"assets/cropped/13d-grillz-silver-fang-mold.jpg" }
+];
+
+/* ---------- Sanitize ---------- */
+function sanitize(str, maxLen){
+  if(typeof str !== "string") return "";
+  return str.replace(/<[^>]*>/g,"").trim().slice(0, maxLen || 500);
+}
+
+/* ---------- Rate limiting (client-side, localStorage) ---------- */
+function checkRateLimit(key){
+  const cfg = RATE_LIMITS[key];
+  if(!cfg) return true;
+  const now = Date.now();
+  const storeKey = "rl_" + key;
+  let hits = JSON.parse(localStorage.getItem(storeKey) || "[]").filter(t => now - t < cfg.windowMs);
+  if(hits.length >= cfg.max){ return false; }
+  hits.push(now);
+  localStorage.setItem(storeKey, JSON.stringify(hits));
+  return true;
+}
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+
+/* ---------- Enquiry modal ---------- */
+function openEnquiry(msg){
+  document.getElementById("enq-message").value = sanitize(msg || "", 500);
+  document.getElementById("enquiry-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeEnquiry(){
+  document.getElementById("enquiry-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("enquiry-overlay").addEventListener("click", e => { if(e.target.id === "enquiry-overlay") closeEnquiry(); });
+async function submitEnquiry(){
+  if(!checkRateLimit("enquire")){ showToast("You've reached the enquiry limit for now — please try again shortly."); return; }
+  const name = sanitize(document.getElementById("enq-name").value, 80);
+  const contact = sanitize(document.getElementById("enq-contact").value, 120);
+  const message = sanitize(document.getElementById("enq-message").value, 500);
+  if(!contact){ showToast("Please add an email or phone number so we can reach you."); return; }
+  try{
+    await fetch("/.netlify/functions/contact", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, contact, message })
+    });
+  }catch(err){}
+  closeEnquiry();
+  document.getElementById("enq-name").value = "";
+  document.getElementById("enq-contact").value = "";
+  document.getElementById("enq-message").value = "";
+  showToast("Thanks — your enquiry has been sent. We'll be in touch shortly.");
+}
+
+/* ---------- Menu / Cart toggles ---------- */
+function toggleMenu(open){
+  document.getElementById("menu-overlay").classList.toggle("open", open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+function toggleCart(open){
+  document.getElementById("cart-overlay").style.display = open ? "block" : "none";
+  document.body.style.overflow = open ? "hidden" : "";
+}
+document.getElementById("cart-overlay").addEventListener("click", e => {
+  if(e.target.id === "cart-overlay") toggleCart(false);
+});
+function toggleSearch(){ showToast("Search coming soon — send us an enquiry for a specific piece."); }
+function toggleFaq(btn){
+  btn.parentElement.classList.toggle("open");
+}
+
+/* ---------- Product rendering ---------- */
+function renderProducts(filter){
+  const wrap = document.getElementById("prod-scroll");
+  const list = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.subcat === filter);
+  wrap.innerHTML = list.map(p => `
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ""}
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="prod-body">
+        <div class="name">${p.name}</div>
+        <div class="price">${p.priceGBP ? "£" + p.priceGBP.toLocaleString() : "Enquire for price"}</div>
+        <div class="prod-btns">
+          ${p.buyable ? `<button class="btn btn-solid" onclick="addToCart('${p.id}')">Add to Cart</button>` : ""}
+          <button class="btn btn-outline" onclick="openEnquiry('Hi, I\\'m interested in the ${p.name.replace(/'/g,"")}')">Enquire</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest(".filter-btn");
+  if(!btn) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderProducts(btn.dataset.filter);
+});
+const initFilter = new URLSearchParams(location.search).get("filter") || "all";
+document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === initFilter));
+renderProducts(initFilter);
+
+/* ---------- Cart ---------- */
+function getCart(){ return JSON.parse(localStorage.getItem("rg_cart") || "[]"); }
+function saveCart(c){ localStorage.setItem("rg_cart", JSON.stringify(c)); renderCart(); }
+function addToCart(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if(!p) return;
+  const cart = getCart();
+  const existing = cart.find(i => i.id === id);
+  if(existing){ existing.qty += 1; } else { cart.push({ id:p.id, name:p.name, priceGBP:p.priceGBP, image:p.image, qty:1 }); }
+  saveCart(cart);
+  showToast(`${p.name} added to cart`);
+}
+function removeFromCart(id){
+  saveCart(getCart().filter(i => i.id !== id));
+}
+function renderCart(){
+  const cart = getCart();
+  const wrap = document.getElementById("cart-items");
+  if(cart.length === 0){
+    wrap.innerHTML = `<p style="color:var(--text-dim);font-style:italic;">Your cart is empty. Browse our <a href="#shop" onclick="toggleCart(false)" style="color:var(--cream);">collection</a>.</p>`;
+  } else {
+    wrap.innerHTML = cart.map(i => `
+      <div style="display:flex;gap:12px;margin-bottom:16px;">
+        <img src="${i.image}" style="width:64px;height:64px;object-fit:cover;background:#eef2ea;">
+        <div style="flex:1;">
+          <div style="font-size:.85rem;">${i.name}</div>
+          <div style="color:var(--cream-dim);font-size:.85rem;">£${i.priceGBP.toLocaleString()} × ${i.qty}</div>
+          <button onclick="removeFromCart('${i.id}')" style="background:none;border:none;color:var(--text-dim);font-size:.72rem;text-decoration:underline;cursor:pointer;padding:0;margin-top:4px;">Remove</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  const total = cart.reduce((s,i) => s + i.priceGBP*i.qty, 0);
+  document.getElementById("cart-total").textContent = "£" + total.toLocaleString();
+}
+renderCart();
+
+/* ---------- Checkout (deposit enquiry) ---------- */
+function checkout(){
+  const cart = getCart();
+  if(cart.length === 0){ showToast("Your cart is empty."); return; }
+  if(!checkRateLimit("checkout")){ showToast("Too many requests — please wait a few minutes and try again."); return; }
+  const summary = cart.map(i => `${i.name} x${i.qty}`).join(", ");
+  const total = cart.reduce((s,i) => s + i.priceGBP*i.qty, 0);
+  toggleCart(false);
+  openEnquiry(`Hi, I'd like to reserve with a deposit: ${summary}. Estimated total £${total.toLocaleString()}. Please send me deposit/payment details and availability.`);
+}
+
+/* ---------- Announcement bar rotation ---------- */
+let annIdx = 0;
+const annSlides = document.querySelectorAll("#announce .slide");
+setInterval(()=>{
+  annSlides[annIdx].classList.remove("active");
+  annIdx = (annIdx+1) % annSlides.length;
+  annSlides[annIdx].classList.add("active");
+}, 3800);
+
+/* ---------- Active tab highlight ---------- */
+document.querySelectorAll("#tabbar a[href]").forEach(a => {
+  if(a.getAttribute("href") === location.pathname.split("/").pop()) a.classList.add("active");
+});
+
+/* ---------- Intro splash ---------- */
+(function initIntro(){
+  const overlay = document.getElementById("intro-overlay");
+  if(!overlay) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced || sessionStorage.getItem("rg_intro_seen")){
+    overlay.classList.add("gone");
+    return;
+  }
+  const field = document.getElementById("intro-particles");
+  for(let i=0;i<26;i++){
+    const s = document.createElement("span");
+    s.className = "intro-spark";
+    s.style.left = Math.random()*100 + "%";
+    s.style.top = 40 + Math.random()*40 + "%";
+    s.style.animationDelay = (Math.random()*1.8) + "s";
+    field.appendChild(s);
+  }
+  sessionStorage.setItem("rg_intro_seen", "1");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => {
+    overlay.classList.add("hide");
+    document.body.style.overflow = "";
+    setTimeout(() => overlay.classList.add("gone"), 750);
+  }, 2400);
+})();
+</script>
+</body>
+</html>
