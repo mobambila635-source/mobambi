@@ -1560,6 +1560,15 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
   #logoTap.rk-logo .rk-header-logo{height:34px !important;}
   .rk-header-name{font-size:.58rem;letter-spacing:.22em;font-weight:600;}
 }
+
+/* Categories manager (admin) */
+.cm-row{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:3px;margin-bottom:8px;background:rgba(255,255,255,.02);}
+.cm-thumb{width:64px;height:64px;border-radius:2px;background:#1a1a1a center/cover no-repeat;border:1px dashed rgba(255,255,255,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(255,255,255,.4);text-align:center;}
+.cm-fields{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.cm-fields input{margin:0 !important;}
+.cm-btns{display:flex;flex-direction:column;gap:4px;}
+.cm-btns button{background:none;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);width:30px;height:26px;cursor:pointer;border-radius:2px;font-size:12px;}
+.cm-btns button.del{color:#e05a5a;border-color:rgba(224,90,90,.4);}
 </style>
 </head>
 <body class="rk-home">
@@ -1642,20 +1651,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 </section>
 
 <!-- Category tiles (photos set in Admin → Media → Category Images) -->
-<section class="rk-tiles">
-  <a class="rk-cat-tile" id="catBg1" href="#" onclick="goShop('gold');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileGoldSub">Solid 9K &ndash; 18K Gold</div><h3 class="rk-script" id="tileGold">Gold Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
-  </a>
-  <a class="rk-cat-tile" id="catBg2" href="#" onclick="goShop('diamond');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileDiamondSub">Iced Out To Order</div><h3 class="rk-script" id="tileDiamond">Diamond Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
-  </a>
-  <a class="rk-cat-tile" id="catBg4" href="#" onclick="goShop('silver');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileSilverSub">Sterling Silver &middot; Made To Fit</div><h3 class="rk-script" id="tileSilver">Silver Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
-  </a>
-  <a class="rk-cat-tile" id="catBg5" href="#" onclick="goShop('bespoke');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileBespokeSub">Rings, Chains &amp; Custom Pieces</div><h3 class="rk-script" id="tileBespoke">Bespoke</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
-  </a>
-</section>
+<section class="rk-tiles" id="rkTiles"></section>
 
 <!-- Latest grillz (his products, managed in Admin → Grillz) -->
 <section id="rk-shop">
@@ -1664,13 +1660,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
     <h2 id="shopHead">Shop Grillz</h2>
     <p id="shopSub">Made to your mould, in the metal you choose</p>
   </div>
-  <div class="rk-chips" id="homeChips">
-    <button data-cat="" class="on" onclick="rkSetHomeCat('')">All</button>
-    <button data-cat="gold" onclick="rkSetHomeCat('gold')">Gold</button>
-    <button data-cat="diamond" onclick="rkSetHomeCat('diamond')">Diamond</button>
-    <button data-cat="silver" onclick="rkSetHomeCat('silver')">Silver</button>
-    <button data-cat="bespoke" onclick="rkSetHomeCat('bespoke')">Bespoke</button>
-  </div>
+  <div class="rk-chips" id="homeChips"><button data-cat="" class="on" onclick="rkSetHomeCat('')">All</button></div>
   <div class="rk-prod-scroll" id="rkProdScroll"><div class="rk-empty">Loading pieces&hellip;</div></div>
   <div class="rk-swipe-hint">Swipe or watch it move &middot; <a href="#" onclick="goShop();return false;">View all grillz</a></div>
 </section>
@@ -1888,13 +1878,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
       <div class="shop-pg-count" id="styleCount"></div>
     </div>
   </div>
-  <div class="rk-chips" id="shopChips">
-    <button data-cat="" class="on" onclick="rkSetShopCat('')">All</button>
-    <button data-cat="gold" onclick="rkSetShopCat('gold')">Gold</button>
-    <button data-cat="diamond" onclick="rkSetShopCat('diamond')">Diamond</button>
-    <button data-cat="silver" onclick="rkSetShopCat('silver')">Silver</button>
-    <button data-cat="bespoke" onclick="rkSetShopCat('bespoke')">Bespoke</button>
-  </div>
+  <div class="rk-chips" id="shopChips"><button data-cat="" class="on" onclick="rkSetShopCat('')">All</button></div>
   <div class="shop-pg-body">
     <div class="rk-cat-empty" id="shopCatEmpty" style="display:none;">Nothing in this category yet. <button class="rk-btn rk-btn-solid" onclick="rkGo('contact')">Ask about a custom piece</button></div>
     <div class="style-grid" id="styleGrid"><div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--mid);font-size:13px;">Loading styles...</div></div>
@@ -2284,6 +2268,15 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
       <!-- ── GRILLZ ── -->
       <div id="tabGrillz" class="adm-panel active">
         <div class="adm-panel-title">Grillz Styles</div>
+        <div class="adm-card" style="margin-bottom:24px;">
+          <div class="adm-card-title">Categories — the tiles on the home page</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:14px;line-height:1.6;">Add, rename, re-photo or delete categories. Each one becomes a tile on the home page and a filter in the shop. Use the arrows to change the order. Press <b>Save Categories</b> when done.</div>
+          <div id="catMgr"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button class="adm-sc-btn" style="background:none;border:1px solid var(--gold);color:var(--gold);" onclick="catMgrAdd()">+ Add Category</button>
+            <button class="adm-sc-btn" onclick="catMgrSave()">Save Categories</button>
+          </div>
+        </div>
         <div class="adm-panel-grid">
           <div class="adm-card">
             <div class="adm-card-title">Add / Edit Style</div>
@@ -2301,13 +2294,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
             </div>
             <div class="adm-sc-row">
               <div class="adm-sc-label">Category — which home page tile it shows under *</div>
-              <select class="adm-sc-input" id="stCategory">
-                <option value="">— Choose a category —</option>
-                <option value="gold">Gold Grillz</option>
-                <option value="diamond">Diamond Grillz</option>
-                <option value="silver">Silver Grillz</option>
-                <option value="bespoke">Bespoke</option>
-              </select>
+              <select class="adm-sc-input" id="stCategory"><option value="">— Choose a category —</option></select>
             </div>
             <div class="adm-sc-row">
               <div class="adm-sc-label">Base Price (£) — leave blank for POA</div>
@@ -2572,11 +2559,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
             <div id="admGalGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;"></div>
           </div>
         </div>
-        <div class="adm-card">
-          <div class="adm-card-title">Category Images</div>
-          <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:14px;">Photo for each big tile on the home page (Gold, Diamond, Silver, Bespoke). Tap Upload photo to add or change it.</div>
-          <div id="catImgAdmin"></div>
-        </div>
+
       </div>
 
       <!-- ── CONTENT ── -->
@@ -2611,38 +2594,6 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
               <div style="grid-column:1/-1;">
                 <div class="adm-sc-label">Home — text under the headline</div>
                 <textarea class="adm-sc-input" id="st_heroSub" rows="2" maxlength="300" style="resize:vertical;"></textarea>
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 1 — name</div>
-                <input class="adm-sc-input" id="st_tileGold" maxlength="40">
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 1 — small line</div>
-                <input class="adm-sc-input" id="st_tileGoldSub" maxlength="60">
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 2 — name</div>
-                <input class="adm-sc-input" id="st_tileDiamond" maxlength="40">
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 2 — small line</div>
-                <input class="adm-sc-input" id="st_tileDiamondSub" maxlength="60">
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 3 — name</div>
-                <input class="adm-sc-input" id="st_tileSilver" maxlength="40">
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 3 — small line</div>
-                <input class="adm-sc-input" id="st_tileSilverSub" maxlength="60">
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 4 — name</div>
-                <input class="adm-sc-input" id="st_tileBespoke" maxlength="40">
-              </div>
-              <div>
-                <div class="adm-sc-label">Tile 4 — small line</div>
-                <input class="adm-sc-input" id="st_tileBespokeSub" maxlength="60">
               </div>
               <div>
                 <div class="adm-sc-label">Grillz row — heading</div>
@@ -3608,7 +3559,7 @@ function saveStyle(){
   var key=document.getElementById('stEditKey').value;
   if(!nm){toast('Please enter a style name.');return;}
   var cat=document.getElementById('stCategory').value;
-  if(!cat){toast('Please choose a category (Gold, Diamond, Silver or Bespoke).');return;}
+  if(!cat){toast('Please choose a category.');return;}
   var metals=getMetalPickerValues('stMetalsPicker');
   var metalPrices=getMetalPriceValues('stMetalsPicker');
   var isCustom=document.getElementById('stIsCustom').checked;
@@ -4646,7 +4597,7 @@ function saveSiteText(){
     var inp=document.getElementById('st_'+k);
     data[k]=inp?san(inp.value,600)||_stDefaults[k]:_stDefaults[k];
   });
-  fetch(FB+'/sitetext.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  fetch(FB+'/sitetext.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
     .then(function(){
       Object.keys(data).forEach(function(k){
         var el=document.getElementById(k);
@@ -5590,7 +5541,7 @@ window.addEventListener('popstate',function(){
 rkShowPage(rkPageFromHash(),true);
 function rkSyncText(k,v){document.querySelectorAll('[data-st="'+k+'"]').forEach(function(el){el.textContent=v;});}
 function rkEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-var RK_CAT_LABEL={gold:'Gold Grillz',diamond:'Diamond Grillz',silver:'Silver Grillz',bespoke:'Bespoke'};
+var RK_CAT_LABEL={};
 var _rkHomeItems=[],_rkHomeCat='';
 function rkChipsOn(id,cat){document.querySelectorAll('#'+id+' button').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-cat')||'')===cat);});}
 function rkSetHomeCat(cat){_rkHomeCat=cat;rkChipsOn('homeChips',cat);renderHomePieces(_rkHomeItems);var w=document.getElementById('rkProdScroll');if(w)w.scrollLeft=0;}
@@ -5729,6 +5680,116 @@ function saveLook(){
     if(_rkLook.intro==='off'){var o=document.getElementById('intro-overlay');if(o)o.classList.add('gone');}
   }).catch(function(){rkFillLookAdmin();});
 })();
+
+/* ===================== Categories (added/edited/deleted in Admin → Grillz → Categories) ===================== */
+var RK_CATS=[];var _rkCatsLoaded=false;
+var RK_CAT_DEFAULTS=[
+  {key:'gold',name:'Gold Grillz',sub:'Solid 9K – 18K Gold',img:''},
+  {key:'diamond',name:'Diamond Grillz',sub:'Iced Out To Order',img:''},
+  {key:'silver',name:'Silver Grillz',sub:'Sterling Silver · Made To Fit',img:''},
+  {key:'bespoke',name:'Bespoke',sub:'Rings, Chains & Custom Pieces',img:''}
+];
+function rkCatsChanged(){
+  RK_CAT_LABEL={};RK_CATS.forEach(function(c){RK_CAT_LABEL[c.key]=c.name;});
+  rkRenderTiles();rkRenderChips();rkFillCatSelect();
+  try{renderHomePieces(_rkHomeItems);rkApplyShopCat();}catch(e){}
+}
+function rkRenderTiles(){
+  var el=document.getElementById('rkTiles');if(!el)return;
+  el.innerHTML=RK_CATS.map(function(c){
+    var bg=c.img?' style="background-image:url(\''+c.img+'\')"':'';
+    return '<a class="rk-cat-tile" href="#" onclick="goShop(\''+c.key+'\');return false;"'+bg+'>'
+      +'<div class="rk-cat-inner">'+(c.sub?'<div class="rk-eyebrow">'+rkEsc(c.sub)+'</div>':'')
+      +'<h3 class="rk-script">'+rkEsc(c.name)+'</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div></a>';
+  }).join('');
+  el.style.display=RK_CATS.length?'':'none';
+}
+function rkRenderChips(){
+  [['homeChips','rkSetHomeCat',_rkHomeCat],['shopChips','rkSetShopCat',window._rkShopCat||'']].forEach(function(x){
+    var el=document.getElementById(x[0]);if(!el)return;
+    el.innerHTML='<button data-cat="" onclick="'+x[1]+'(\'\')">All</button>'+RK_CATS.map(function(c){
+      return '<button data-cat="'+c.key+'" onclick="'+x[1]+'(\''+c.key+'\')">'+rkEsc(c.name)+'</button>';}).join('');
+    rkChipsOn(x[0],x[2]||'');
+  });
+}
+function rkFillCatSelect(){
+  var sel=document.getElementById('stCategory');if(!sel)return;var cur=sel.value;
+  sel.innerHTML='<option value="">— Choose a category —</option>'+RK_CATS.map(function(c){return '<option value="'+c.key+'">'+rkEsc(c.name)+'</option>';}).join('');
+  sel.value=cur;
+}
+function rkLoadCats(){
+  Promise.all([
+    fetch(FB+'/settings/categories.json').then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch(FB+'/settings/catImages.json').then(function(r){return r.json();}).catch(function(){return null;}),
+    fetch(FB+'/sitetext.json').then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(res){
+    var saved=res[0],imgs=res[1]||{},st=res[2]||{};
+    if(Array.isArray(saved)&&saved.length){RK_CATS=saved.filter(Boolean);}
+    else{
+      // first time: start from his 4 existing tiles, keeping their photos and wording
+      var imgKey={gold:'cat1',diamond:'cat2',bespoke:'cat3',silver:'cat4'};
+      var txtKey={gold:'tileGold',diamond:'tileDiamond',silver:'tileSilver',bespoke:'tileBespoke'};
+      RK_CATS=RK_CAT_DEFAULTS.map(function(c){return {key:c.key,name:st[txtKey[c.key]]||c.name,sub:st[txtKey[c.key]+'Sub']||c.sub,img:imgs[imgKey[c.key]]||''};});
+    }
+    _rkCatsLoaded=true;_cmEdit=RK_CATS.map(function(c){return Object.assign({},c);});
+    rkCatsChanged();catMgrRender();
+  });
+}
+/* --- admin manager --- */
+var _cmEdit=[];
+function catMgrRender(){
+  var el=document.getElementById('catMgr');if(!el)return;
+  if(!_rkCatsLoaded){el.innerHTML='<div style="font-size:12px;color:rgba(255,255,255,.4);padding:8px 0;">Loading categories…</div>';return;}
+  if(!_cmEdit.length&&RK_CATS.length)_cmEdit=RK_CATS.map(function(c){return Object.assign({},c);});
+  if(!_cmEdit.length){el.innerHTML='<div style="font-size:12px;color:rgba(255,255,255,.4);padding:8px 0;">No categories yet — add one below.</div>';return;}
+  el.innerHTML=_cmEdit.map(function(c,i){
+    return '<div class="cm-row">'
+      +'<div class="cm-thumb" onclick="document.getElementById(\'cmImg'+i+'\').click()" style="'+(c.img?'background-image:url(\''+c.img+'\');border-style:solid;':'')+'">'+(c.img?'':'Add<br>photo')+'</div>'
+      +'<input type="file" id="cmImg'+i+'" accept="image/*" style="display:none;" onchange="catMgrPhoto(this,'+i+')">'
+      +'<div class="cm-fields"><input class="adm-sc-input" placeholder="Name e.g. Gold Grillz" maxlength="40" value="'+rkEsc(c.name)+'" oninput="_cmEdit['+i+'].name=this.value">'
+      +'<input class="adm-sc-input" placeholder="Small line e.g. Solid 9K – 18K Gold" maxlength="60" value="'+rkEsc(c.sub||'')+'" oninput="_cmEdit['+i+'].sub=this.value"></div>'
+      +'<div class="cm-btns"><button title="Move up" onclick="catMgrMove('+i+',-1)">&#8593;</button><button title="Move down" onclick="catMgrMove('+i+',1)">&#8595;</button><button class="del" title="Delete" onclick="catMgrDel('+i+')">&#10005;</button></div>'
+      +'</div>';
+  }).join('');
+}
+function catMgrAdd(){if(!_rkCatsLoaded){toast('Categories still loading — try again in a second.');return;}_cmEdit.push({key:'',name:'',sub:'',img:''});catMgrRender();}
+function catMgrMove(i,d){var j=i+d;if(j<0||j>=_cmEdit.length)return;var t=_cmEdit[i];_cmEdit[i]=_cmEdit[j];_cmEdit[j]=t;catMgrRender();}
+function catMgrDel(i){
+  var c=_cmEdit[i];
+  if(!confirm('Delete "'+(c.name||'this category')+'"? Products in it stay on the site (under All) — you can move them to another category with Edit.'))return;
+  _cmEdit.splice(i,1);catMgrRender();
+}
+function catMgrPhoto(inp,i){
+  var file=inp.files[0];if(!file)return;
+  var th=inp.previousElementSibling;if(th)th.textContent='Uploading…';
+  ikUpload(file,'categories').then(function(d){
+    if(!d||!d.secure_url){toast('Upload failed.');catMgrRender();return;}
+    _cmEdit[i].img=cdnUrl(d.secure_url);catMgrRender();toast('Photo added — press Save Categories.');
+  }).catch(function(){toast('Upload failed.');catMgrRender();});
+}
+function catMgrSave(){
+  if(!_rkCatsLoaded){toast('Categories still loading — try again in a second.');return;}
+  if(!_cmEdit.length&&!confirm('This will remove ALL categories from the home page. Continue?'))return;
+  var used={};
+  var out=[];
+  for(var i=0;i<_cmEdit.length;i++){
+    var c=_cmEdit[i];var nm=san(c.name||'',40).trim();
+    if(!nm){toast('Every category needs a name.');return;}
+    var key=c.key;
+    if(!key){
+      var base=nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'cat';
+      key=base;var n=2;
+      while(used[key]||_cmEdit.some(function(x){return x.key===key;})){key=base+'-'+(n++);}
+    }
+    while(used[key])key=key+'-x';
+    used[key]=1;
+    out.push({key:key,name:nm,sub:san(c.sub||'',60).trim(),img:c.img||''});
+  }
+  fetch(FB+'/settings/categories.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(out)})
+    .then(function(){RK_CATS=out;_cmEdit=out.map(function(c){return Object.assign({},c);});rkCatsChanged();catMgrRender();try{loadAdmStyles();}catch(e){}toast('Categories saved.');})
+    .catch(function(){toast('Save failed — try again.');});
+}
+rkLoadCats();
 </script>
 </body>
 </html>
