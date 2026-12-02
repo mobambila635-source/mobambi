@@ -1551,6 +1551,15 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 
 #intro-overlay{background:#000 !important;}
 .intro-logo-full{display:block;width:72vw;max-width:340px;height:auto;margin:0 auto;opacity:0;transform:scale(.96);animation:introLogoIn 1.1s ease forwards .15s;}
+
+.rk-header-name{font-family:var(--rk-head);font-size:.95rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;white-space:nowrap;line-height:1;}
+@media(max-width:480px){
+  .rk-header-row{padding:10px 8px;gap:2px;}
+  .rk-header-row .rk-icon{padding:6px;}
+  #logoTap.rk-logo{gap:7px;min-width:0;flex:1;justify-content:center;}
+  #logoTap.rk-logo .rk-header-logo{height:34px !important;}
+  .rk-header-name{font-size:.72rem;letter-spacing:.12em;overflow:hidden;text-overflow:clip;}
+}
 </style>
 </head>
 <body class="rk-home">
@@ -1569,7 +1578,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </button>
     <div id="logoTap" class="rk-logo" title="GP Jewellerz">
-      <img src="img/gp-mark-orange.png" alt="GP Jewellers" class="rk-header-logo">
+      <img src="img/gp-mark-orange.png" alt="GP Jewellers" class="rk-header-logo"><span class="rk-header-name">Graham Phillip</span>
     </div>
     <div class="rk-header-actions">
       <button class="rk-icon cart-nav-btn" onclick="openCart()" aria-label="Open cart">
@@ -1597,15 +1606,10 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
     <button aria-label="Book a consultation" onclick="rkGo('consult')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
   </div>
   <nav class="rk-menu-nav">
-    <details open>
-      <summary>Shop <span>&#8250;</span></summary>
-      <div class="sub-links">
-        <a href="#" onclick="closeMobMenu();goShop();return false;">Grillz</a>
-        <a href="#" onclick="rkGo('showcase');return false;">Showcase &amp; Recent Work</a>
-        <a href="#" onclick="closeMobMenu();openGallery();return false;">Full Gallery</a>
-      </div>
-    </details>
     <a class="plain" href="#" onclick="rkGo('home');return false;">Home</a>
+    <a class="plain" href="#" onclick="closeMobMenu();goShop();return false;">Shop</a>
+    <a class="plain" href="#" onclick="rkGo('showcase');return false;">Showcase &amp; Recent Work</a>
+    <a class="plain" href="#" onclick="closeMobMenu();openGallery();return false;">Gallery</a>
     <a class="plain" href="#" onclick="rkGo('consult');return false;">Custom &amp; Consultations</a>
     <a class="plain" href="#" onclick="rkGo('reviews');return false;">Reviews</a>
     <a class="plain" href="#" onclick="rkGo('faq-home');return false;">FAQ</a>
@@ -1631,7 +1635,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
     <h1 class="rk-script" id="heroTitle">Made To Your Exact Fit</h1>
     <p class="hero-sub" id="heroSub">Handcrafted precision jewellery. Your exact fit, your exact metal, made to order.</p>
     <div class="rk-hero-cta">
-      <button class="rk-btn rk-btn-solid rk-btn-block" onclick="goShop()">Shop Grillz</button>
+      <button class="rk-btn rk-btn-solid rk-btn-block" onclick="goShop()">Shop</button>
       <button class="rk-btn rk-btn-outline rk-btn-block" onclick="rkGo('consult')">Book My Consultation</button>
     </div>
   </div>
@@ -2024,7 +2028,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 <footer class="rk-footer">
   <div class="rk-footer-grid">
     <div class="rk-footer-col"><h4>Explore</h4>
-      <a href="#" onclick="goShop();return false;">Grillz</a>
+      <a href="#" onclick="goShop();return false;">Shop</a>
       <a href="#" onclick="rkGo('showcase');return false;">Showcase</a>
       <a href="#" onclick="openGallery();return false;">Gallery</a>
     </div>
@@ -2057,7 +2061,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 <!-- Bottom tab bar -->
 <nav id="rk-tabbar" class="home-only">
   <a href="#" class="active" data-tab="home" onclick="rkGo('home');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="#" onclick="goShop();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10c0-2 2-6 8-6s8 4 8 6-2 8-8 8-8-6-8-8z"/></svg>Grillz</a>
+  <a href="#" onclick="goShop();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10c0-2 2-6 8-6s8 4 8 6-2 8-8 8-8-6-8-8z"/></svg>Shop</a>
   <a href="#" onclick="openCart();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Cart</a>
   <a href="#" data-tab="contact" onclick="rkGo('contact');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
 </nav>
@@ -5007,6 +5011,14 @@ async function sendOrderCloseEmail(key){
 // ══════════════════════════════════════════
 var FIREBASE_API_KEY = 'AIzaSyBfYpA-NxlBSvN40OPV58jnCl-91E6AJns';
 var GP_AUTH_BASE = 'https://identitytoolkit.googleapis.com/v1/accounts:';
+/* FIREBASE_API_KEY above must be the "Web API Key" from Firebase console → Project settings → General
+   (project zpvisuals2-da861), and Authentication → Sign-in method → Email/Password must be enabled. */
+function gpAuthSetupError(msg){
+  msg=String(msg||'');
+  if(/API key not valid|API_KEY|CONFIGURATION_NOT_FOUND|OPERATION_NOT_ALLOWED|PROJECT_NOT_FOUND/i.test(msg))
+    return 'Accounts are being set up — please check back soon. You can still order as a guest.';
+  return '';
+}
 var gpCurrentUser = null;
 
 function gpLoadSession(){
@@ -5092,7 +5104,7 @@ async function doGpSignIn(){
     if(!res.ok){
       var msg = d.error && d.error.message;
       errEl.textContent = (msg === 'EMAIL_NOT_FOUND' || msg === 'INVALID_PASSWORD' || msg === 'INVALID_LOGIN_CREDENTIALS')
-        ? 'Incorrect email or password.' : (msg || 'Sign in failed.');
+        ? 'Incorrect email or password.' : (gpAuthSetupError(msg) || 'Sign in failed — please try again.');
       btn.disabled = false; btn.textContent = 'Sign In'; return;
     }
     var profile = {};
@@ -5131,7 +5143,7 @@ async function doGpSignUp(){
       var msg = d.error && d.error.message;
       errEl.textContent = msg === 'EMAIL_EXISTS'
         ? 'An account with this email already exists.'
-        : (msg || 'Sign up failed.');
+        : (gpAuthSetupError(msg) || (msg ? 'Sign up failed — please check your details.' : 'Sign up failed.'));
       btn.disabled = false; btn.textContent = 'Create Account'; return;
     }
     await fetch(FB + '/customers/' + d.localId + '.json', {
