@@ -1662,7 +1662,7 @@ footer{background:var(--rk-panel2);}
     <p>Made to your mould, in the metal you choose</p>
   </div>
   <div class="rk-prod-scroll" id="rkProdScroll"><div class="rk-empty">Loading pieces&hellip;</div></div>
-  <div class="rk-swipe-hint">Swipe to explore &middot; <a href="#" onclick="goShop();return false;">View all grillz &#8599;</a></div>
+  <div class="rk-swipe-hint">Swipe or watch it move &middot; <a href="#" onclick="goShop();return false;">View all grillz &#8599;</a></div>
 </section>
 
 <!-- Instagram strip -->
@@ -5473,6 +5473,7 @@ function renderHomePieces(items){
       +'<div class="rk-prod-body"><div class="name">'+rkEsc(san(s.name,60))+'</div><div class="price">'+price+'</div>'
       +'<span class="rk-btn rk-btn-outline">'+btn+' &#8599;</span></div></div>';
   }).join('');
+  rkAutoScroll('rkProdScroll');
 }
 function renderHomeGallery(){
   var wrap=document.getElementById('rkGallery');if(!wrap)return;
@@ -5485,6 +5486,22 @@ function renderHomeGallery(){
       :'<img src="'+x.url+'" alt="GP Jewellerz work" loading="lazy">';
     return '<div class="rk-gallery-item" onclick="openGalLightbox('+i+')">'+m+'</div>';
   }).join('');
+  rkAutoScroll('rkGallery');
+}
+/* Auto-moving rows: slide one card every 3s, loop back at the end, pause while someone is touching/scrolling it */
+function rkAutoScroll(id){
+  var el=document.getElementById(id);if(!el||el._rkAuto)return;el._rkAuto=true;
+  var pausedUntil=0;
+  function pause(){pausedUntil=Date.now()+6000;}
+  ['touchstart','pointerdown','wheel','mouseenter'].forEach(function(ev){el.addEventListener(ev,pause,{passive:true});});
+  el.addEventListener('mouseleave',function(){pausedUntil=Date.now()+1500;});
+  setInterval(function(){
+    if(Date.now()<pausedUntil||document.hidden||document.body.classList.contains('subpage'))return;
+    var card=el.firstElementChild;if(!card||el.scrollWidth<=el.clientWidth+4)return;
+    var step=card.getBoundingClientRect().width+16;
+    if(el.scrollLeft+el.clientWidth>=el.scrollWidth-8)el.scrollTo({left:0,behavior:'smooth'});
+    else el.scrollBy({left:step,behavior:'smooth'});
+  },3000);
 }
 (function rkAnnounce(){
   var slides=document.querySelectorAll('#rk-announce .slide');if(slides.length<2)return;
