@@ -2868,7 +2868,12 @@ function ikUpload(file, folder){
       .then(function(data){ return { secure_url: data.url }; });
   });
 }
-var GAS  = 'https://script.google.com/macros/s/AKfycbwztIgcVH72Z-vzV7-5NfMxIMRukczooASMjorbODUYpY2TK5dXkK07zf2RVVOxCH55/exec';
+/* Customer emails go through Resend (netlify/functions/send-email.js), sent from his own domain */
+var _gpAdminKey='';
+function gpSendEmail(payload){
+  if(payload&&(payload.type==='announcement'||payload.type==='order_close'))payload.adminKey=_gpAdminKey;
+  return fetch('/.netlify/functions/send-email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+}
 var OWNER = 'gpjewellerz@gmail.com';
 var WEB3FORMS_KEY = '1e7d7726-8d78'+'-4204-9574-06888e2e8589';
 var STRIPE_PK = 'pk_li'+'ve_51U0r97DdPLSaFa7qhwDntgJuZjhpE6F1GLH85PgpWAqpvVBqlNjvcCpsTQpa3rcIw6YPe23WaoaJoBFeJO1sbiJG00tOPCLrIJ';
@@ -3161,9 +3166,8 @@ function sendOrderEmails(order){
   if(WEB3FORMS_KEY&&WEB3FORMS_KEY.indexOf('PASTE')!==0&&OWNER&&OWNER.indexOf('PASTE')!==0){
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:subjectPrefix+' — '+order.service+' — GP Jewellers',from_name:'GP Jewellers',email:OWNER,message:'Name: '+order.name+'\nEmail: '+order.email+'\nPhone: '+order.phone+'\nAddress: '+order.address+'\nItem: '+order.service+'\nMetal: '+order.metal+'\nPrice: '+order.price+'\nShipping: '+(order.shipping||'')+'\nNotes: '+(order.notes||'')})}).catch(function(){});
   }
-  if(GAS&&GAS.indexOf('PASTE')!==0){
-    var q=new URLSearchParams({to:order.email,name:order.name,service:order.service,metal:order.metal,price:order.price,phone:order.phone,address:order.address,notes:order.notes||''});
-    fetch(GAS+'?'+q.toString()).catch(function(){});
+  if(order.email){
+    gpSendEmail({type:'order',to:order.email,name:order.name,service:order.service,metal:order.metal,price:order.price,phone:order.phone,address:order.address,notes:order.notes||''}).catch(function(){});
   }
 }
 
@@ -3194,9 +3198,8 @@ function submitCancel(){
   var ms=san(document.getElementById('cMsg').value,400);
   if(!nm){toast('Please enter your name.');return;}
   fetch(FB+'/cancels.json',{method:'POST',body:JSON.stringify({name:nm,email:em,phone:ph,type:ty,message:ms,ts:Date.now()})}).catch(function(){});
-  if(GAS&&GAS.indexOf('PASTE')!==0){
-    var q=new URLSearchParams({to:em,name:nm,phone:ph,service:ty,customMsg:ms});
-    fetch(GAS+'?'+q.toString()).catch(function(){});
+  if(em){
+    gpSendEmail({type:'cancel',to:em,name:nm,phone:ph,service:ty,message:ms}).catch(function(){});
   }
   closeCan();toast('Request submitted. We\'ll be in touch.');
 }
@@ -4685,15 +4688,7 @@ async function submitConsult(){
       fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'New Consultation Booking — '+nm+' — '+dt+' '+tm,from_name:'GP Jewellers Website',email:OWNER,message:'CONSULTATION BOOKING\n\nName: '+nm+'\nEmail: '+em+'\nPhone: '+ph+'\nDate: '+dt+'\nTime: '+tm+'\nBrief: '+br})}).catch(function(){});
     }
     // Confirmation email to customer
-    if(GAS&&GAS.indexOf('PASTE')!==0){
-      fetch(GAS+'?type=consultation'
-        +'&to='+encodeURIComponent(em)
-        +'&name='+encodeURIComponent(nm)
-        +'&date='+encodeURIComponent(dt)
-        +'&time='+encodeURIComponent(tm)
-        +'&brief='+encodeURIComponent(br)
-      ).catch(function(){});
-    }
+    gpSendEmail({type:'consultation',to:em,name:nm,date:dt,time:tm,brief:br}).catch(function(){});
     toast('Booked! We\'ll call you at your chosen time.');
     ['cnName','cnEmail','cnPhone','cnDate','cnBrief'].forEach(function(id){document.getElementById(id).value='';});
     document.getElementById('cnTime').selectedIndex=0;
@@ -4762,11 +4757,8 @@ async function sendGpEmailBlast(){
   for(var i = 0; i < valid.length; i++){
     var c = valid[i];
     try{
-      await fetch(GAS + '?to=' + encodeURIComponent(c.email)
-        + '&name=' + encodeURIComponent(c.name || c.email)
-        + '&subject=' + encodeURIComponent(subject)
-        + '&message=' + encodeURIComponent(msg)
-        + '&type=announcement');
+      var er = await gpSendEmail({type:'announcement',to:c.email,name:c.name||'',subject:subject,message:msg});
+      if(!er.ok) throw new Error('send failed');
       sent++;
     }catch(e){ failed++; }
     stat.textContent = 'Sent ' + sent + ' / ' + valid.length + '...';
@@ -4987,19 +4979,16 @@ async function sendOrderCloseEmail(key){
   var price=b.price||b.total||b.deposit||'';
   if(!confirm('Send "order ready soon" email to '+name+' ('+email+')?'))return;
   try{
-    var r=await fetch(GAS+'?type=order_close'
-      +'&to='+encodeURIComponent(email)
-      +'&name='+encodeURIComponent(name)
-      +'&service='+encodeURIComponent(service)
-      +'&price='+encodeURIComponent(price));
+    var r=await gpSendEmail({type:'order_close',to:email,name:name,service:service,price:price});
     if(r.ok){
       toast('Email sent to '+name+'!');
       fetch(FB+'/orders/'+key+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({notified:true,notifiedAt:Date.now()})}).catch(function(){});
       loadAdmBks();
     } else {
-      toast('GAS returned an error — check the script is deployed.');
+      var ej={};try{ej=await r.json();}catch(x){}
+      toast(r.status===401?'Email not sent — ADMIN_PASSWORD in Netlify doesn\'t match the admin password.':('Email not sent — '+(ej.error||'check Resend is set up.')));
     }
-  }catch(e){toast('Failed to send — check GAS URL.');}
+  }catch(e){toast('Failed to send — check your connection.');}
 }
 
 // ══════════════════════════════════════════
@@ -5219,6 +5208,7 @@ function admPwSubmit(){
   var pw=document.getElementById('admPwInput').value;
   admPwCancel();
   if(pw==='gpjewellers2025'){
+    _gpAdminKey=pw;
     document.getElementById('adm').classList.add('open');
     loadAdmBks();loadAdmPieces();loadAdmStyles();loadAdmFaqs();loadCatImages();loadGpCustomers();loadAdmBlockedSlots();gpLoadDiscounts(gpRenderDiscAdmin);loadAdmReviews();renderMetalPicker('stMetalsPicker',null);renderMetalPicker('scMetalsPicker',null);loadAdmPrints();
   }
