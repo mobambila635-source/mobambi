@@ -1357,7 +1357,7 @@ body.subpage .home-only{display:none !important;}
 .rk-icon{background:none;border:none;color:var(--rk-brand);cursor:pointer;padding:8px;display:flex;align-items:center;justify-content:center;position:relative;text-decoration:none;}
 .rk-header-actions{display:flex;gap:4px;align-items:center;}
 #logoTap.rk-logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;letter-spacing:0;text-transform:none;font-size:inherit;}
-#logoTap.rk-logo img,#logoTap.rk-logo canvas{height:46px !important;width:46px !important;border-radius:50%;object-fit:cover;flex-shrink:0;}
+#logoTap.rk-logo .rk-header-logo{height:48px !important;width:auto !important;border-radius:0 !important;object-fit:contain;flex-shrink:0;display:block;}
 .rk-logo-txt{display:flex;flex-direction:column;align-items:center;line-height:1;}
 .rk-logo-txt .rk-script{font-size:1.3rem;color:var(--rk-brand);line-height:1;}
 #logoTap.rk-logo #hdrName.sub{font-family:var(--rk-body);font-size:.62rem !important;letter-spacing:.22em;text-transform:uppercase;color:var(--rk-brand);border:none;padding:0;margin:0;white-space:nowrap;}
@@ -1546,8 +1546,11 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 
 .intro-logo-only{width:170px;height:170px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;opacity:0;transform:scale(.9);animation:introLogoIn 1s ease forwards .15s;box-shadow:0 10px 40px rgba(0,0,0,.35);}
 @keyframes introLogoIn{0%{opacity:0;transform:scale(.9);}100%{opacity:1;transform:scale(1);}}
-.rk-menu-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;}
+.rk-menu-logo{height:42px;width:auto;object-fit:contain;}
 .rk-look-preview{border:1px solid rgba(255,255,255,.1);padding:14px;margin:10px 0 14px;border-radius:2px;}
+
+#intro-overlay{background:#000 !important;}
+.intro-logo-full{display:block;width:72vw;max-width:340px;height:auto;margin:0 auto;opacity:0;transform:scale(.96);animation:introLogoIn 1.1s ease forwards .15s;}
 </style>
 </head>
 <body class="rk-home">
@@ -1556,18 +1559,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 
 <!-- Intro splash (orange) -->
 <div id="intro-overlay">
-  <div class="intro-inner">
-    <img class="intro-logo-only" src="https://ik.imagekit.io/exdcovdca/gpjewellers/logo/gp-jewellers-logo_LRglmL34H.jpg?tr=w-400,h-400" alt="GP Jewellerz">
-  </div>
-  <div class="intro-particles" id="intro-particles"></div>
-</div>
-
-<!-- Announcement bar -->
-<div id="rk-announce" class="home-only">
-  <div class="slide active"><span data-st="hp1t">Free UK Delivery</span>&nbsp;&middot;&nbsp;<span data-st="hp1s">Free tracked delivery on every order</span></div>
-  <div class="slide"><span data-st="hp2t">Premium Quality</span>&nbsp;&middot;&nbsp;<span data-st="hp2s">Home mould kit — precision every time</span></div>
-  <div class="slide"><span data-st="hp3t">9K – 18K Gold</span>&nbsp;&middot;&nbsp;<span data-st="hp3s">Premium metals from silver to platinum</span></div>
-  <div class="slide"><span data-st="hp4t">Free Consultation</span>&nbsp;&middot;&nbsp;<u onclick="rkGo('consult')">Book Now</u></div>
+  <div class="intro-inner"><img class="intro-logo-full" src="img/gp-logo-white.png" alt="Graham Phillip Jewellers"></div>
 </div>
 
 <!-- Header -->
@@ -1577,8 +1569,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </button>
     <div id="logoTap" class="rk-logo" title="GP Jewellerz">
-      <img src="https://ik.imagekit.io/exdcovdca/gpjewellers/logo/gp-jewellers-logo_LRglmL34H.jpg" alt="GP Jewellerz" id="logoImg">
-      <div class="rk-logo-txt"><span class="sub" id="hdrName">Graham Phillip</span></div>
+      <img src="img/gp-logo-white.png" alt="Graham Phillip Jewellers" class="rk-header-logo">
     </div>
     <div class="rk-header-actions">
       <button class="rk-icon cart-nav-btn" onclick="openCart()" aria-label="Open cart">
@@ -1596,7 +1587,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 <div id="mobMenuOv" onclick="closeMobMenu()"></div>
 <div id="mobMenu">
   <div class="rk-menu-top">
-    <img class="rk-menu-logo" src="https://ik.imagekit.io/exdcovdca/gpjewellers/logo/gp-jewellers-logo_LRglmL34H.jpg?tr=w-120,h-120" alt="GP Jewellerz">
+    <img class="rk-menu-logo" src="img/gp-logo-white.png" alt="Graham Phillip Jewellers">
     <button class="rk-icon" onclick="closeMobMenu()" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <div class="rk-menu-icons">
@@ -1640,39 +1631,25 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
     <h1 class="rk-script" id="heroTitle">Made To Your Exact Fit</h1>
     <p class="hero-sub" id="heroSub">Handcrafted precision jewellery. Your exact fit, your exact metal, made to order.</p>
     <div class="rk-hero-cta">
-      <button class="rk-btn rk-btn-solid rk-btn-block" onclick="goShop()">Shop Grillz &#8599;</button>
+      <button class="rk-btn rk-btn-solid rk-btn-block" onclick="goShop()">Shop Grillz</button>
       <button class="rk-btn rk-btn-outline rk-btn-block" onclick="rkGo('consult')">Book My Consultation</button>
     </div>
   </div>
 </section>
 
-<!-- Ticker (texts editable in Admin → Content → Site Text) -->
-<div class="rk-ticker-wrap home-only">
-  <div class="rk-ticker">
-    <span><span id="hp1t">Free UK Delivery</span> &mdash; <b id="hp1s">Free tracked delivery on every order</b></span>
-    <span><span id="hp2t">Premium Quality</span> &mdash; <b id="hp2s">Home mould kit — precision every time</b></span>
-    <span><span id="hp3t">9K – 18K Gold</span> &mdash; <b id="hp3s">Premium metals from silver to platinum</b></span>
-    <span><span id="hp4t">Free Consultation</span> &mdash; <b id="hp4s">Free consultation for your bespoke quote</b></span>
-    <span><span data-st="hp1t">Free UK Delivery</span> &mdash; <b data-st="hp1s">Free tracked delivery on every order</b></span>
-    <span><span data-st="hp2t">Premium Quality</span> &mdash; <b data-st="hp2s">Home mould kit — precision every time</b></span>
-    <span><span data-st="hp3t">9K – 18K Gold</span> &mdash; <b data-st="hp3s">Premium metals from silver to platinum</b></span>
-    <span><span data-st="hp4t">Free Consultation</span> &mdash; <b data-st="hp4s">Free consultation for your bespoke quote</b></span>
-  </div>
-</div>
-
 <!-- Category tiles (photos set in Admin → Media → Category Images) -->
 <section class="rk-tiles">
   <a class="rk-cat-tile" id="catBg1" href="#" onclick="goShop('gold');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileGoldSub">Solid 9K &ndash; 18K Gold</div><h3 class="rk-script" id="tileGold">Gold Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
+    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileGoldSub">Solid 9K &ndash; 18K Gold</div><h3 class="rk-script" id="tileGold">Gold Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
   </a>
   <a class="rk-cat-tile" id="catBg2" href="#" onclick="goShop('diamond');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileDiamondSub">Iced Out To Order</div><h3 class="rk-script" id="tileDiamond">Diamond Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
+    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileDiamondSub">Iced Out To Order</div><h3 class="rk-script" id="tileDiamond">Diamond Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
   </a>
   <a class="rk-cat-tile" id="catBg4" href="#" onclick="goShop('silver');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileSilverSub">Sterling Silver &middot; Made To Fit</div><h3 class="rk-script" id="tileSilver">Silver Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
+    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileSilverSub">Sterling Silver &middot; Made To Fit</div><h3 class="rk-script" id="tileSilver">Silver Grillz</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
   </a>
   <a class="rk-cat-tile" id="catBg5" href="#" onclick="goShop('bespoke');return false;">
-    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileBespokeSub">Rings, Chains &amp; Custom Pieces</div><h3 class="rk-script" id="tileBespoke">Bespoke</h3><hr><span class="rk-btn rk-btn-outline">Explore &#8599;</span></div>
+    <div class="rk-cat-inner"><div class="rk-eyebrow" id="tileBespokeSub">Rings, Chains &amp; Custom Pieces</div><h3 class="rk-script" id="tileBespoke">Bespoke</h3><hr><span class="rk-btn rk-btn-outline">Explore</span></div>
   </a>
 </section>
 
@@ -1691,14 +1668,14 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
     <button data-cat="bespoke" onclick="rkSetHomeCat('bespoke')">Bespoke</button>
   </div>
   <div class="rk-prod-scroll" id="rkProdScroll"><div class="rk-empty">Loading pieces&hellip;</div></div>
-  <div class="rk-swipe-hint">Swipe or watch it move &middot; <a href="#" onclick="goShop();return false;">View all grillz &#8599;</a></div>
+  <div class="rk-swipe-hint">Swipe or watch it move &middot; <a href="#" onclick="goShop();return false;">View all grillz</a></div>
 </section>
 
 <!-- Instagram strip -->
 <section class="rk-ig-sec">
   <a class="rk-ig-strip" href="https://instagram.com/gpjewellerz" target="_blank" rel="noopener">
     <div class="rk-ig-avatar"><img src="https://ik.imagekit.io/exdcovdca/gpjewellers/logo/gp-jewellers-logo_LRglmL34H.jpg?tr=w-120,h-120" alt="GP Jewellerz"></div>
-    <div><div class="handle">@gpjewellerz &#10003;</div><div class="meta">Follow us on Instagram</div></div>
+    <div><div class="handle">@gpjewellerz</div><div class="meta">Follow us on Instagram</div></div>
     <span class="follow rk-btn rk-btn-outline">Follow</span>
   </a>
 </section>
@@ -1716,7 +1693,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
   <h2 class="rk-script" id="apptTitle">Let's Create Yours</h2>
   <p id="apptText">Gold, diamond or silver &mdash; every piece starts with a conversation. Book a free consultation and we'll call you to talk through your idea and quote it.</p>
   <div class="rk-appt-btns">
-    <button class="rk-btn rk-btn-solid rk-btn-block" onclick="rkGo('consult')">Book a Consultation &#8599;</button>
+    <button class="rk-btn rk-btn-solid rk-btn-block" onclick="rkGo('consult')">Book a Consultation</button>
     <a class="rk-btn rk-btn-outline rk-btn-block" href="https://ig.me/m/gpjewellerz" target="_blank" rel="noopener">Message Us On Instagram</a>
   </div>
 </section>
@@ -1743,7 +1720,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
     <h2>Recent Work</h2>
   </div>
   <div class="rk-gallery-scroll" id="rkGallery"></div>
-  <div class="rk-swipe-hint"><a href="#" onclick="openGallery();return false;">View the full gallery &#8599;</a></div>
+  <div class="rk-swipe-hint"><a href="#" onclick="openGallery();return false;">View the full gallery</a></div>
 </section>
 
 </div>
@@ -1810,7 +1787,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
         <label class="cf-lbl">Tell us about your idea *</label>
         <textarea class="cf-inp" id="cnBrief" rows="4" placeholder="Describe your idea — metal, stones, style, occasion, budget..." maxlength="600"></textarea>
       </div>
-      <button class="consult-btn" id="cnBtn" onclick="submitConsult()">Book My Consultation →</button>
+      <button class="consult-btn" id="cnBtn" onclick="submitConsult()">Book My Consultation</button>
     </div>
   </div>
 </section>
@@ -2037,7 +2014,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
 
       <div style="display:flex;flex-direction:column;gap:10px;">
         <button id="vmAddBtn" onclick="confirmVariant()" style="width:100%;background:var(--gold);color:#0C0C0C;border:none;padding:15px;border-radius:3px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;font-weight:700;cursor:pointer;text-transform:uppercase;transition:background .15s;"></button>
-        <button id="vmBuyBtn" onclick="confirmVariantBuyNow()" style="width:100%;background:#fff;color:#0C0C0C;border:none;padding:15px;border-radius:3px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;font-weight:700;cursor:pointer;text-transform:uppercase;display:none;">Buy Now →</button>
+        <button id="vmBuyBtn" onclick="confirmVariantBuyNow()" style="width:100%;background:#fff;color:#0C0C0C;border:none;padding:15px;border-radius:3px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;font-weight:700;cursor:pointer;text-transform:uppercase;display:none;">Buy Now</button>
         <button onclick="closeVariantModal()" style="width:100%;background:transparent;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.35);padding:12px;border-radius:3px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;">Cancel</button>
       </div>
     </div>
@@ -2084,7 +2061,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
   <a href="#" onclick="openCart();return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Cart</a>
   <a href="#" data-tab="contact" onclick="rkGo('contact');return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a>
 </nav>
-<a id="rk-chat" class="home-only" href="https://ig.me/m/gpjewellerz" target="_blank" rel="noopener">Chat with us &#128172;</a>
+<a id="rk-chat" class="home-only" href="https://ig.me/m/gpjewellerz" target="_blank" rel="noopener">Chat with us</a>
 
 
 <!-- PRODUCT PAGE -->
@@ -2143,9 +2120,9 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
       </div>
 
       <!-- CTAs -->
-      <button class="pp-order-btn" id="ppOrderBtn" onclick="ppStartOrder()">Order Now →</button>
+      <button class="pp-order-btn" id="ppOrderBtn" onclick="ppStartOrder()">Order Now</button>
       <button class="pp-cart-btn" id="ppCartBtn" onclick="ppAddToCart()">Add to Cart</button>
-      <button class="pp-enquire-btn" id="ppEnquireBtn" onclick="ppStartEnquiry()">Request Custom Quote →</button>
+      <button class="pp-enquire-btn" id="ppEnquireBtn" onclick="ppStartEnquiry()">Request Custom Quote</button>
       <div class="pp-poa-note" id="ppPoaNote">Price on application — we'll quote you directly.</div>
     </div>
   </div>
@@ -2174,7 +2151,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
       <span class="cart-total-lbl">TOTAL</span>
       <span class="cart-total-amt" id="cartTotalEl">£0</span>
     </div>
-    <button class="cart-checkout-btn" onclick="openCartCheckout()">Checkout →</button>
+    <button class="cart-checkout-btn" onclick="openCartCheckout()">Checkout</button>
   </div>
 </div>
 
@@ -2219,7 +2196,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
         <div id="stripeEl"></div>
         <div id="ordErr" style="display:none;color:#ff6b6b;font-size:12px;margin-top:8px;"></div>
       </div>
-      <button id="ordBtn" onclick="submitOrder()">Place Order →</button>
+      <button id="ordBtn" onclick="submitOrder()">Place Order</button>
     </div>
   </div>
 </div>
@@ -2609,7 +2586,7 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
               <div><div class="adm-sc-label">Heading font</div><select class="adm-sc-input" id="lookHead" onchange="previewLook()"></select></div>
               <div><div class="adm-sc-label">Text font</div><select class="adm-sc-input" id="lookBody" onchange="previewLook()"></select></div>
-              <div><div class="adm-sc-label">Opening screen colour</div><select class="adm-sc-input" id="lookIntro" onchange="previewLook()"><option value="#C4571A">Orange</option><option value="#0C0C0C">Black</option><option value="off">Off (no opening screen)</option></select></div>
+              <div><div class="adm-sc-label">Opening screen colour</div><select class="adm-sc-input" id="lookIntro" onchange="previewLook()"><option value="#000000">On — black with logo</option><option value="off">Off (no opening screen)</option></select></div>
             </div>
             <div class="rk-look-preview"><div id="lookPrevHead" style="font-size:26px;color:#fff;">Made To Your Exact Fit</div><div id="lookPrevBody" style="font-size:14px;color:rgba(255,255,255,.6);margin-top:6px;">Handcrafted precision jewellery. Your exact fit, your exact metal, made to order.</div></div>
             <button class="adm-sc-btn" onclick="saveLook()">Save Look</button>
@@ -2678,38 +2655,6 @@ body[data-rkpage="faq"] .rk-page[data-page="faq"]{display:block;}
               <div style="grid-column:1/-1;">
                 <div class="adm-sc-label">Consultation box — text</div>
                 <textarea class="adm-sc-input" id="st_apptText" rows="2" maxlength="400" style="resize:vertical;"></textarea>
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 1 — Title</div>
-                <input class="adm-sc-input" id="st_hp1t" placeholder="e.g. Free UK Delivery" maxlength="60">
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 1 — Subtitle</div>
-                <input class="adm-sc-input" id="st_hp1s" placeholder="e.g. Free tracked delivery on every order" maxlength="100">
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 2 — Title</div>
-                <input class="adm-sc-input" id="st_hp2t" maxlength="60">
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 2 — Subtitle</div>
-                <input class="adm-sc-input" id="st_hp2s" maxlength="100">
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 3 — Title</div>
-                <input class="adm-sc-input" id="st_hp3t" maxlength="60">
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 3 — Subtitle</div>
-                <input class="adm-sc-input" id="st_hp3s" maxlength="100">
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 4 — Title</div>
-                <input class="adm-sc-input" id="st_hp4t" maxlength="60">
-              </div>
-              <div>
-                <div class="adm-sc-label">Badge 4 — Subtitle</div>
-                <input class="adm-sc-input" id="st_hp4s" maxlength="100">
               </div>
               <div>
                 <div class="adm-sc-label">Brand Tag (small label)</div>
@@ -3068,7 +3013,7 @@ function ordCalcPrice(){
   if(errEl)errEl.style.display='none';
   if(_ordPrice>0&&STRIPE_PK.indexOf('PASTE')!==0){
     strSec.style.display='block';
-    btn.textContent='Pay £'+_ordPrice+' →';
+    btn.textContent='Pay £'+_ordPrice+'';
     if(stripeEls){try{stripeEls.update({amount:Math.round(_ordPrice*100)});}catch(e){
       try{stripeEls.unmount();}catch(e2){}
       document.getElementById('stripeEl').innerHTML='';
@@ -3083,7 +3028,7 @@ function ordCalcPrice(){
     }
   } else {
     strSec.style.display='none';
-    btn.textContent=_ordPrice>0?'Pay £'+_ordPrice+' →':'Send Enquiry →';
+    btn.textContent=_ordPrice>0?'Pay £'+_ordPrice+'':'Send Enquiry';
   }
 }
 function ordSetType(type){
@@ -3175,16 +3120,16 @@ async function submitOrder(){
   if(_ordPrice>0&&stripeEls&&stripeInst){
     try{
       var sub=await stripeEls.submit();
-      if(sub.error){errEl.textContent=sub.error.message;errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+' →';return;}
+      if(sub.error){errEl.textContent=sub.error.message;errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';return;}
       var piRes=await fetch('/.netlify/functions/create-payment-intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:Math.round(_ordPrice*100),currency:'gbp',description:_ordItem+' — GP Jewellers',customer_email:em,metadata:{name:nm,phone:ph,item:_ordItem,metal:mt}})});
       var piData=await piRes.json();
-      if(!piRes.ok||piData.error){errEl.textContent=piData.error||'Payment setup failed.';errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+' →';return;}
+      if(!piRes.ok||piData.error){errEl.textContent=piData.error||'Payment setup failed.';errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';return;}
       var conf=await stripeInst.confirmPayment({elements:stripeEls,clientSecret:piData.clientSecret,confirmParams:{return_url:window.location.origin+window.location.pathname+'?paid=1',payment_method_data:{billing_details:{name:nm,email:em,phone:ph,address:{line1:ad,city:ct,postal_code:zp,country:'GB'}}}},redirect:'if_required'});
-      if(conf.error){errEl.textContent=conf.error.message;errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+' →';return;}
+      if(conf.error){errEl.textContent=conf.error.message;errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';return;}
       localStorage.setItem('gp_ord_pending',JSON.stringify(order));
       _saveOrder(order,true);
     }catch(e){
-      errEl.textContent='Something went wrong. Please try again.';errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+' →';
+      errEl.textContent='Something went wrong. Please try again.';errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';
     }
   } else {
     _saveOrder(order,false);
@@ -3428,7 +3373,7 @@ function loadAdmBks(){
           +(b.notes?'<div class="abr" style="margin-top:2px;color:rgba(255,255,255,.3);">'+san(b.notes,200)+'</div>':'')
           +(b.email?'<div style="margin-top:8px;">'
             +(b.notified?'<span style="font-size:9px;color:var(--gold);letter-spacing:1px;">✓ NOTIFIED</span> ':'')
-            +'<button class="adm-sc-btn" style="font-size:9px;padding:5px 12px;" onclick="sendOrderCloseEmail('+JSON.stringify(k)+')">📧 Order Ready Soon</button>'
+            +'<button class="adm-sc-btn" style="font-size:9px;padding:5px 12px;" onclick="sendOrderCloseEmail('+JSON.stringify(k)+')">Order Ready Soon</button>'
             +'</div>':'')
           +'</div>';
       }).join('');
@@ -3593,7 +3538,7 @@ function loadStyles(){
         _productImages[itemId]=[s.imgUrl||'',s.imgUrl2||'',s.imgUrl3||'',s.imgUrl4||''].filter(Boolean);
         _productShowSetType[itemId]=s.showSetType!==undefined?!!s.showSetType:true;
         var tg=san(s.tag||'',40).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-        var btnLabel=s.isCustom?'Get Quote →':(s.price>0?'View & Order →':'Enquire →');
+        var btnLabel=s.isCustom?'Get Quote':(s.price>0?'View & Order':'Enquire');
         var btnClick="openProductPage('"+itemId+"','"+nm+"',"+(s.price||0)+",'"+itemImg+"','"+dc+"','"+tg+"',"+(s.isCustom?'true':'false')+")";
         return '<div class="style-card" data-cat="'+san(s.category||'',20)+'">'
           +'<div class="sc-num">0'+(i+1)+'</div>'
@@ -4032,7 +3977,7 @@ function openVariantModal(id, name, price, img, desc){
     var p = sel ? (parseFloat(sel.dataset.price)||0) : price;
     _varItem._curPrice = p;
     document.getElementById('vmPrice').textContent = p > 0 ? '£'+p : 'Price on Application';
-    document.getElementById('vmAddBtn').textContent = p > 0 ? 'Add to Cart' : 'Send Enquiry →';
+    document.getElementById('vmAddBtn').textContent = p > 0 ? 'Add to Cart' : 'Send Enquiry';
     var buyBtn=document.getElementById('vmBuyBtn');if(buyBtn)buyBtn.style.display=p>0?'block':'none';
   }
   metalSel.onchange = updateVmPrice;
@@ -4402,7 +4347,7 @@ function renderShowcase(pieces){
     _productImages[showId]=[p.img||'',p.imgUrl2||'',p.imgUrl3||'',p.imgUrl4||''].filter(Boolean);
     _productShowSetType[showId]=p.showSetType!==undefined?!!p.showSetType:true;
     var tg=san(p.badge||p.metal||'',40).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-    var btnLabel=p.isCustom?'Get Quote →':(p.price>0?'Order Now →':'Enquire →');
+    var btnLabel=p.isCustom?'Get Quote':(p.price>0?'Order Now':'Enquire');
     var btnClick=p.isCustom
       ? "openProductPage('"+showId+"','"+nm+"',"+(p.price||0)+",'"+showImg+"','"+dc+"','"+tg+"',true)"
       : "openOrder('"+nm+"',"+(p.price||0)+",'','"+showId+"')";
@@ -4755,7 +4700,7 @@ async function submitConsult(){
   }catch(e){
     toast('Something went wrong — please try again.');
   }
-  btn.disabled=false;btn.textContent='Book My Consultation →';
+  btn.disabled=false;btn.textContent='Book My Consultation';
 }
 
 
@@ -5669,7 +5614,7 @@ function renderHomePieces(items){
     return '<div class="rk-prod-card" onclick="'+click.replace(/"/g,'&quot;')+'">'
       +'<div class="rk-prod-img">'+(s.tag?'<span class="rk-prod-badge">'+rkEsc(san(s.tag,40))+'</span>':'')+media+'</div>'
       +'<div class="rk-prod-body"><div class="name">'+rkEsc(san(s.name,60))+'</div><div class="price">'+price+'</div>'
-      +'<span class="rk-btn rk-btn-outline">'+btn+' &#8599;</span></div></div>';
+      +'<span class="rk-btn rk-btn-outline">'+btn+'</span></div></div>';
   }).join('');
   rkAutoScroll('rkProdScroll');
 }
@@ -5711,8 +5656,6 @@ function rkAutoScroll(id){
   var seen=false;try{seen=!!sessionStorage.getItem('gp_intro_seen');}catch(e){}
   try{var lk=JSON.parse(localStorage.getItem('gp_look')||'null');if(lk&&lk.intro==='off')seen=true;}catch(e){}
   if(reduced||seen){overlay.classList.add('gone');return;}
-  var field=document.getElementById('intro-particles');
-  for(var k=0;k<26;k++){var sp=document.createElement('span');sp.className='intro-spark';sp.style.left=Math.random()*100+'%';sp.style.top=(40+Math.random()*40)+'%';sp.style.animationDelay=(Math.random()*1.8)+'s';field.appendChild(sp);}
   try{sessionStorage.setItem('gp_intro_seen','1');}catch(e){}
   setTimeout(function(){overlay.classList.add('hide');setTimeout(function(){overlay.classList.add('gone');},750);},2400);
 })();
@@ -5732,7 +5675,7 @@ var RK_FONTS={
   'Great Vibes (handwriting)':{css:"'Great Vibes',cursive",q:'Great+Vibes'},
   'Alex Brush (handwriting)':{css:"'Alex Brush',cursive",q:'Alex+Brush'}
 };
-var RK_LOOK_DEFAULT={head:'Cormorant Garamond',body:'DM Sans',intro:'#C4571A'};
+var RK_LOOK_DEFAULT={head:'Cormorant Garamond',body:'DM Sans',intro:'#000000'};
 var _rkLook=Object.assign({},RK_LOOK_DEFAULT);
 function rkLoadFont(name){
   var f=RK_FONTS[name];if(!f)return;
@@ -5751,7 +5694,7 @@ function rkFillLookAdmin(){
   var h=document.getElementById('lookHead'),b=document.getElementById('lookBody');if(!h)return;
   var opts=Object.keys(RK_FONTS).map(function(n){return '<option value="'+n+'">'+n+'</option>';}).join('');
   h.innerHTML=opts;b.innerHTML=opts;
-  h.value=_rkLook.head;b.value=_rkLook.body;document.getElementById('lookIntro').value=_rkLook.intro||'#C4571A';
+  h.value=_rkLook.head;b.value=_rkLook.body;document.getElementById('lookIntro').value=(_rkLook.intro==='off')?'off':'#000000';
   previewLook();
 }
 function previewLook(){
