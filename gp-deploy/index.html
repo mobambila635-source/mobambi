@@ -3039,7 +3039,9 @@ function ordCalcPrice(){
       stripeEls=stripeInst.elements({mode:'payment',amount:Math.round(_ordPrice*100),currency:'gbp',
         appearance:{theme:'night',variables:{colorPrimary:'#C4571A',colorBackground:'#1a1a1a',colorText:'#ffffff',fontFamily:'DM Sans, sans-serif',borderRadius:'2px'}}});
       stripeEls.create('payment',{wallets:{applePay:'auto',googlePay:'auto'}}).mount('#stripeEl');
-    }}else{
+    }}else if(typeof Stripe!=='function'){
+      document.getElementById('stripeEl').innerHTML='<div style="font-size:13px;color:#e8a090;line-height:1.6;padding:10px 0;">Card payment couldn\'t load. Please turn off any ad-blocker or refresh the page, or DM us on Instagram @gpjewellerz to order.</div>';
+    }else{
       stripeInst=Stripe(STRIPE_PK);
       stripeEls=stripeInst.elements({mode:'payment',amount:Math.round(_ordPrice*100),currency:'gbp',
         appearance:{theme:'night',variables:{colorPrimary:'#C4571A',colorBackground:'#1a1a1a',colorText:'#ffffff',fontFamily:'DM Sans, sans-serif',borderRadius:'2px'}}});
@@ -3136,6 +3138,10 @@ async function submitOrder(){
   var setType=setTypeRow&&setTypeRow.style.display!=='none'?_ordSetType:'';
   var order={name:nm,email:em,phone:ph,address:ad+', '+ct+', '+zp,metal:mt,setType:setType,qty:_ordQty,shipping:sh,notes:nt,service:_ordItem,price:_ordPrice>0?'£'+_ordPrice:'POA',ts:Date.now()};
   if(_isCartCheckout){order.items=cart.map(function(c){return c.qty+'× '+c.name+' @ £'+c.price;}).join(' | ');}
+  if(_ordPrice>0&&STRIPE_PK.indexOf('PASTE')!==0&&!(stripeEls&&stripeInst)){
+    errEl.textContent='Card payment hasn\'t loaded — please refresh the page (or turn off your ad-blocker) and try again.';errEl.style.display='block';
+    btn.disabled=false;btn.textContent='Pay £'+_ordPrice;return;
+  }
   if(_ordPrice>0&&stripeEls&&stripeInst){
     try{
       var sub=await stripeEls.submit();
@@ -3390,7 +3396,7 @@ function loadAdmBks(){
           +(b.notes?'<div class="abr" style="margin-top:2px;color:rgba(255,255,255,.3);">'+san(b.notes,200)+'</div>':'')
           +(b.email?'<div style="margin-top:8px;">'
             +(b.notified?'<span style="font-size:9px;color:var(--gold);letter-spacing:1px;">✓ NOTIFIED</span> ':'')
-            +'<button class="adm-sc-btn" style="font-size:9px;padding:5px 12px;" onclick="sendOrderCloseEmail('+JSON.stringify(k)+')">Order Ready Soon</button>'
+            +'<button class="adm-sc-btn" style="font-size:9px;padding:5px 12px;" onclick="sendOrderCloseEmail(\''+String(k).replace(/[^A-Za-z0-9_-]/g,'')+'\')">Order Ready Soon</button>'
             +'</div>':'')
           +'</div>';
       }).join('');
@@ -4956,7 +4962,7 @@ function renderAdmBlockedSlots(){
     var slotStr=b.slot==='full'?'All day':b.slot;
     return '<div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);padding:9px 14px;margin-bottom:2px;">'
       +'<span style="font-size:12px;color:rgba(255,255,255,.75);">'+dateStr+' &nbsp;—&nbsp; <span style="color:var(--gold);">'+slotStr+'</span></span>'
-      +'<button class="adm-piece-del" onclick="removeBlockedSlot('+JSON.stringify(b._key)+')">×</button>'
+      +'<button class="adm-piece-del" onclick="removeBlockedSlot(\''+String(b._key).replace(/[^A-Za-z0-9_-]/g,'')+'\')">×</button>'
       +'</div>';
   }).join('');
 }
