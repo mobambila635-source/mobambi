@@ -3149,9 +3149,13 @@ async function submitOrder(){
       var piRes=await fetch('/.netlify/functions/create-payment-intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:Math.round(_ordPrice*100),currency:'gbp',description:_ordItem+' — GP Jewellers',customer_email:em,metadata:{name:nm,phone:ph,item:_ordItem,metal:mt}})});
       var piData=await piRes.json();
       if(!piRes.ok||piData.error){errEl.textContent=piData.error||'Payment setup failed.';errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';return;}
-      var conf=await stripeInst.confirmPayment({elements:stripeEls,clientSecret:piData.clientSecret,confirmParams:{return_url:window.location.origin+window.location.pathname+'?paid=1',payment_method_data:{billing_details:{name:nm,email:em,phone:ph,address:{line1:ad,city:ct,postal_code:zp,country:'GB'}}}},redirect:'if_required'});
-      if(conf.error){errEl.textContent=conf.error.message;errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';return;}
+      // remember the order BEFORE paying: PayPal / Revolut Pay / Amazon Pay leave the site and come back to ?paid=1
       localStorage.setItem('gp_ord_pending',JSON.stringify(order));
+      var conf=await stripeInst.confirmPayment({elements:stripeEls,clientSecret:piData.clientSecret,confirmParams:{return_url:window.location.origin+window.location.pathname+'?paid=1',payment_method_data:{billing_details:{name:nm,email:em,phone:ph,address:{line1:ad,city:ct,postal_code:zp,country:'GB'}}}},redirect:'if_required'});
+      if(conf.error){localStorage.removeItem('gp_ord_pending');errEl.textContent=conf.error.message;errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';return;}
+      // card / Apple Pay: paid without leaving the page
+      localStorage.removeItem('gp_ord_pending');
+      order.stripePaymentId=(conf.paymentIntent&&conf.paymentIntent.id)||'';
       _saveOrder(order,true);
     }catch(e){
       errEl.textContent='Something went wrong. Please try again.';errEl.style.display='block';btn.disabled=false;btn.textContent='Pay £'+_ordPrice+'';
@@ -3169,6 +3173,9 @@ function checkOrderPaid(){
   if(!raw)return;
   var order=JSON.parse(raw);
   localStorage.removeItem('gp_ord_pending');
+  var rs=p.get('redirect_status');
+  if(rs&&rs!=='succeeded'&&rs!=='processing'){toast('Payment wasn\'t completed — please try again.');return;}
+  order.stripePaymentId=p.get('payment_intent')||'';
   fetch(FB+'/orders.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},order,{status:'paid',paid:true}))}).catch(function(){});
   cart=[];cartSave();renderCart();_isCartCheckout=false;
   sendOrderEmails(order);showOrderSuc(order);
