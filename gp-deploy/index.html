@@ -4827,7 +4827,7 @@ function gpRenderDiscAdmin(){
     return '<div class="disc-row">'
       +'<span class="disc-code">'+e[0]+'</span>'
       +'<span class="disc-pct">'+e[1]+'%</span>'
-      +'<button class="disc-del" onclick="gpDeleteDiscCode('+JSON.stringify(e[0])+')">&#x2715;</button>'
+      +'<button class="disc-del" title="Delete code" onclick="gpDeleteDiscCode(\''+String(e[0]).replace(/[^A-Z0-9]/gi,'')+'\')">&#x2715;</button>'
       +'</div>';
   }).join('');
 }
@@ -4852,9 +4852,10 @@ function gpAddDiscCode(){
 }
 
 function gpDeleteDiscCode(code){
-  delete GP_DISCOUNT_CODES[code];
-  fetch(FB+'/discounts/codes.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(GP_DISCOUNT_CODES)})
-    .then(function(){ gpRenderDiscAdmin(); toast('Code removed.'); });
+  if(!confirm('Delete discount code '+code+'?'))return;
+  fetch(FB+'/discounts/codes/'+encodeURIComponent(code)+'.json',{method:'DELETE'})
+    .then(function(r){ if(!r.ok)throw 0; delete GP_DISCOUNT_CODES[code]; gpRenderDiscAdmin(); toast('Code removed.'); })
+    .catch(function(){ toast('Could not remove code — try again.'); });
 }
 
 function gpApplyDiscount(){
